@@ -101,6 +101,9 @@ script.on_init(function()
 
   local setting = settings.startup[NAME .. "-damage-share"]
   check(setting ~= nil and setting.value == 10, "damage share defaults to 10", setting and tostring(setting.value))
+  local coefficient = settings.startup[NAME .. "-slow-coefficient"]
+  check(coefficient ~= nil and coefficient.value == 1, "slow coefficient defaults to 1",
+    coefficient and tostring(coefficient.value))
 
   -- Build one turret near the spawn, like the player would.
   local surface = game.surfaces[1]

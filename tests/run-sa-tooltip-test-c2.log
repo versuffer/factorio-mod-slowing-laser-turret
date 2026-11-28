@@ -1,0 +1,85 @@
+   0.000 2026-11-28 21:49:03; Factorio 2.1.25 (build 88022, mac-arm64, steam, space-age)
+   0.001 Operating system: macOS 27.2.1
+   0.001 Not rotating logs.
+   0.001 Program arguments: "/Users/versuffer/Library/Application Support/Steam/steamapps/common/Factorio/factorio.app/Contents/MacOS/factorio" "--test-scenario" "slowing-laser-turret/tooltip-test" "--mod-directory" "/var/folders/vx/yj9n6dy966l8h4vwlhd__l_h0000gn/T/tmp.tN55IHd9ld/mods" "--test-ticks" "30000" "--disable-audio" "--no-log-rotation" 
+   0.001 Config path: /Users/versuffer/Library/Application Support/factorio/config/config.ini
+   0.001 Read data path: /Users/versuffer/Library/Application Support/Steam/steamapps/common/Factorio/factorio.app/Contents/data
+   0.001 Write data path: /Users/versuffer/Library/Application Support/factorio [256067/471482MB]
+   0.001 Binaries path: /Users/versuffer/Library/Application Support/Steam/steamapps/common/Factorio/factorio.app/Contents
+   0.042 System info: [CPU: arm64, 12 cores, RAM: 24576 MB]
+   0.046 Running in headless mode
+   0.046 Audio is disabled
+   0.046 Info ModManager.cpp:455: FeatureFlag: expansion, expansion-shaders, freezing, quality, rail-bridges, segmented-units, space-travel, spoiling
+   0.047 Loading mod settings slowing-laser-turret 0.3.0 (settings.lua)
+   0.047 Loading mod settings sltest-coefficient 0.0.1 (settings.lua)
+   0.048 Loading mod core 0.0.0 (data.lua)
+   0.055 Loading mod base 2.1.25 (data.lua)
+   0.136 Loading mod elevated-rails 2.1.25 (data.lua)
+   0.146 Loading mod recycler 2.1.25 (data.lua)
+   0.151 Loading mod quality 2.1.25 (data.lua)
+   0.156 Loading mod space-age 2.1.25 (data.lua)
+   0.279 Loading mod slowing-laser-turret 0.3.0 (data.lua)
+   0.286 Loading mod base 2.1.25 (data-updates.lua)
+   0.293 Loading mod recycler 2.1.25 (data-updates.lua)
+   0.304 Loading mod quality 2.1.25 (data-updates.lua)
+   0.311 Loading mod space-age 2.1.25 (data-updates.lua)
+   0.319 Loading mod slowing-laser-turret 0.3.0 (data-final-fixes.lua)
+   0.362 Checksum for core: 3872468720
+   0.362 Checksum of base: 139038227
+   0.362 Checksum of elevated-rails: 1429039930
+   0.362 Checksum of recycler: 3293728126
+   0.362 Checksum of quality: 4220722184
+   0.362 Checksum of space-age: 3286692524
+   0.362 Checksum of slowing-laser-turret: 2122675238
+   0.362 Checksum of sltest-coefficient: 2953048019
+   0.575 Prototype list checksum: 4247590053
+   0.613 Info PlayerData.cpp:566: Cloud player-data.json unavailable
+   0.613 Info PlayerData.cpp:580: Local player-data.json available
+   0.614 Factorio initialised
+   0.621 Blueprint storage "blueprint-storage-2.dat" was not found, trying to load previous version storage "blueprint-storage.dat"
+   1.377 Loading level.dat: 783148 bytes.
+   1.377 Info Scenario.cpp:153: Map version 2.1.25-10
+   1.390 Blueprint storage "blueprint-storage-2.dat" was not found, trying to load previous version storage "blueprint-storage.dat"
+   1.391 Checksum for script __level__/control.lua: 1504256017
+   1.392 Checksum for script __slowing-laser-turret__/control.lua: 3753919284
+   1.392 Script @__level__/control.lua:345: SLTEST|env|space-age=true|quality=true|slow-coefficient=2
+   1.405 Script @__level__/control.lua:94: SLTEST|note|field id=1 name type=table value=375 / max HP
+   1.405 Script @__level__/control.lua:46: SLTEST|ok|A: line set by the first-tick pass (name)|expected tooltip.slowing-laser-turret-slow or the resolved string, saw tooltip.slowing-laser-turret-slow
+   1.405 Script @__level__/control.lua:46: SLTEST|ok|A: line set by the first-tick pass (value)|expected "375 / max HP", saw 375 / max HP
+   1.415 Script @__level__/control.lua:46: SLTEST|ok|B: line set on the first hit (name)|expected tooltip.slowing-laser-turret-slow or the resolved string, saw tooltip.slowing-laser-turret-slow
+   1.415 Script @__level__/control.lua:46: SLTEST|ok|B: line set on the first hit (value)|expected "375 / max HP", saw 375 / max HP
+   1.415 Script @__level__/control.lua:46: SLTEST|ok|B: worn slow follows the coefficient|expected 90, saw 90
+   1.446 Script @__level__/control.lua:46: SLTEST|ok|B: damage ignores the coefficient|expected 2.00, saw 2.000 over 3 hits
+   1.446 Script @__level__/control.lua:46: SLTEST|ok|C: clone gets the line (name)|expected tooltip.slowing-laser-turret-slow or the resolved string, saw tooltip.slowing-laser-turret-slow
+   1.446 Script @__level__/control.lua:46: SLTEST|ok|C: clone gets the line (value)|expected "375 / max HP", saw 375 / max HP
+   1.448 Script @__level__/control.lua:46: SLTEST|ok|A: follows research level 1 (name)|expected tooltip.slowing-laser-turret-slow or the resolved string, saw tooltip.slowing-laser-turret-slow
+   1.448 Script @__level__/control.lua:46: SLTEST|ok|A: follows research level 1 (value)|expected "450 / max HP", saw 450 / max HP
+   1.448 Script @__level__/control.lua:46: SLTEST|ok|B: follows research level 1 (name)|expected tooltip.slowing-laser-turret-slow or the resolved string, saw tooltip.slowing-laser-turret-slow
+   1.448 Script @__level__/control.lua:46: SLTEST|ok|B: follows research level 1 (value)|expected "450 / max HP", saw 450 / max HP
+   1.448 Script @__level__/control.lua:46: SLTEST|ok|C: follows research level 1 (name)|expected tooltip.slowing-laser-turret-slow or the resolved string, saw tooltip.slowing-laser-turret-slow
+   1.448 Script @__level__/control.lua:46: SLTEST|ok|C: follows research level 1 (value)|expected "450 / max HP", saw 450 / max HP
+   1.448 Script @__level__/control.lua:46: SLTEST|ok|A: unrelated research changes nothing (name)|expected tooltip.slowing-laser-turret-slow or the resolved string, saw tooltip.slowing-laser-turret-slow
+   1.448 Script @__level__/control.lua:46: SLTEST|ok|A: unrelated research changes nothing (value)|expected "450 / max HP", saw 450 / max HP
+   1.449 Script @__level__/control.lua:46: SLTEST|ok|A: follows research to the cap (name)|expected tooltip.slowing-laser-turret-slow or the resolved string, saw tooltip.slowing-laser-turret-slow
+   1.449 Script @__level__/control.lua:46: SLTEST|ok|A: follows research to the cap (value)|expected "787.5 / max HP", saw 787.5 / max HP
+   1.449 Script @__level__/control.lua:46: SLTEST|ok|B: follows research to the cap (name)|expected tooltip.slowing-laser-turret-slow or the resolved string, saw tooltip.slowing-laser-turret-slow
+   1.449 Script @__level__/control.lua:46: SLTEST|ok|B: follows research to the cap (value)|expected "787.5 / max HP", saw 787.5 / max HP
+   1.449 Script @__level__/control.lua:46: SLTEST|ok|C: follows research to the cap (name)|expected tooltip.slowing-laser-turret-slow or the resolved string, saw tooltip.slowing-laser-turret-slow
+   1.449 Script @__level__/control.lua:46: SLTEST|ok|C: follows research to the cap (value)|expected "787.5 / max HP", saw 787.5 / max HP
+   1.450 Script @__level__/control.lua:46: SLTEST|ok|A: follows research levels 1-6 (name)|expected tooltip.slowing-laser-turret-slow or the resolved string, saw tooltip.slowing-laser-turret-slow
+   1.450 Script @__level__/control.lua:46: SLTEST|ok|A: follows research levels 1-6 (value)|expected "1237.5 / max HP", saw 1237.5 / max HP
+   1.450 Script @__level__/control.lua:46: SLTEST|ok|B: follows research levels 1-6 (name)|expected tooltip.slowing-laser-turret-slow or the resolved string, saw tooltip.slowing-laser-turret-slow
+   1.450 Script @__level__/control.lua:46: SLTEST|ok|B: follows research levels 1-6 (value)|expected "1237.5 / max HP", saw 1237.5 / max HP
+   1.450 Script @__level__/control.lua:46: SLTEST|ok|C: follows research levels 1-6 (name)|expected tooltip.slowing-laser-turret-slow or the resolved string, saw tooltip.slowing-laser-turret-slow
+   1.450 Script @__level__/control.lua:46: SLTEST|ok|C: follows research levels 1-6 (value)|expected "1237.5 / max HP", saw 1237.5 / max HP
+   1.452 Script @__level__/control.lua:46: SLTEST|ok|A: ten completed levels (power is not capped) (name)|expected tooltip.slowing-laser-turret-slow or the resolved string, saw tooltip.slowing-laser-turret-slow
+   1.452 Script @__level__/control.lua:46: SLTEST|ok|A: ten completed levels (power is not capped) (value)|expected "2287.5 / max HP", saw 2287.5 / max HP
+   1.452 Script @__level__/control.lua:46: SLTEST|ok|B: ten completed levels (power is not capped) (name)|expected tooltip.slowing-laser-turret-slow or the resolved string, saw tooltip.slowing-laser-turret-slow
+   1.452 Script @__level__/control.lua:46: SLTEST|ok|B: ten completed levels (power is not capped) (value)|expected "2287.5 / max HP", saw 2287.5 / max HP
+   1.452 Script @__level__/control.lua:46: SLTEST|ok|A: fields cleared|0
+   1.453 Script @__level__/control.lua:46: SLTEST|ok|A: line restored after clearing (name)|expected tooltip.slowing-laser-turret-slow or the resolved string, saw tooltip.slowing-laser-turret-slow
+   1.453 Script @__level__/control.lua:46: SLTEST|ok|A: line restored after clearing (value)|expected "2550 / max HP", saw 2550 / max HP
+   1.453 Script @__level__/control.lua:309: SLTEST|done|failures=0
+   1.453 Info RunTest.cpp:105: Test passed at tick 163
+   1.453 Info GlobalContext.cpp:763: Deleting active scenario.
+   1.491 Goodbye
