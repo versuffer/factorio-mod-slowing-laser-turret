@@ -1,0 +1,9 @@
+{
+  "name": "slowing-laser-proto-beamhook",
+  "version": "0.1.0",
+  "title": "PROTOTYPE slowing laser: beam hook",
+  "author": "versuffer",
+  "description": "Throwaway headless measurement for ticket 16: what a beam-delivered script trigger effect reports in on_script_trigger_effect. Not a playable mod.",
+  "factorio_version": "2.1",
+  "dependencies": ["base >= 2.1.0", "? space-age"]
+}

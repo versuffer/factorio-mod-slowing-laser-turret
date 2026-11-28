@@ -1,0 +1,9 @@
+{
+  "name": "slowing-laser-proto-stickers",
+  "version": "0.1.0",
+  "title": "PROTOTYPE slowing laser: sticker stacking",
+  "author": "versuffer",
+  "description": "Throwaway prototype measuring sticker stacking for ticket 09. Not for release.",
+  "factorio_version": "2.1",
+  "dependencies": ["base >= 2.1.0", "? space-age"]
+}

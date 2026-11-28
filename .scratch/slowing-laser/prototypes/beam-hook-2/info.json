@@ -1,0 +1,8 @@
+{
+  "name": "slowing-laser-proto-hook2",
+  "version": "0.1.0",
+  "title": "PROTOTYPE slowing laser: beam hook 2",
+  "author": "throwaway",
+  "factorio_version": "2.1",
+  "dependencies": ["base >= 2.1.0", "? space-age"]
+}

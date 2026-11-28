@@ -1,0 +1,67 @@
+#!/bin/bash
+# Throwaway headless test run for ticket 16 (beam script effect), per
+# .scratch/slowing-laser/research/packaging-rules.md section 6.
+# Usage: ./run.sh [base|sa]   (default: base)
+#   base = base mod only; sa = base + space-age, quality, elevated-rails, recycler.
+#
+# The recipe in packaging-rules.md 6.4 was derived but never executed, so this script
+# is written defensively: it checks for a running game, keeps everything in a temp
+# folder, and copies the log out even when the game exits non-zero.
+set -u
+
+FACTORIO="/Users/versuffer/Library/Application Support/Steam/steamapps/common/Factorio/factorio.app/Contents/MacOS/factorio"
+MOD_NAME="slowing-laser-proto-beamhook"
+SCENARIO="$MOD_NAME/beam-hook-test"
+TEST_TICKS=30000
+
+VARIANT="${1:-base}"
+case "$VARIANT" in
+  base | sa) ;;
+  *) echo "usage: $0 [base|sa]" >&2; exit 2 ;;
+esac
+
+PROTO_DIR="$(cd "$(dirname "$0")" && pwd)"
+LOG_LOCAL="$PROTO_DIR/run-$VARIANT.log"
+
+# Defensive: the user's other Factorio scripts refuse concurrent runs because the game
+# holds an exclusive lock on its user directory (observed, not documented).
+if pgrep -f "MacOS/factorio" >/dev/null 2>&1; then
+  echo "ERROR: a Factorio process seems to be running already; close it first." >&2
+  exit 1
+fi
+
+TMP="$(mktemp -d)"
+trap 'rm -rf "$TMP"' EXIT
+
+mkdir -p "$TMP/mods"
+# The mods folder must contain a directory named exactly like the mod (case sensitive),
+# so the symlink carries the mod name, not the project folder name.
+ln -s "$PROTO_DIR" "$TMP/mods/$MOD_NAME"
+
+# Hand-written mod-list.json; bundled mods are not copied here, the game finds them in
+# its own data folder.
+{
+  echo '{ "mods": ['
+  echo '  { "name": "base", "enabled": true },'
+  if [ "$VARIANT" = "sa" ]; then
+    for m in elevated-rails quality recycler space-age; do
+      echo "  { \"name\": \"$m\", \"enabled\": true },"
+    done
+  fi
+  echo "  { \"name\": \"$MOD_NAME\", \"enabled\": true }"
+  echo '] }'
+} > "$TMP/mods/mod-list.json"
+
+"$FACTORIO" \
+  --test-scenario "$SCENARIO" \
+  --mod-directory "$TMP/mods" \
+  --test-ticks "$TEST_TICKS" \
+  > "$TMP/run.log" 2>&1
+CODE=$?
+
+cp "$TMP/run.log" "$LOG_LOCAL"
+
+echo "--- RESULT lines (full output: $LOG_LOCAL)"
+grep -E '^(RESULT|SKIPPED|ERR|NOTE|DONE)' "$TMP/run.log" || echo "(no RESULT/SKIPPED lines found)"
+echo "--- exit code: $CODE"
+exit "$CODE"

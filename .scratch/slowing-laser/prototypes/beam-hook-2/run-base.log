@@ -1,0 +1,154 @@
+   0.000 2026-11-28 15:09:39; Factorio 2.1.25 (build 88022, mac-arm64, steam, space-age)
+   0.001 Operating system: macOS 27.2.1
+   0.001 Not rotating logs.
+   0.001 Program arguments: "/Users/versuffer/Library/Application Support/Steam/steamapps/common/Factorio/factorio.app/Contents/MacOS/factorio" "--test-scenario" "slowing-laser-proto-hook2/hook2-test" "--mod-directory" "/var/folders/vx/yj9n6dy966l8h4vwlhd__l_h0000gn/T/tmp.MkI3uFMKBq/mods" "--test-ticks" "30000" "--disable-audio" "--no-log-rotation" 
+   0.001 Config path: /Users/versuffer/Library/Application Support/factorio/config/config.ini
+   0.001 Read data path: /Users/versuffer/Library/Application Support/Steam/steamapps/common/Factorio/factorio.app/Contents/data
+   0.001 Write data path: /Users/versuffer/Library/Application Support/factorio [256305/471482MB]
+   0.001 Binaries path: /Users/versuffer/Library/Application Support/Steam/steamapps/common/Factorio/factorio.app/Contents
+   0.045 System info: [CPU: arm64, 12 cores, RAM: 24576 MB]
+   0.048 Running in headless mode
+   0.048 Audio is disabled
+   0.048 Info ModManager.cpp:455: FeatureFlag: 
+   0.050 Loading mod core 0.0.0 (data.lua)
+   0.057 Loading mod base 2.1.25 (data.lua)
+   0.143 Loading mod slowing-laser-proto-hook2 0.1.0 (data.lua)
+   0.149 Loading mod base 2.1.25 (data-updates.lua)
+   0.172 Checksum for core: 3872468720
+   0.172 Checksum of base: 139038227
+   0.172 Checksum of slowing-laser-proto-hook2: 1312515219
+   0.257 Prototype list checksum: 338646003
+   0.274 Info PlayerData.cpp:566: Cloud player-data.json unavailable
+   0.274 Info PlayerData.cpp:580: Local player-data.json available
+   0.276 Factorio initialised
+   0.279 Blueprint storage "blueprint-storage-2.dat" was not found, trying to load previous version storage "blueprint-storage.dat"
+   1.060 Loading level.dat: 918145 bytes.
+   1.060 Info Scenario.cpp:153: Map version 2.1.25-10
+   1.070 Blueprint storage "blueprint-storage-2.dat" was not found, trying to load previous version storage "blueprint-storage.dat"
+   1.071 Checksum for script __level__/control.lua: 1794307611
+   1.113 Script @__level__/control.lua:22: H2|INIT|done sa=false
+   1.119 Script @__level__/control.lua:22: H2|EV|script|19|h2-hit-d|src=h2-turret-d/electric-turret|cause=h2-turret-d/electric-turret|target=h2-target/unit
+   1.119 Script @__level__/control.lua:22: H2|EV|script|20|h2-hit|src=h2-turret-a/electric-turret|cause=h2-turret-a/electric-turret|target=h2-target/unit
+   1.119 Script @__level__/control.lua:22: H2|EV|damaged|20|h2-target/unit|src=h2-beam-script/beam|cause=h2-turret-a/electric-turret|20->20
+   1.119 Script @__level__/control.lua:22: H2|EV|damaged|20|h2-target/unit|src=h2-beam-plain/beam|cause=h2-turret-d/electric-turret|20->20
+   1.119 Script @__level__/control.lua:22: H2|EV|created|20|h2-marker/sticker|sticked_to=h2-target-resist/unit|src=h2-turret-e/electric-turret
+   1.119 Script @__level__/control.lua:22: H2|EV|damaged|20|h2-target-resist/unit|src=h2-beam-marker/beam|cause=h2-turret-e/electric-turret|20->0
+   1.119 Script @__level__/control.lua:22: H2|EV|created|20|h2-marker/sticker|sticked_to=h2-target/unit|src=h2-turret-f/electric-turret
+   1.119 Script @__level__/control.lua:22: H2|EV|script|20|h2-hit|src=h2-turret-g/electric-turret|cause=h2-turret-g/electric-turret|target=h2-target-resist/unit
+   1.119 Script @__level__/control.lua:22: H2|EV|damaged|20|h2-target-resist/unit|src=h2-beam-script/beam|cause=h2-turret-g/electric-turret|20->0
+   1.130 Script @__level__/control.lua:22: H2|EV|script|59|h2-hit|src=h2-turret-g/electric-turret|cause=h2-turret-g/electric-turret|target=h2-target-resist/unit
+   1.130 Script @__level__/control.lua:22: H2|EV|damaged|59|h2-target-resist/unit|src=h2-beam-script/beam|cause=h2-turret-g/electric-turret|20->0
+   1.130 Script @__level__/control.lua:22: H2|EV|created|59|h2-marker/sticker|sticked_to=h2-target/unit|src=h2-turret-f/electric-turret
+   1.131 Script @__level__/control.lua:22: H2|EV|created|59|h2-marker/sticker|sticked_to=h2-target-resist/unit|src=h2-turret-e/electric-turret
+   1.131 Script @__level__/control.lua:22: H2|EV|damaged|59|h2-target-resist/unit|src=h2-beam-marker/beam|cause=h2-turret-e/electric-turret|20->0
+   1.131 Script @__level__/control.lua:22: H2|EV|script|59|h2-hit-d|src=h2-turret-d/electric-turret|cause=h2-turret-d/electric-turret|target=h2-target/unit
+   1.131 Script @__level__/control.lua:22: H2|EV|script|59|h2-hit|src=h2-turret-a/electric-turret|cause=h2-turret-a/electric-turret|target=h2-target/unit
+   1.131 Script @__level__/control.lua:22: H2|EV|damaged|59|h2-target/unit|src=h2-beam-script/beam|cause=h2-turret-a/electric-turret|20->20
+   1.131 Script @__level__/control.lua:22: H2|EV|damaged|60|h2-target/unit|src=h2-beam-plain/beam|cause=h2-turret-d/electric-turret|20->20
+   1.138 Script @__level__/control.lua:22: H2|EV|script|99|h2-hit|src=h2-turret-g/electric-turret|cause=h2-turret-g/electric-turret|target=h2-target-resist/unit
+   1.138 Script @__level__/control.lua:22: H2|EV|damaged|99|h2-target-resist/unit|src=h2-beam-script/beam|cause=h2-turret-g/electric-turret|20->0
+   1.139 Script @__level__/control.lua:22: H2|EV|created|99|h2-marker/sticker|sticked_to=h2-target/unit|src=h2-turret-f/electric-turret
+   1.139 Script @__level__/control.lua:22: H2|EV|created|99|h2-marker/sticker|sticked_to=h2-target-resist/unit|src=h2-turret-e/electric-turret
+   1.139 Script @__level__/control.lua:22: H2|EV|damaged|99|h2-target-resist/unit|src=h2-beam-marker/beam|cause=h2-turret-e/electric-turret|20->0
+   1.139 Script @__level__/control.lua:22: H2|EV|script|99|h2-hit-d|src=h2-turret-d/electric-turret|cause=h2-turret-d/electric-turret|target=h2-target/unit
+   1.139 Script @__level__/control.lua:22: H2|EV|script|99|h2-hit|src=h2-turret-a/electric-turret|cause=h2-turret-a/electric-turret|target=h2-target/unit
+   1.139 Script @__level__/control.lua:22: H2|EV|damaged|99|h2-target/unit|src=h2-beam-script/beam|cause=h2-turret-a/electric-turret|20->20
+   1.139 Script @__level__/control.lua:22: H2|EV|damaged|100|h2-target/unit|src=h2-beam-plain/beam|cause=h2-turret-d/electric-turret|20->20
+   1.146 Script @__level__/control.lua:22: H2|EV|script|139|h2-hit|src=h2-turret-g/electric-turret|cause=h2-turret-g/electric-turret|target=h2-target-resist/unit
+   1.146 Script @__level__/control.lua:22: H2|EV|damaged|139|h2-target-resist/unit|src=h2-beam-script/beam|cause=h2-turret-g/electric-turret|20->0
+   1.146 Script @__level__/control.lua:22: H2|EV|created|139|h2-marker/sticker|sticked_to=h2-target/unit|src=h2-turret-f/electric-turret
+   1.146 Script @__level__/control.lua:22: H2|EV|created|139|h2-marker/sticker|sticked_to=h2-target-resist/unit|src=h2-turret-e/electric-turret
+   1.146 Script @__level__/control.lua:22: H2|EV|damaged|139|h2-target-resist/unit|src=h2-beam-marker/beam|cause=h2-turret-e/electric-turret|20->0
+   1.146 Script @__level__/control.lua:22: H2|EV|script|139|h2-hit-d|src=h2-turret-d/electric-turret|cause=h2-turret-d/electric-turret|target=h2-target/unit
+   1.146 Script @__level__/control.lua:22: H2|EV|script|139|h2-hit|src=h2-turret-a/electric-turret|cause=h2-turret-a/electric-turret|target=h2-target/unit
+   1.146 Script @__level__/control.lua:22: H2|EV|damaged|139|h2-target/unit|src=h2-beam-script/beam|cause=h2-turret-a/electric-turret|20->20
+   1.146 Script @__level__/control.lua:22: H2|EV|damaged|140|h2-target/unit|src=h2-beam-plain/beam|cause=h2-turret-d/electric-turret|20->20
+   1.154 Script @__level__/control.lua:22: H2|EV|script|179|h2-hit|src=h2-turret-g/electric-turret|cause=h2-turret-g/electric-turret|target=h2-target-resist/unit
+   1.154 Script @__level__/control.lua:22: H2|EV|damaged|179|h2-target-resist/unit|src=h2-beam-script/beam|cause=h2-turret-g/electric-turret|20->0
+   1.154 Script @__level__/control.lua:22: H2|EV|created|179|h2-marker/sticker|sticked_to=h2-target/unit|src=h2-turret-f/electric-turret
+   1.154 Script @__level__/control.lua:22: H2|EV|created|179|h2-marker/sticker|sticked_to=h2-target-resist/unit|src=h2-turret-e/electric-turret
+   1.154 Script @__level__/control.lua:22: H2|EV|damaged|179|h2-target-resist/unit|src=h2-beam-marker/beam|cause=h2-turret-e/electric-turret|20->0
+   1.154 Script @__level__/control.lua:22: H2|EV|script|179|h2-hit-d|src=h2-turret-d/electric-turret|cause=h2-turret-d/electric-turret|target=h2-target/unit
+   1.154 Script @__level__/control.lua:22: H2|EV|script|179|h2-hit|src=h2-turret-a/electric-turret|cause=h2-turret-a/electric-turret|target=h2-target/unit
+   1.154 Script @__level__/control.lua:22: H2|EV|damaged|179|h2-target/unit|src=h2-beam-script/beam|cause=h2-turret-a/electric-turret|20->20
+   1.154 Script @__level__/control.lua:22: H2|EV|damaged|180|h2-target/unit|src=h2-beam-plain/beam|cause=h2-turret-d/electric-turret|20->20
+   1.161 Script @__level__/control.lua:22: H2|EV|script|219|h2-hit|src=h2-turret-g/electric-turret|cause=h2-turret-g/electric-turret|target=h2-target-resist/unit
+   1.161 Script @__level__/control.lua:22: H2|EV|damaged|219|h2-target-resist/unit|src=h2-beam-script/beam|cause=h2-turret-g/electric-turret|20->0
+   1.161 Script @__level__/control.lua:22: H2|EV|created|219|h2-marker/sticker|sticked_to=h2-target/unit|src=h2-turret-f/electric-turret
+   1.161 Script @__level__/control.lua:22: H2|EV|created|219|h2-marker/sticker|sticked_to=h2-target-resist/unit|src=h2-turret-e/electric-turret
+   1.161 Script @__level__/control.lua:22: H2|EV|damaged|219|h2-target-resist/unit|src=h2-beam-marker/beam|cause=h2-turret-e/electric-turret|20->0
+   1.161 Script @__level__/control.lua:22: H2|EV|script|219|h2-hit-d|src=h2-turret-d/electric-turret|cause=h2-turret-d/electric-turret|target=h2-target/unit
+   1.161 Script @__level__/control.lua:22: H2|EV|script|219|h2-hit|src=h2-turret-a/electric-turret|cause=h2-turret-a/electric-turret|target=h2-target/unit
+   1.161 Script @__level__/control.lua:22: H2|EV|damaged|219|h2-target/unit|src=h2-beam-script/beam|cause=h2-turret-a/electric-turret|20->20
+   1.162 Script @__level__/control.lua:22: H2|EV|damaged|220|h2-target/unit|src=h2-beam-plain/beam|cause=h2-turret-d/electric-turret|20->20
+   1.169 Script @__level__/control.lua:22: H2|EV|script|259|h2-hit|src=h2-turret-g/electric-turret|cause=h2-turret-g/electric-turret|target=h2-target-resist/unit
+   1.169 Script @__level__/control.lua:22: H2|EV|damaged|259|h2-target-resist/unit|src=h2-beam-script/beam|cause=h2-turret-g/electric-turret|20->0
+   1.169 Script @__level__/control.lua:22: H2|EV|created|259|h2-marker/sticker|sticked_to=h2-target/unit|src=h2-turret-f/electric-turret
+   1.169 Script @__level__/control.lua:22: H2|EV|created|259|h2-marker/sticker|sticked_to=h2-target-resist/unit|src=h2-turret-e/electric-turret
+   1.169 Script @__level__/control.lua:22: H2|EV|damaged|259|h2-target-resist/unit|src=h2-beam-marker/beam|cause=h2-turret-e/electric-turret|20->0
+   1.169 Script @__level__/control.lua:22: H2|EV|script|259|h2-hit-d|src=h2-turret-d/electric-turret|cause=h2-turret-d/electric-turret|target=h2-target/unit
+   1.169 Script @__level__/control.lua:22: H2|EV|script|259|h2-hit|src=h2-turret-a/electric-turret|cause=h2-turret-a/electric-turret|target=h2-target/unit
+   1.169 Script @__level__/control.lua:22: H2|EV|damaged|259|h2-target/unit|src=h2-beam-script/beam|cause=h2-turret-a/electric-turret|20->20
+   1.169 Script @__level__/control.lua:22: H2|EV|damaged|260|h2-target/unit|src=h2-beam-plain/beam|cause=h2-turret-d/electric-turret|20->20
+   1.177 Script @__level__/control.lua:22: H2|EV|script|299|h2-hit|src=h2-turret-g/electric-turret|cause=h2-turret-g/electric-turret|target=h2-target-resist/unit
+   1.177 Script @__level__/control.lua:22: H2|EV|damaged|299|h2-target-resist/unit|src=h2-beam-script/beam|cause=h2-turret-g/electric-turret|20->0
+   1.177 Script @__level__/control.lua:22: H2|EV|created|299|h2-marker/sticker|sticked_to=h2-target/unit|src=h2-turret-f/electric-turret
+   1.177 Script @__level__/control.lua:22: H2|EV|created|299|h2-marker/sticker|sticked_to=h2-target-resist/unit|src=h2-turret-e/electric-turret
+   1.177 Script @__level__/control.lua:22: H2|EV|damaged|299|h2-target-resist/unit|src=h2-beam-marker/beam|cause=h2-turret-e/electric-turret|20->0
+   1.177 Script @__level__/control.lua:22: H2|EV|script|299|h2-hit-d|src=h2-turret-d/electric-turret|cause=h2-turret-d/electric-turret|target=h2-target/unit
+   1.177 Script @__level__/control.lua:22: H2|EV|script|299|h2-hit|src=h2-turret-a/electric-turret|cause=h2-turret-a/electric-turret|target=h2-target/unit
+   1.177 Script @__level__/control.lua:22: H2|EV|damaged|299|h2-target/unit|src=h2-beam-script/beam|cause=h2-turret-a/electric-turret|20->20
+   1.177 Script @__level__/control.lua:22: H2|EV|damaged|300|h2-target/unit|src=h2-beam-plain/beam|cause=h2-turret-d/electric-turret|20->20
+   1.184 Script @__level__/control.lua:22: H2|EV|script|339|h2-hit|src=h2-turret-g/electric-turret|cause=h2-turret-g/electric-turret|target=h2-target-resist/unit
+   1.184 Script @__level__/control.lua:22: H2|EV|damaged|339|h2-target-resist/unit|src=h2-beam-script/beam|cause=h2-turret-g/electric-turret|20->0
+   1.184 Script @__level__/control.lua:22: H2|EV|created|339|h2-marker/sticker|sticked_to=h2-target/unit|src=h2-turret-f/electric-turret
+   1.184 Script @__level__/control.lua:22: H2|EV|created|339|h2-marker/sticker|sticked_to=h2-target-resist/unit|src=h2-turret-e/electric-turret
+   1.184 Script @__level__/control.lua:22: H2|EV|damaged|339|h2-target-resist/unit|src=h2-beam-marker/beam|cause=h2-turret-e/electric-turret|20->0
+   1.184 Script @__level__/control.lua:22: H2|EV|script|339|h2-hit-d|src=h2-turret-d/electric-turret|cause=h2-turret-d/electric-turret|target=h2-target/unit
+   1.184 Script @__level__/control.lua:22: H2|EV|script|339|h2-hit|src=h2-turret-a/electric-turret|cause=h2-turret-a/electric-turret|target=h2-target/unit
+   1.184 Script @__level__/control.lua:22: H2|EV|damaged|339|h2-target/unit|src=h2-beam-script/beam|cause=h2-turret-a/electric-turret|20->20
+   1.184 Script @__level__/control.lua:22: H2|EV|damaged|340|h2-target/unit|src=h2-beam-plain/beam|cause=h2-turret-d/electric-turret|20->20
+   1.192 Script @__level__/control.lua:22: H2|EV|script|379|h2-hit|src=h2-turret-g/electric-turret|cause=h2-turret-g/electric-turret|target=h2-target-resist/unit
+   1.192 Script @__level__/control.lua:22: H2|EV|damaged|379|h2-target-resist/unit|src=h2-beam-script/beam|cause=h2-turret-g/electric-turret|20->0
+   1.192 Script @__level__/control.lua:22: H2|EV|created|379|h2-marker/sticker|sticked_to=h2-target/unit|src=h2-turret-f/electric-turret
+   1.192 Script @__level__/control.lua:22: H2|EV|created|379|h2-marker/sticker|sticked_to=h2-target-resist/unit|src=h2-turret-e/electric-turret
+   1.192 Script @__level__/control.lua:22: H2|EV|damaged|379|h2-target-resist/unit|src=h2-beam-marker/beam|cause=h2-turret-e/electric-turret|20->0
+   1.192 Script @__level__/control.lua:22: H2|EV|script|379|h2-hit-d|src=h2-turret-d/electric-turret|cause=h2-turret-d/electric-turret|target=h2-target/unit
+   1.192 Script @__level__/control.lua:22: H2|EV|script|379|h2-hit|src=h2-turret-a/electric-turret|cause=h2-turret-a/electric-turret|target=h2-target/unit
+   1.192 Script @__level__/control.lua:22: H2|EV|damaged|379|h2-target/unit|src=h2-beam-script/beam|cause=h2-turret-a/electric-turret|20->20
+   1.193 Script @__level__/control.lua:22: H2|EV|damaged|380|h2-target/unit|src=h2-beam-plain/beam|cause=h2-turret-d/electric-turret|20->20
+   1.200 Script @__level__/control.lua:22: H2|EV|script|419|h2-hit|src=h2-turret-g/electric-turret|cause=h2-turret-g/electric-turret|target=h2-target-resist/unit
+   1.200 Script @__level__/control.lua:22: H2|EV|damaged|419|h2-target-resist/unit|src=h2-beam-script/beam|cause=h2-turret-g/electric-turret|20->0
+   1.200 Script @__level__/control.lua:22: H2|EV|created|419|h2-marker/sticker|sticked_to=h2-target/unit|src=h2-turret-f/electric-turret
+   1.200 Script @__level__/control.lua:22: H2|EV|created|419|h2-marker/sticker|sticked_to=h2-target-resist/unit|src=h2-turret-e/electric-turret
+   1.200 Script @__level__/control.lua:22: H2|EV|damaged|419|h2-target-resist/unit|src=h2-beam-marker/beam|cause=h2-turret-e/electric-turret|20->0
+   1.200 Script @__level__/control.lua:22: H2|EV|script|419|h2-hit-d|src=h2-turret-d/electric-turret|cause=h2-turret-d/electric-turret|target=h2-target/unit
+   1.200 Script @__level__/control.lua:22: H2|EV|script|419|h2-hit|src=h2-turret-a/electric-turret|cause=h2-turret-a/electric-turret|target=h2-target/unit
+   1.200 Script @__level__/control.lua:22: H2|EV|damaged|419|h2-target/unit|src=h2-beam-script/beam|cause=h2-turret-a/electric-turret|20->20
+   1.200 Script @__level__/control.lua:22: H2|EV|damaged|420|h2-target/unit|src=h2-beam-plain/beam|cause=h2-turret-d/electric-turret|20->20
+   1.207 Script @__level__/control.lua:22: H2|EV|script|459|h2-hit|src=h2-turret-g/electric-turret|cause=h2-turret-g/electric-turret|target=h2-target-resist/unit
+   1.207 Script @__level__/control.lua:22: H2|EV|damaged|459|h2-target-resist/unit|src=h2-beam-script/beam|cause=h2-turret-g/electric-turret|20->0
+   1.207 Script @__level__/control.lua:22: H2|EV|created|459|h2-marker/sticker|sticked_to=h2-target/unit|src=h2-turret-f/electric-turret
+   1.207 Script @__level__/control.lua:22: H2|EV|created|459|h2-marker/sticker|sticked_to=h2-target-resist/unit|src=h2-turret-e/electric-turret
+   1.207 Script @__level__/control.lua:22: H2|EV|damaged|459|h2-target-resist/unit|src=h2-beam-marker/beam|cause=h2-turret-e/electric-turret|20->0
+   1.208 Script @__level__/control.lua:22: H2|EV|script|459|h2-hit-d|src=h2-turret-d/electric-turret|cause=h2-turret-d/electric-turret|target=h2-target/unit
+   1.208 Script @__level__/control.lua:22: H2|EV|script|459|h2-hit|src=h2-turret-a/electric-turret|cause=h2-turret-a/electric-turret|target=h2-target/unit
+   1.208 Script @__level__/control.lua:22: H2|EV|damaged|459|h2-target/unit|src=h2-beam-script/beam|cause=h2-turret-a/electric-turret|20->20
+   1.208 Script @__level__/control.lua:22: H2|EV|damaged|460|h2-target/unit|src=h2-beam-plain/beam|cause=h2-turret-d/electric-turret|20->20
+   1.215 Script @__level__/control.lua:22: H2|EV|script|499|h2-hit|src=h2-turret-g/electric-turret|cause=h2-turret-g/electric-turret|target=h2-target-resist/unit
+   1.215 Script @__level__/control.lua:22: H2|EV|damaged|499|h2-target-resist/unit|src=h2-beam-script/beam|cause=h2-turret-g/electric-turret|20->0
+   1.215 Script @__level__/control.lua:22: H2|EV|created|499|h2-marker/sticker|sticked_to=h2-target/unit|src=h2-turret-f/electric-turret
+   1.215 Script @__level__/control.lua:22: H2|EV|created|499|h2-marker/sticker|sticked_to=h2-target-resist/unit|src=h2-turret-e/electric-turret
+   1.215 Script @__level__/control.lua:22: H2|EV|damaged|499|h2-target-resist/unit|src=h2-beam-marker/beam|cause=h2-turret-e/electric-turret|20->0
+   1.215 Script @__level__/control.lua:22: H2|EV|script|499|h2-hit-d|src=h2-turret-d/electric-turret|cause=h2-turret-d/electric-turret|target=h2-target/unit
+   1.215 Script @__level__/control.lua:22: H2|EV|script|499|h2-hit|src=h2-turret-a/electric-turret|cause=h2-turret-a/electric-turret|target=h2-target/unit
+   1.215 Script @__level__/control.lua:22: H2|EV|damaged|499|h2-target/unit|src=h2-beam-script/beam|cause=h2-turret-a/electric-turret|20->20
+   1.215 Script @__level__/control.lua:22: H2|SUM|a|script=13|damaged=13|created=0|target transitions=0:nil 1:h2-target/unit
+   1.215 Script @__level__/control.lua:22: H2|SUM|d|script=13|damaged=12|created=0|target transitions=0:nil 1:h2-target/unit
+   1.215 Script @__level__/control.lua:22: H2|SUM|e|script=0|damaged=13|created=26|target transitions=0:nil 1:h2-target-resist/unit
+   1.215 Script @__level__/control.lua:22: H2|SUM|f|script=0|damaged=0|created=0|target transitions=0:nil 1:h2-target/unit
+   1.215 Script @__level__/control.lua:22: H2|SUM|g|script=13|damaged=13|created=0|target transitions=0:nil 1:h2-target-resist/unit
+   1.216 Script @__level__/control.lua:22: H2|EV|damaged|500|h2-target/unit|src=h2-beam-plain/beam|cause=h2-turret-d/electric-turret|20->20
+   1.216 Info RunTest.cpp:105: Test passed at tick 501
+   1.216 Info GlobalContext.cpp:763: Deleting active scenario.
+   1.233 Goodbye

@@ -1,0 +1,47 @@
+   0.000 2026-11-28 15:04:57; Factorio 2.1.25 (build 88022, mac-arm64, steam, space-age)
+   0.002 Operating system: macOS 27.2.1
+   0.002 Not rotating logs.
+   0.002 Program arguments: "/Users/versuffer/Library/Application Support/Steam/steamapps/common/Factorio/factorio.app/Contents/MacOS/factorio" "--test-scenario" "slowing-laser-proto-stickers/sticker-test" "--mod-directory" "/var/folders/vx/yj9n6dy966l8h4vwlhd__l_h0000gn/T/tmp.KZkw5qbqKf/mods" "--test-ticks" "30000" "--disable-audio" "--no-log-rotation" 
+   0.002 Config path: /Users/versuffer/Library/Application Support/factorio/config/config.ini
+   0.002 Read data path: /Users/versuffer/Library/Application Support/Steam/steamapps/common/Factorio/factorio.app/Contents/data
+   0.002 Write data path: /Users/versuffer/Library/Application Support/factorio [256309/471482MB]
+   0.002 Binaries path: /Users/versuffer/Library/Application Support/Steam/steamapps/common/Factorio/factorio.app/Contents
+   0.042 System info: [CPU: arm64, 12 cores, RAM: 24576 MB]
+   0.047 Running in headless mode
+   0.047 Audio is disabled
+   0.047 Info ModManager.cpp:455: FeatureFlag: expansion, expansion-shaders, freezing, quality, rail-bridges, segmented-units, space-travel, spoiling
+   0.048 Loading mod core 0.0.0 (data.lua)
+   0.055 Loading mod base 2.1.25 (data.lua)
+   0.139 Loading mod elevated-rails 2.1.25 (data.lua)
+   0.150 Loading mod recycler 2.1.25 (data.lua)
+   0.156 Loading mod quality 2.1.25 (data.lua)
+   0.163 Loading mod space-age 2.1.25 (data.lua)
+   0.295 Loading mod slowing-laser-proto-stickers 0.1.0 (data.lua)
+   0.303 Loading mod base 2.1.25 (data-updates.lua)
+   0.311 Loading mod recycler 2.1.25 (data-updates.lua)
+   0.328 Loading mod quality 2.1.25 (data-updates.lua)
+   0.336 Loading mod space-age 2.1.25 (data-updates.lua)
+   0.381 Checksum for core: 3872468720
+   0.381 Checksum of base: 139038227
+   0.381 Checksum of elevated-rails: 1429039930
+   0.381 Checksum of recycler: 3293728126
+   0.381 Checksum of quality: 4220722184
+   0.381 Checksum of space-age: 3286692524
+   0.381 Checksum of slowing-laser-proto-stickers: 3022051401
+   0.605 Prototype list checksum: 1269039691
+   0.641 Info PlayerData.cpp:566: Cloud player-data.json unavailable
+   0.641 Info PlayerData.cpp:580: Local player-data.json available
+   0.642 Factorio initialised
+   0.649 Blueprint storage "blueprint-storage-2.dat" was not found, trying to load previous version storage "blueprint-storage.dat"
+   1.370 Loading level.dat: 1064242 bytes.
+   1.370 Info Scenario.cpp:153: Map version 2.1.25-10
+   1.382 Blueprint storage "blueprint-storage-2.dat" was not found, trying to load previous version storage "blueprint-storage.dat"
+   1.383 Checksum for script __level__/control.lua: 3249608108
+   1.385 Error RunTest.cpp:67: Error loading scenario: The scenario level caused a non-recoverable error.
+Please report this error to the scenario author.
+
+Error while running event level::on_init()
+__level__/control.lua:793: attempt to index global 'coroutine' (a nil value)
+stack traceback:
+	__level__/control.lua:793: in function <__level__/control.lua:788>
+   1.426 Goodbye

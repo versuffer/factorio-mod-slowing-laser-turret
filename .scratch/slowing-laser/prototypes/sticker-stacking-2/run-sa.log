@@ -1,0 +1,134 @@
+   0.000 2026-11-28 15:39:14; Factorio 2.1.25 (build 88022, mac-arm64, steam, space-age)
+   0.001 Operating system: macOS 27.2.1
+   0.001 Not rotating logs.
+   0.001 Program arguments: "/Users/versuffer/Library/Application Support/Steam/steamapps/common/Factorio/factorio.app/Contents/MacOS/factorio" "--test-scenario" "slowing-laser-proto-stickers2/sticker-test-2" "--mod-directory" "/var/folders/vx/yj9n6dy966l8h4vwlhd__l_h0000gn/T/tmp.N901R3VIhJ/mods" "--test-ticks" "30000" "--disable-audio" "--no-log-rotation" 
+   0.001 Config path: /Users/versuffer/Library/Application Support/factorio/config/config.ini
+   0.001 Read data path: /Users/versuffer/Library/Application Support/Steam/steamapps/common/Factorio/factorio.app/Contents/data
+   0.001 Write data path: /Users/versuffer/Library/Application Support/factorio [256327/471482MB]
+   0.001 Binaries path: /Users/versuffer/Library/Application Support/Steam/steamapps/common/Factorio/factorio.app/Contents
+   0.048 System info: [CPU: arm64, 12 cores, RAM: 24576 MB]
+   0.053 Running in headless mode
+   0.053 Audio is disabled
+   0.053 Info ModManager.cpp:455: FeatureFlag: expansion, expansion-shaders, freezing, quality, rail-bridges, segmented-units, space-travel, spoiling
+   0.055 Loading mod core 0.0.0 (data.lua)
+   0.061 Loading mod base 2.1.25 (data.lua)
+   0.147 Loading mod elevated-rails 2.1.25 (data.lua)
+   0.158 Loading mod recycler 2.1.25 (data.lua)
+   0.164 Loading mod quality 2.1.25 (data.lua)
+   0.169 Loading mod space-age 2.1.25 (data.lua)
+   0.294 Loading mod slowing-laser-proto-stickers2 0.1.0 (data.lua)
+   0.302 Loading mod base 2.1.25 (data-updates.lua)
+   0.309 Loading mod recycler 2.1.25 (data-updates.lua)
+   0.320 Loading mod quality 2.1.25 (data-updates.lua)
+   0.328 Loading mod space-age 2.1.25 (data-updates.lua)
+   0.372 Checksum for core: 3872468720
+   0.372 Checksum of base: 139038227
+   0.372 Checksum of elevated-rails: 1429039930
+   0.372 Checksum of recycler: 3293728126
+   0.372 Checksum of quality: 4220722184
+   0.372 Checksum of space-age: 3286692524
+   0.372 Checksum of slowing-laser-proto-stickers2: 1268631087
+   0.589 Prototype list checksum: 1920887162
+   0.626 Info PlayerData.cpp:566: Cloud player-data.json unavailable
+   0.626 Info PlayerData.cpp:580: Local player-data.json available
+   0.628 Factorio initialised
+   0.635 Blueprint storage "blueprint-storage-2.dat" was not found, trying to load previous version storage "blueprint-storage.dat"
+   1.377 Loading level.dat: 849249 bytes.
+   1.377 Info Scenario.cpp:153: Map version 2.1.25-10
+   1.390 Blueprint storage "blueprint-storage-2.dat" was not found, trying to load previous version storage "blueprint-storage.dat"
+   1.391 Checksum for script __level__/control.lua: 3888995489
+  26.450 Script @__level__/control.lua:13: S2|INIT|sa=true quality=true os=nil os.clock=false
+  26.741 Script @__level__/control.lua:13: S2|RES|01-small-base|small-biter|q=normal|y20-50=0.1848|y80-110=0.1992|d20-50=0.1852|d80-110=0.1992|d200-230=0.1992|dend=0.1992|maxhp=15|attach=-|stickers@1=-|@30=-|@61=-|@120=-
+  26.805 Script @__level__/control.lua:13: S2|RES|02-small-95|small-biter|q=normal|y20-50=0.0039|y80-110=0.0125|d20-50=0.0055|d80-110=0.1648|d200-230=0.1992|dend=0.1722|maxhp=15|attach=ok(ttl=60,q=[LuaQualityPrototype: normal (quality)]) |stickers@1=s2-slow-95@59/[LuaQualityPrototype: normal (quality)]|@30=s2-slow-95@30/[LuaQualityPrototype: normal (quality)]|@61=-|@120=-
+  26.860 Script @__level__/control.lua:13: S2|RES|03-medium-base|medium-biter|q=normal|y20-50=0.2253|y80-110=0.2383|d20-50=0.2257|d80-110=0.2383|d200-230=0.2383|dend=0.2383|maxhp=75|attach=-|stickers@1=-|@30=-|@61=-|@120=-
+  26.925 Script @__level__/control.lua:13: S2|RES|04-medium-50|medium-biter|q=normal|y20-50=0.0165|y80-110=0.1439|d20-50=0.1030|d80-110=0.1612|d200-230=0.2383|dend=0.2337|maxhp=75|attach=ok(ttl=60,q=[LuaQualityPrototype: normal (quality)]) |stickers@1=s2-slow-a50@59/[LuaQualityPrototype: normal (quality)]|@30=s2-slow-a50@30/[LuaQualityPrototype: normal (quality)]|@61=-|@120=-
+  26.986 Script @__level__/control.lua:13: S2|RES|05-medium-50plus50|medium-biter|q=normal|y20-50=0.0036|y80-110=0.0320|d20-50=0.0535|d80-110=0.2018|d200-230=0.2383|dend=0.1517|maxhp=75|attach=ok(ttl=60,q=[LuaQualityPrototype: normal (quality)]) ok(ttl=60,q=[LuaQualityPrototype: normal (quality)]) |stickers@1=s2-slow-a50@59/[LuaQualityPrototype: normal (quality)],s2-slow-b50@59/[LuaQualityPrototype: normal (quality)]|@30=s2-slow-a50@30/[LuaQualityPrototype: normal (quality)],s2-slow-b50@30/[LuaQualityPrototype: normal (quality)]|@61=-|@120=-
+  27.043 Script @__level__/control.lua:13: S2|RES|06-medium-50twice|medium-biter|q=normal|y20-50=-0.0063|y80-110=0.0076|d20-50=0.1102|d80-110=0.2350|d200-230=0.2369|dend=0.1842|maxhp=75|attach=ok(ttl=60,q=[LuaQualityPrototype: normal (quality)]) ok(ttl=60,q=[LuaQualityPrototype: normal (quality)]) |stickers@1=s2-slow-a50@59/[LuaQualityPrototype: normal (quality)]|@30=s2-slow-a50@30/[LuaQualityPrototype: normal (quality)]|@61=-|@120=-
+  27.107 Script @__level__/control.lua:13: S2|RES|07-medium-95|medium-biter|q=normal|y20-50=0.0073|y80-110=0.0051|d20-50=0.0103|d80-110=0.2262|d200-230=0.1559|dend=0.2383|maxhp=75|attach=ok(ttl=60,q=[LuaQualityPrototype: normal (quality)]) |stickers@1=s2-slow-95@59/[LuaQualityPrototype: normal (quality)]|@30=s2-slow-95@30/[LuaQualityPrototype: normal (quality)]|@61=-|@120=-
+  27.163 Script @__level__/control.lua:13: S2|RES|08-medium-50-refreshed|medium-biter|q=normal|y20-50=0.1113|y80-110=0.1172|d20-50=0.1120|d80-110=0.1172|d200-230=0.2020|dend=0.1172|maxhp=75|attach=ok(ttl=60,q=[LuaQualityPrototype: normal (quality)]) |stickers@1=s2-slow-a50@59/[LuaQualityPrototype: normal (quality)]|@30=s2-slow-a50@60/[LuaQualityPrototype: normal (quality)]|@61=s2-slow-a50@59/[LuaQualityPrototype: normal (quality)]|@120=s2-slow-a50@60/[LuaQualityPrototype: normal (quality)]
+  27.216 Script @__level__/control.lua:13: S2|RES|09-big-base|big-biter|q=normal|y20-50=0.2156|y80-110=0.2266|d20-50=0.2160|d80-110=0.2266|d200-230=0.2266|dend=0.2266|maxhp=375|attach=-|stickers@1=-|@30=-|@61=-|@120=-
+  27.261 Script @__level__/control.lua:13: S2|RES|10-big-10|big-biter|q=normal|y20-50=0.1938|y80-110=0.2266|d20-50=0.1941|d80-110=0.2266|d200-230=0.2266|dend=0.2266|maxhp=375|attach=ok(ttl=60,q=[LuaQualityPrototype: normal (quality)]) |stickers@1=s2-slow-10@59/[LuaQualityPrototype: normal (quality)]|@30=s2-slow-10@30/[LuaQualityPrototype: normal (quality)]|@61=-|@120=-
+  27.300 Script @__level__/control.lua:13: S2|RES|11-behemoth-base|behemoth-biter|q=normal|y20-50=0.2824|y80-110=0.2969|d20-50=0.2829|d80-110=0.2969|d200-230=0.2969|dend=0.2969|maxhp=3000|attach=-|stickers@1=-|@30=-|@61=-|@120=-
+  27.338 Script @__level__/control.lua:13: S2|RES|12-behemoth-05|behemoth-biter|q=normal|y20-50=0.2695|y80-110=0.2969|d20-50=0.2698|d80-110=0.2969|d200-230=0.2969|dend=0.2969|maxhp=3000|attach=ok(ttl=60,q=[LuaQualityPrototype: normal (quality)]) |stickers@1=s2-slow-05@59/[LuaQualityPrototype: normal (quality)]|@30=s2-slow-05@30/[LuaQualityPrototype: normal (quality)]|@61=-|@120=-
+  27.377 Script @__level__/control.lua:13: S2|RES|13-spitter-base|medium-spitter|q=normal|y20-50=0.1530|y80-110=0.1641|d20-50=0.1534|d80-110=0.1641|d200-230=0.1641|dend=0.1641|maxhp=50|attach=-|stickers@1=-|@30=-|@61=-|@120=-
+  27.416 Script @__level__/control.lua:13: S2|RES|14-spitter-50|medium-spitter|q=normal|y20-50=0.0750|y80-110=0.1641|d20-50=0.0764|d80-110=0.1641|d200-230=0.1641|dend=0.1641|maxhp=50|attach=ok(ttl=60,q=[LuaQualityPrototype: normal (quality)]) |stickers@1=s2-slow-a50@59/[LuaQualityPrototype: normal (quality)]|@30=s2-slow-a50@30/[LuaQualityPrototype: normal (quality)]|@61=-|@120=-
+  27.455 Script @__level__/control.lua:13: S2|RES|15-medium-speed-half|medium-biter|q=normal|y20-50=-0.0077|y80-110=-0.0003|d20-50=0.1039|d80-110=0.1172|d200-230=0.1153|dend=0.1172|maxhp=75|attach=-|stickers@1=-|@30=-|@61=-|@120=-
+  27.495 Script @__level__/control.lua:13: S2|RES|16-medium-legendary-base|medium-biter|q=legendary|y20-50=0.2253|y80-110=0.2383|d20-50=0.2257|d80-110=0.2383|d200-230=0.2383|dend=0.2383|maxhp=187.5|attach=-|stickers@1=-|@30=-|@61=-|@120=-
+  27.534 Script @__level__/control.lua:13: S2|RES|17-medium-legendary-50|medium-biter|q=legendary|y20-50=0.1113|y80-110=0.2383|d20-50=0.1120|d80-110=0.2383|d200-230=0.2383|dend=0.2383|maxhp=187.5|attach=ok(ttl=60,q=[LuaQualityPrototype: normal (quality)]) |stickers@1=s2-slow-a50@59/[LuaQualityPrototype: normal (quality)]|@30=s2-slow-a50@30/[LuaQualityPrototype: normal (quality)]|@61=-|@120=-
+  27.572 Script @__level__/control.lua:13: S2|RES|18-wriggler-base|medium-wriggler-pentapod|q=normal|y20-50=-0.0026|y80-110=0.1634|d20-50=0.1452|d80-110=0.1640|d200-230=0.1797|dend=0.1776|maxhp=200|attach=-|stickers@1=-|@30=-|@61=-|@120=-
+  27.611 Script @__level__/control.lua:13: S2|RES|19-wriggler-50-always|medium-wriggler-pentapod|q=normal|y20-50=0.0822|y80-110=0.0898|d20-50=0.0834|d80-110=0.0898|d200-230=0.0898|dend=0.0898|maxhp=200|attach=ok(ttl=60,q=[LuaQualityPrototype: normal (quality)]) |stickers@1=s2-slow-a50@59/[LuaQualityPrototype: normal (quality)]|@30=s2-slow-a50@60/[LuaQualityPrototype: normal (quality)]|@61=s2-slow-a50@59/[LuaQualityPrototype: normal (quality)]|@120=s2-slow-a50@60/[LuaQualityPrototype: normal (quality)]
+  27.652 Script @__level__/control.lua:13: S2|RES|20-strafer-base|medium-strafer-pentapod|q=normal|y20-50=0.1355|y80-110=0.2987|d20-50=0.2663|d80-110=0.3058|d200-230=0.3220|dend=0.3218|maxhp=1400|attach=-|stickers@1=-|@30=-|@61=-|@120=-
+  27.692 Script @__level__/control.lua:13: S2|RES|21-strafer-50-always|medium-strafer-pentapod|q=normal|y20-50=-0.0522|y80-110=0.0982|d20-50=0.1126|d80-110=0.1214|d200-230=0.1346|dend=0.1292|maxhp=1400|attach=ok(ttl=60,q=[LuaQualityPrototype: normal (quality)]) |stickers@1=s2-slow-a50@59/[LuaQualityPrototype: normal (quality)]|@30=s2-slow-a50@60/[LuaQualityPrototype: normal (quality)]|@61=s2-slow-a50@59/[LuaQualityPrototype: normal (quality)]|@120=s2-slow-a50@60/[LuaQualityPrototype: normal (quality)]
+  27.733 Script @__level__/control.lua:13: S2|RES|22-stomper-base|medium-stomper-pentapod|q=normal|y20-50=0.0147|y80-110=0.0750|d20-50=0.2446|d80-110=0.2197|d200-230=0.2038|dend=0.1774|maxhp=8000|attach=-|stickers@1=-|@30=-|@61=-|@120=-
+  27.772 Script @__level__/control.lua:13: S2|RES|23-stomper-50-always|medium-stomper-pentapod|q=normal|y20-50=0.0141|y80-110=-0.0081|d20-50=0.0983|d80-110=0.1015|d200-230=0.1063|dend=0.0975|maxhp=8000|attach=ok(ttl=60,q=[LuaQualityPrototype: normal (quality)]) |stickers@1=s2-slow-a50@59/[LuaQualityPrototype: normal (quality)]|@30=s2-slow-a50@60/[LuaQualityPrototype: normal (quality)]|@61=s2-slow-a50@59/[LuaQualityPrototype: normal (quality)]|@120=s2-slow-a50@60/[LuaQualityPrototype: normal (quality)]
+  27.772 Script @__level__/control.lua:13: S2|RES|24-demolisher-attach|created small-demolisher/segmented-unit|attach=ERR:Can't create sticker, target does not accept stickers.|stickers=-
+  27.773 Script @__level__/control.lua:13: S2|RES|24-demolisher-attach|after 2 ticks stickers=-
+  27.801 Script @__level__/control.lua:13: S2|BLK|30-medium-80-always|t0-150=0.0436|stickers=s2-slow-80@60/[LuaQualityPrototype: normal (quality)]
+  27.826 Script @__level__/control.lua:13: S2|BLK|30-medium-80-always|t150-300=0.0469|stickers=s2-slow-80@60/[LuaQualityPrototype: normal (quality)]
+  27.850 Script @__level__/control.lua:13: S2|BLK|30-medium-80-always|t300-450=0.0469|stickers=s2-slow-80@60/[LuaQualityPrototype: normal (quality)]
+  27.874 Script @__level__/control.lua:13: S2|BLK|30-medium-80-always|t450-600=0.0469|stickers=s2-slow-80@60/[LuaQualityPrototype: normal (quality)]
+  27.899 Script @__level__/control.lua:13: S2|BLK|30-medium-80-always|t600-750=0.0469|stickers=s2-slow-80@60/[LuaQualityPrototype: normal (quality)]
+  27.924 Script @__level__/control.lua:13: S2|BLK|30-medium-80-always|t750-900=0.0469|stickers=s2-slow-80@60/[LuaQualityPrototype: normal (quality)]
+  27.949 Script @__level__/control.lua:13: S2|BLK|30-medium-80-always|t900-1050=0.0469|stickers=s2-slow-80@60/[LuaQualityPrototype: normal (quality)]
+  27.973 Script @__level__/control.lua:13: S2|BLK|30-medium-80-always|t1050-1200=0.0469|stickers=s2-slow-80@60/[LuaQualityPrototype: normal (quality)]
+  27.973 Script @__level__/control.lua:13: S2|RES|30-medium-80-always|medium-biter|q=normal|y20-50=0.0419|y80-110=0.0469|d20-50=0.0437|d80-110=0.0469|d200-230=0.0469|dend=0.0469|maxhp=75|attach=ok(ttl=60,q=[LuaQualityPrototype: normal (quality)]) |stickers@1=s2-slow-80@59/[LuaQualityPrototype: normal (quality)]|@30=s2-slow-80@60/[LuaQualityPrototype: normal (quality)]|@61=s2-slow-80@59/[LuaQualityPrototype: normal (quality)]|@120=s2-slow-80@60/[LuaQualityPrototype: normal (quality)]
+  27.999 Script @__level__/control.lua:13: S2|BLK|30-medium-85-always|t0-150=0.0323|stickers=s2-slow-85@60/[LuaQualityPrototype: normal (quality)]
+  28.024 Script @__level__/control.lua:13: S2|BLK|30-medium-85-always|t150-300=0.0352|stickers=s2-slow-85@60/[LuaQualityPrototype: normal (quality)]
+  28.049 Script @__level__/control.lua:13: S2|BLK|30-medium-85-always|t300-450=0.0352|stickers=s2-slow-85@60/[LuaQualityPrototype: normal (quality)]
+  28.074 Script @__level__/control.lua:13: S2|BLK|30-medium-85-always|t450-600=0.0352|stickers=s2-slow-85@60/[LuaQualityPrototype: normal (quality)]
+  28.098 Script @__level__/control.lua:13: S2|BLK|30-medium-85-always|t600-750=0.0352|stickers=s2-slow-85@60/[LuaQualityPrototype: normal (quality)]
+  28.122 Script @__level__/control.lua:13: S2|BLK|30-medium-85-always|t750-900=0.0352|stickers=s2-slow-85@60/[LuaQualityPrototype: normal (quality)]
+  28.146 Script @__level__/control.lua:13: S2|BLK|30-medium-85-always|t900-1050=0.0352|stickers=s2-slow-85@60/[LuaQualityPrototype: normal (quality)]
+  28.171 Script @__level__/control.lua:13: S2|BLK|30-medium-85-always|t1050-1200=0.0352|stickers=s2-slow-85@60/[LuaQualityPrototype: normal (quality)]
+  28.171 Script @__level__/control.lua:13: S2|RES|30-medium-85-always|medium-biter|q=normal|y20-50=0.0309|y80-110=0.0352|d20-50=0.0326|d80-110=0.0352|d200-230=0.0352|dend=0.0352|maxhp=75|attach=ok(ttl=60,q=[LuaQualityPrototype: normal (quality)]) |stickers@1=s2-slow-85@59/[LuaQualityPrototype: normal (quality)]|@30=s2-slow-85@60/[LuaQualityPrototype: normal (quality)]|@61=s2-slow-85@59/[LuaQualityPrototype: normal (quality)]|@120=s2-slow-85@60/[LuaQualityPrototype: normal (quality)]
+  28.196 Script @__level__/control.lua:13: S2|BLK|30-medium-88-always|t0-150=0.0249|stickers=s2-slow-88@60/[LuaQualityPrototype: normal (quality)]
+  28.221 Script @__level__/control.lua:13: S2|BLK|30-medium-88-always|t150-300=0.0273|stickers=s2-slow-88@60/[LuaQualityPrototype: normal (quality)]
+  28.245 Script @__level__/control.lua:13: S2|BLK|30-medium-88-always|t300-450=0.0273|stickers=s2-slow-88@60/[LuaQualityPrototype: normal (quality)]
+  28.270 Script @__level__/control.lua:13: S2|BLK|30-medium-88-always|t450-600=0.0273|stickers=s2-slow-88@60/[LuaQualityPrototype: normal (quality)]
+  28.295 Script @__level__/control.lua:13: S2|BLK|30-medium-88-always|t600-750=0.0273|stickers=s2-slow-88@60/[LuaQualityPrototype: normal (quality)]
+  28.320 Script @__level__/control.lua:13: S2|BLK|30-medium-88-always|t750-900=0.0273|stickers=s2-slow-88@60/[LuaQualityPrototype: normal (quality)]
+  28.345 Script @__level__/control.lua:13: S2|BLK|30-medium-88-always|t900-1050=0.0273|stickers=s2-slow-88@60/[LuaQualityPrototype: normal (quality)]
+  28.369 Script @__level__/control.lua:13: S2|BLK|30-medium-88-always|t1050-1200=0.0273|stickers=s2-slow-88@60/[LuaQualityPrototype: normal (quality)]
+  28.369 Script @__level__/control.lua:13: S2|RES|30-medium-88-always|medium-biter|q=normal|y20-50=0.0234|y80-110=0.0273|d20-50=0.0247|d80-110=0.0273|d200-230=0.0273|dend=0.0273|maxhp=75|attach=ok(ttl=60,q=[LuaQualityPrototype: normal (quality)]) |stickers@1=s2-slow-88@59/[LuaQualityPrototype: normal (quality)]|@30=s2-slow-88@60/[LuaQualityPrototype: normal (quality)]|@61=s2-slow-88@59/[LuaQualityPrototype: normal (quality)]|@120=s2-slow-88@60/[LuaQualityPrototype: normal (quality)]
+  28.394 Script @__level__/control.lua:13: S2|BLK|30-medium-90-always|t0-150=0.0205|stickers=s2-slow-90@60/[LuaQualityPrototype: normal (quality)]
+  28.418 Script @__level__/control.lua:13: S2|BLK|30-medium-90-always|t150-300=0.0234|stickers=s2-slow-90@60/[LuaQualityPrototype: normal (quality)]
+  28.442 Script @__level__/control.lua:13: S2|BLK|30-medium-90-always|t300-450=0.0223|stickers=s2-slow-90@60/[LuaQualityPrototype: normal (quality)]
+  28.466 Script @__level__/control.lua:13: S2|BLK|30-medium-90-always|t450-600=0.0234|stickers=s2-slow-90@60/[LuaQualityPrototype: normal (quality)]
+  28.491 Script @__level__/control.lua:13: S2|BLK|30-medium-90-always|t600-750=0.0234|stickers=s2-slow-90@60/[LuaQualityPrototype: normal (quality)]
+  28.516 Script @__level__/control.lua:13: S2|BLK|30-medium-90-always|t750-900=0.0234|stickers=s2-slow-90@60/[LuaQualityPrototype: normal (quality)]
+  28.540 Script @__level__/control.lua:13: S2|BLK|30-medium-90-always|t900-1050=0.0234|stickers=s2-slow-90@60/[LuaQualityPrototype: normal (quality)]
+  28.565 Script @__level__/control.lua:13: S2|BLK|30-medium-90-always|t1050-1200=0.0234|stickers=s2-slow-90@60/[LuaQualityPrototype: normal (quality)]
+  28.565 Script @__level__/control.lua:13: S2|RES|30-medium-90-always|medium-biter|q=normal|y20-50=0.0151|y80-110=0.0118|d20-50=0.0214|d80-110=0.0212|d200-230=0.0234|dend=0.0234|maxhp=75|attach=ok(ttl=60,q=[LuaQualityPrototype: normal (quality)]) |stickers@1=s2-slow-90@59/[LuaQualityPrototype: normal (quality)]|@30=s2-slow-90@60/[LuaQualityPrototype: normal (quality)]|@61=s2-slow-90@59/[LuaQualityPrototype: normal (quality)]|@120=s2-slow-90@60/[LuaQualityPrototype: normal (quality)]
+  28.590 Script @__level__/control.lua:13: S2|BLK|30-medium-92-always|t0-150=0.0152|stickers=s2-slow-92@60/[LuaQualityPrototype: normal (quality)]
+  28.614 Script @__level__/control.lua:13: S2|BLK|30-medium-92-always|t150-300=0.0156|stickers=s2-slow-92@60/[LuaQualityPrototype: normal (quality)]
+  28.639 Script @__level__/control.lua:13: S2|BLK|30-medium-92-always|t300-450=0.0156|stickers=s2-slow-92@60/[LuaQualityPrototype: normal (quality)]
+  28.664 Script @__level__/control.lua:13: S2|BLK|30-medium-92-always|t450-600=0.0159|stickers=s2-slow-92@60/[LuaQualityPrototype: normal (quality)]
+  28.689 Script @__level__/control.lua:13: S2|BLK|30-medium-92-always|t600-750=0.0158|stickers=s2-slow-92@60/[LuaQualityPrototype: normal (quality)]
+  28.713 Script @__level__/control.lua:13: S2|BLK|30-medium-92-always|t750-900=0.0156|stickers=s2-slow-92@60/[LuaQualityPrototype: normal (quality)]
+  28.737 Script @__level__/control.lua:13: S2|BLK|30-medium-92-always|t900-1050=0.0154|stickers=s2-slow-92@60/[LuaQualityPrototype: normal (quality)]
+  28.761 Script @__level__/control.lua:13: S2|BLK|30-medium-92-always|t1050-1200=0.0156|stickers=s2-slow-92@60/[LuaQualityPrototype: normal (quality)]
+  28.761 Script @__level__/control.lua:13: S2|RES|30-medium-92-always|medium-biter|q=normal|y20-50=0.0039|y80-110=0.0040|d20-50=0.0161|d80-110=0.0164|d200-230=0.0156|dend=0.0156|maxhp=75|attach=ok(ttl=60,q=[LuaQualityPrototype: normal (quality)]) |stickers@1=s2-slow-92@59/[LuaQualityPrototype: normal (quality)]|@30=s2-slow-92@60/[LuaQualityPrototype: normal (quality)]|@61=s2-slow-92@59/[LuaQualityPrototype: normal (quality)]|@120=s2-slow-92@60/[LuaQualityPrototype: normal (quality)]
+  28.785 Script @__level__/control.lua:13: S2|BLK|30-medium-94-always|t0-150=0.0114|stickers=s2-slow-94@60/[LuaQualityPrototype: normal (quality)]
+  28.810 Script @__level__/control.lua:13: S2|BLK|30-medium-94-always|t150-300=0.0117|stickers=s2-slow-94@60/[LuaQualityPrototype: normal (quality)]
+  28.834 Script @__level__/control.lua:13: S2|BLK|30-medium-94-always|t300-450=0.0094|stickers=s2-slow-94@60/[LuaQualityPrototype: normal (quality)]
+  28.858 Script @__level__/control.lua:13: S2|BLK|30-medium-94-always|t450-600=0.0000|stickers=s2-slow-94@60/[LuaQualityPrototype: normal (quality)]
+  28.881 Script @__level__/control.lua:13: S2|BLK|30-medium-94-always|t600-750=0.0000|stickers=s2-slow-94@60/[LuaQualityPrototype: normal (quality)]
+  28.907 Script @__level__/control.lua:13: S2|BLK|30-medium-94-always|t750-900=0.0000|stickers=s2-slow-94@60/[LuaQualityPrototype: normal (quality)]
+  28.932 Script @__level__/control.lua:13: S2|BLK|30-medium-94-always|t900-1050=0.0000|stickers=s2-slow-94@60/[LuaQualityPrototype: normal (quality)]
+  28.956 Script @__level__/control.lua:13: S2|BLK|30-medium-94-always|t1050-1200=0.0009|stickers=s2-slow-94@60/[LuaQualityPrototype: normal (quality)]
+  28.956 Script @__level__/control.lua:13: S2|RES|30-medium-94-always|medium-biter|q=normal|y20-50=0.0039|y80-110=0.0039|d20-50=0.0124|d80-110=0.0124|d200-230=0.0117|dend=0.0000|maxhp=75|attach=ok(ttl=60,q=[LuaQualityPrototype: normal (quality)]) |stickers@1=s2-slow-94@59/[LuaQualityPrototype: normal (quality)]|@30=s2-slow-94@60/[LuaQualityPrototype: normal (quality)]|@61=s2-slow-94@59/[LuaQualityPrototype: normal (quality)]|@120=s2-slow-94@60/[LuaQualityPrototype: normal (quality)]
+  28.981 Script @__level__/control.lua:13: S2|BLK|30-medium-95-always|t0-150=0.0091|stickers=s2-slow-95@60/[LuaQualityPrototype: normal (quality)]
+  29.005 Script @__level__/control.lua:13: S2|BLK|30-medium-95-always|t150-300=0.0083|stickers=s2-slow-95@60/[LuaQualityPrototype: normal (quality)]
+  29.030 Script @__level__/control.lua:13: S2|BLK|30-medium-95-always|t300-450=0.0000|stickers=s2-slow-95@60/[LuaQualityPrototype: normal (quality)]
+  29.053 Script @__level__/control.lua:13: S2|BLK|30-medium-95-always|t450-600=0.0000|stickers=s2-slow-95@60/[LuaQualityPrototype: normal (quality)]
+  29.077 Script @__level__/control.lua:13: S2|BLK|30-medium-95-always|t600-750=0.0000|stickers=s2-slow-95@60/[LuaQualityPrototype: normal (quality)]
+  29.101 Script @__level__/control.lua:13: S2|BLK|30-medium-95-always|t750-900=0.0005|stickers=s2-slow-95@60/[LuaQualityPrototype: normal (quality)]
+  29.125 Script @__level__/control.lua:13: S2|BLK|30-medium-95-always|t900-1050=0.0110|stickers=s2-slow-95@60/[LuaQualityPrototype: normal (quality)]
+  29.150 Script @__level__/control.lua:13: S2|BLK|30-medium-95-always|t1050-1200=0.0085|stickers=s2-slow-95@60/[LuaQualityPrototype: normal (quality)]
+  29.150 Script @__level__/control.lua:13: S2|RES|30-medium-95-always|medium-biter|q=normal|y20-50=0.0073|y80-110=0.0000|d20-50=0.0103|d80-110=0.0112|d200-230=0.0117|dend=0.0100|maxhp=75|attach=ok(ttl=60,q=[LuaQualityPrototype: normal (quality)]) |stickers@1=s2-slow-95@59/[LuaQualityPrototype: normal (quality)]|@30=s2-slow-95@60/[LuaQualityPrototype: normal (quality)]|@61=s2-slow-95@59/[LuaQualityPrototype: normal (quality)]|@120=s2-slow-95@60/[LuaQualityPrototype: normal (quality)]
+  29.152 Script @__level__/control.lua:13: S2|RES|25-cost-300-stickers|created 300 biters with stickers; attach failures=0; os.clock=false; attach+create seconds=?
+  29.227 Script @__level__/control.lua:13: S2|RES|25-cost-300-stickers|ticks=240|alive=300|with sticker=0|seconds=?
+  29.227 Script @__level__/control.lua:13: S2|DONE|jobs=32
+  29.228 Info RunTest.cpp:105: Test passed at tick 14163
+  29.228 Info GlobalContext.cpp:763: Deleting active scenario.
+  29.328 Goodbye

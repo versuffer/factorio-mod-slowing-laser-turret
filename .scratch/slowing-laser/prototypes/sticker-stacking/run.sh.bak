@@ -1,0 +1,104 @@
+#!/bin/bash
+# Throwaway runner for the sticker-stacking prototype (ticket 09).
+# Usage: ./run.sh [base|sa]
+#   base (default)  only base + this mod
+#   sa              base + space-age + quality + elevated-rails + recycler
+#
+# Recipe from .scratch/slowing-laser/research/packaging-rules.md section 6.
+# Unverified parts of the recipe (6.4 was never executed before this script):
+# whether --test-scenario needs anything beyond scenarios/<name>/control.lua,
+# whether listing bundled mods as enabled:false is accepted, whether the game
+# may run while another Factorio instance holds its write-data lock. The
+# script fails loudly; the full log is kept next to it either way.
+
+set -u
+
+HERE="$(cd "$(dirname "$0")" && pwd)"
+MOD_NAME="slowing-laser-proto-stickers"
+FACTORIO="/Users/versuffer/Library/Application Support/Steam/steamapps/common/Factorio/factorio.app/Contents/MacOS/factorio"
+GAME_DATA="/Users/versuffer/Library/Application Support/Steam/steamapps/common/Factorio/factorio.app/Contents/data"
+VARIANT="${1:-base}"
+
+if [ "$VARIANT" != "base" ] && [ "$VARIANT" != "sa" ]; then
+  echo "usage: $0 [base|sa]" >&2
+  exit 2
+fi
+
+if [ ! -f "$HERE/info.json" ]; then
+  echo "not a mod folder (no info.json): $HERE" >&2
+  exit 2
+fi
+
+if [ ! -x "$FACTORIO" ]; then
+  echo "factorio binary not found at: $FACTORIO" >&2
+  exit 2
+fi
+
+# Precedent (the user's other mod's test scripts): Factorio holds a lock on
+# its application-support directory, so refuse to run while a game is up.
+if [ "${ALLOW_RUNNING:-0}" != "1" ] && pgrep -f "factorio.app/Contents/MacOS/factorio" >/dev/null 2>&1; then
+  echo "a Factorio process seems to be running; close it first or set ALLOW_RUNNING=1" >&2
+  exit 3
+fi
+
+TMP="$(mktemp -d)"
+MODS="$TMP/mods"
+mkdir -p "$MODS"
+# The mods-folder entry must be named after the mod; the target folder here
+# is named sticker-stacking, so link it under the mod's own name.
+ln -s "$HERE" "$MODS/$MOD_NAME"
+
+if [ "$VARIANT" = "sa" ]; then
+  SA=true
+  for m in space-age quality elevated-rails recycler; do
+    if [ ! -d "$GAME_DATA/$m" ]; then
+      echo "warning: bundled mod '$m' not found in game data; the run will likely fail" >&2
+    fi
+  done
+else
+  SA=false
+fi
+
+# Hand-written mod-list.json; bundled mods are NOT copied here, the game
+# finds them in its own data folder (precedent: the user's other mod's tests).
+cat > "$MODS/mod-list.json" <<EOF
+{
+  "mods": [
+    { "name": "base", "enabled": true },
+    { "name": "space-age", "enabled": $SA },
+    { "name": "quality", "enabled": $SA },
+    { "name": "elevated-rails", "enabled": $SA },
+    { "name": "recycler", "enabled": $SA },
+    { "name": "$MOD_NAME", "enabled": true }
+  ]
+}
+EOF
+
+LOG="$TMP/run-$VARIANT.log"
+echo "variant '$VARIANT'; temp mods folder: $MODS"
+"$FACTORIO" \
+  --test-scenario "$MOD_NAME/sticker-test" \
+  --mod-directory "$MODS" \
+  --test-ticks 30000 \
+  --disable-audio \
+  --no-log-rotation \
+  > "$LOG" 2>&1
+RC=$?
+
+cp "$LOG" "$HERE/run-$VARIANT.log" || echo "warning: could not copy log into the prototype folder" >&2
+
+echo "--- RESULT lines ---"
+if grep -q 'RESULT|' "$LOG"; then
+  grep 'RESULT|' "$LOG" | sed 's/^.*RESULT|/RESULT|/'
+else
+  echo "(no RESULT lines; last 40 lines of the log follow)"
+  tail -n 40 "$LOG"
+fi
+echo "--- exit code: $RC (log kept at $HERE/run-$VARIANT.log) ---"
+
+if [ "$RC" -eq 0 ]; then
+  rm -rf "$TMP"
+else
+  echo "non-zero exit; temp folder kept for debugging: $TMP"
+fi
+exit $RC

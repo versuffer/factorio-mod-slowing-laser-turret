@@ -1,0 +1,41 @@
+   0.000 2026-11-28 15:43:01; Factorio 2.1.25 (build 88022, mac-arm64, steam, space-age)
+   0.001 Operating system: macOS 27.2.1
+   0.001 Not rotating logs.
+   0.001 Program arguments: "/Users/versuffer/Library/Application Support/Steam/steamapps/common/Factorio/factorio.app/Contents/MacOS/factorio" "--test-scenario" "slowing-laser-proto-e2e/e2e-test" "--mod-directory" "/var/folders/vx/yj9n6dy966l8h4vwlhd__l_h0000gn/T/tmp.fGLz9xPUEX/mods" "--test-ticks" "200000" "--disable-audio" "--no-log-rotation" 
+   0.001 Config path: /Users/versuffer/Library/Application Support/factorio/config/config.ini
+   0.001 Read data path: /Users/versuffer/Library/Application Support/Steam/steamapps/common/Factorio/factorio.app/Contents/data
+   0.001 Write data path: /Users/versuffer/Library/Application Support/factorio [256326/471482MB]
+   0.001 Binaries path: /Users/versuffer/Library/Application Support/Steam/steamapps/common/Factorio/factorio.app/Contents
+   0.045 System info: [CPU: arm64, 12 cores, RAM: 24576 MB]
+   0.048 Running in headless mode
+   0.048 Audio is disabled
+   0.048 Info ModManager.cpp:455: FeatureFlag: 
+   0.050 Loading mod core 0.0.0 (data.lua)
+   0.057 Loading mod base 2.1.25 (data.lua)
+   0.139 Loading mod slowing-laser-proto-e2e 0.1.0 (data.lua)
+   0.144 Loading mod base 2.1.25 (data-updates.lua)
+   0.168 Checksum for core: 3872468720
+   0.168 Checksum of base: 139038227
+   0.168 Checksum of slowing-laser-proto-e2e: 610447537
+   0.253 Prototype list checksum: 4128630806
+   0.271 Info PlayerData.cpp:566: Cloud player-data.json unavailable
+   0.271 Info PlayerData.cpp:580: Local player-data.json available
+   0.272 Factorio initialised
+   0.276 Blueprint storage "blueprint-storage-2.dat" was not found, trying to load previous version storage "blueprint-storage.dat"
+   1.084 Loading level.dat: 576930 bytes.
+   1.084 Info Scenario.cpp:153: Map version 2.1.25-10
+   1.094 Blueprint storage "blueprint-storage-2.dat" was not found, trying to load previous version storage "blueprint-storage.dat"
+   1.095 Checksum for script __level__/control.lua: 3070206596
+  53.558 Script @__level__/control.lua:20: E2E|INIT|sa=false quality=false test_arg=nil
+  55.131 Script @__level__/control.lua:20: E2E|RES|01-big-single-0pct|big-biter|q=normal|before(y-40..-20)=0.2266@0%|during(y36..56)=0.1133@50%|last y=100.10|ticks=897|hits=8|swaps=1|attach_errors=0|stuck=false
+  55.456 Script @__level__/control.lua:20: E2E|RES|02-behemoth-single|behemoth-biter|q=normal|before(y-40..-20)=0.2969@0%|during(y36..56)=0.2813@6%|last y=100.18|ticks=564|hits=3|swaps=1|attach_errors=0|stuck=false
+  56.357 Script @__level__/control.lua:20: E2E|RES|03-medium-cap|medium-biter|q=normal|before(y-40..-20)=0.2383@0%|during(y36..56)=?@-1%|last y=34.58|ticks=4000|hits=90|swaps=1|attach_errors=0|stuck=true@t691
+  56.542 Script @__level__/control.lua:20: E2E|RES|04-small-cap|small-biter|q=normal|before(y-40..-20)=0.1992@0%|during(y36..56)=?@-1%|last y=32.28|ticks=1061|hits=15|swaps=1|attach_errors=0|stuck=true@t760
+  56.657 Script @__level__/control.lua:20: E2E|RES|05-behemoth-two-turrets|behemoth-biter|q=normal|before(y-40..-20)=0.2969@0%|onlyB(y30..38)=0.2940@0%|both(y52..57)=0.2617@12%|last y=100.26|ticks=575|hits=7|swaps=3|attach_errors=0|stuck=false
+  56.780 Script @__level__/control.lua:20: E2E|RES|06-behemoth-second-destroyed|behemoth-biter|q=normal|onlyB(y30..38)=0.2940@0%|both(y52..57)=0.2617@12%|afterB(T+10..40)=0.2617@12%|after(T+105..130)=0.2813@6%|later(T+200..230)=0.2969@0%|destroyed@t422|last y=125.20|ticks=659|hits=7|swaps=3|attach_errors=0|stuck=false
+  56.949 Script @__level__/control.lua:20: E2E|RES|07-big-single-10pct|big-biter|q=normal|before(y-40..-20)=0.2266@0%|during(y36..56)=0.1133@50%|last y=100.10|ticks=895|hits=8|swaps=1|attach_errors=0|stuck=false
+  57.083 Script @__level__/control.lua:20: E2E|RES|10-damage-per-hit|stationary target under the 10% turret|hook hits=20|damage events=20|health loss per damage event=2.000|per hook hit=2.000
+  57.083 Script @__level__/control.lua:20: E2E|DONE|hits=158|skipped=0|swaps=11|attach_errors=0
+  57.084 Info RunTest.cpp:105: Test passed at tick 9463
+  57.084 Info GlobalContext.cpp:763: Deleting active scenario.
+  57.218 Goodbye

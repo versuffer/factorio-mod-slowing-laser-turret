@@ -1,0 +1,45 @@
+   0.000 2026-11-28 15:37:07; Factorio 2.1.25 (build 88022, mac-arm64, steam, space-age)
+   0.001 Operating system: macOS 27.2.1
+   0.001 Not rotating logs.
+   0.001 Program arguments: "/Users/versuffer/Library/Application Support/Steam/steamapps/common/Factorio/factorio.app/Contents/MacOS/factorio" "--test-scenario" "slowing-laser-proto-e2e/e2e-test" "--mod-directory" "/var/folders/vx/yj9n6dy966l8h4vwlhd__l_h0000gn/T/tmp.XvESy9cPpV/mods" "--test-ticks" "200000" "--test-arg" "noload" "--disable-audio" "--no-log-rotation" 
+   0.001 Config path: /Users/versuffer/Library/Application Support/factorio/config/config.ini
+   0.001 Read data path: /Users/versuffer/Library/Application Support/Steam/steamapps/common/Factorio/factorio.app/Contents/data
+   0.001 Write data path: /Users/versuffer/Library/Application Support/factorio [256332/471482MB]
+   0.001 Binaries path: /Users/versuffer/Library/Application Support/Steam/steamapps/common/Factorio/factorio.app/Contents
+   0.043 System info: [CPU: arm64, 12 cores, RAM: 24576 MB]
+   0.048 Running in headless mode
+   0.048 Audio is disabled
+   0.048 Info ModManager.cpp:455: FeatureFlag: expansion, expansion-shaders, freezing, quality, rail-bridges, segmented-units, space-travel, spoiling
+   0.049 Loading mod core 0.0.0 (data.lua)
+   0.056 Loading mod base 2.1.25 (data.lua)
+   0.138 Loading mod elevated-rails 2.1.25 (data.lua)
+   0.155 Loading mod recycler 2.1.25 (data.lua)
+   0.160 Loading mod quality 2.1.25 (data.lua)
+   0.165 Loading mod space-age 2.1.25 (data.lua)
+   0.287 Loading mod slowing-laser-proto-e2e 0.1.0 (data.lua)
+   0.295 Loading mod base 2.1.25 (data-updates.lua)
+   0.303 Loading mod recycler 2.1.25 (data-updates.lua)
+   0.314 Loading mod quality 2.1.25 (data-updates.lua)
+   0.321 Loading mod space-age 2.1.25 (data-updates.lua)
+   0.365 Checksum for core: 3872468720
+   0.365 Checksum of base: 139038227
+   0.365 Checksum of elevated-rails: 1429039930
+   0.365 Checksum of recycler: 3293728126
+   0.365 Checksum of quality: 4220722184
+   0.365 Checksum of space-age: 3286692524
+   0.365 Checksum of slowing-laser-proto-e2e: 610447537
+   0.588 Prototype list checksum: 3814253775
+   0.623 Info PlayerData.cpp:566: Cloud player-data.json unavailable
+   0.623 Info PlayerData.cpp:580: Local player-data.json available
+   0.624 Factorio initialised
+   0.631 Blueprint storage "blueprint-storage-2.dat" was not found, trying to load previous version storage "blueprint-storage.dat"
+   1.478 Loading level.dat: 737040 bytes.
+   1.478 Info Scenario.cpp:153: Map version 2.1.25-10
+   1.489 Blueprint storage "blueprint-storage-2.dat" was not found, trying to load previous version storage "blueprint-storage.dat"
+   1.490 Checksum for script __level__/control.lua: 2867844840
+   8.215 Script @__level__/control.lua:20: E2E|INIT|sa=true quality=true test_arg=noload
+   9.093 Script @__level__/control.lua:20: E2E|RES|cost-noload|ticks=3600|units alive=300|slowed now=0|hits=0|swaps=0|attach_errors=0
+   9.094 Script @__level__/control.lua:20: E2E|DONE|hits=0|skipped=0|swaps=0|attach_errors=0
+   9.094 Info RunTest.cpp:105: Test passed at tick 3601
+   9.094 Info GlobalContext.cpp:763: Deleting active scenario.
+   9.143 Goodbye

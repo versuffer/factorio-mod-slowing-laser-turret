@@ -1,0 +1,12 @@
+{
+  "name": "slowing-laser-proto-look",
+  "version": "1.0.0",
+  "title": "PROTOTYPE slowing laser: look",
+  "author": "slowing-laser wayfinder",
+  "description": "Throwaway look prototype: three tinted copies of the vanilla laser turret next to spawn plus immortal target biters. Pick the tints, then uninstall. Not a real mod.",
+  "factorio_version": "2.1",
+  "dependencies": [
+    "base >= 2.1.0",
+    "? space-age"
+  ]
+}

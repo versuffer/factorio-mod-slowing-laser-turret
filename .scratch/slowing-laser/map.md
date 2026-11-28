@@ -1,0 +1,102 @@
+# Slowing Laser
+
+Labels: wayfinder:map
+Status: complete — the specification is approved (28.11.2026)
+
+## Destination
+
+An approved, implementation-ready specification at `.scratch/slowing-laser/spec.md`: every design decision made, and the risky mechanics confirmed by throwaway prototypes, so that building the mod needs no further decisions. Building the mod itself is a separate effort.
+
+## Notes
+
+- **The idea as it arrived** (the user's original request, translated from Russian; later decisions supersede the struck-through points):
+  - A new laser type for the game: the slowing laser.
+  - Deals 10% of the regular laser's damage (a setting from 0% to 100%, default 10%).
+  - The laser's slow is a fixed amount: the more HP an enemy unit has, the less the laser slows it.
+  - Slows movement speed and ~~attack speed~~ (attack speed dropped — see Decisions so far).
+  - Cannot be placed on a space platform.
+  - Maximum slow of a unit is 95%. Effects of several slowing lasers on one unit stack.
+  - Beam colour: sky blue. Body colour: grey with a blue tint (winter).
+  - Consumes as much electricity as the regular laser. Recipe is the same as the regular laser's.
+  - Unlocked by its own research after the regular laser, costing ~~4×~~ as much (now 500 of each pack).
+  - Must work with Space Age and without it.
+  - Slow power: one slowing laser slows one ~~medium~~ big biter by 50%.
+- **Domain**: a Factorio 2.1 mod (Lua; data stage + control stage) that must work with and without Space Age. Factorio 2.0 is not supported.
+- **Primary sources on this machine**:
+  - Vanilla data 2.1.25: `/Users/versuffer/Library/Application Support/Steam/steamapps/common/Factorio/factorio.app/Contents/data` (`base/`, `core/`, `quality/`, `space-age/`, `elevated-rails/`).
+  - API docs 2.1.25: shipped with the game at `/Users/versuffer/Library/Application Support/Steam/steamapps/common/Factorio/factorio.app/Contents/doc-html` (offline, fast); the same online at `https://lua-api.factorio.com/latest/` — classes under `classes/`, prototypes under `prototypes/`, concepts under `concepts/`. Pages are huge single-line HTML: strip tags and grep. `core/lua/` does not exist on this install (the mod loader is compiled into the binary); the changelog is `data/changelog.txt`.
+  - Mirror: `https://raw.githubusercontent.com/wube/factorio-data/2.1.25/<path>` (GitHub's REST API is rate-limited here; use raw URLs).
+- **Game**: Factorio 2.1.25 (Steam, mac-arm64). User data in `/Users/versuffer/Library/Application Support/factorio/`; mods in its `mods/` folder.
+- **Skills**: grilling and domain-modeling by default; `research` for research tickets; `prototype` for prototype tickets. Vocabulary: `GLOSSARY.md` at the repo root.
+- **Language**: the map and the tickets are written in English. The spec exists in two files: `spec.md` in Russian, which the user read and approved and which is authoritative, and `spec.en.md`, an English reference copy for builders. Conversation with the user is in Russian.
+- **Handoff**: `handoff.md` in this folder is the starting point for the session that builds the mod — state, environment, working rules with the user, the list of this session's work to reuse, and a suggested build order. The recolouring script is kept at `prototypes/look/tools/recolor.py`.
+- **Planning, with one exception**: tickets produce decisions. The spec (the destination) is the only deliverable; prototypes are throwaway and the mod is not built in this effort.
+- **No git**: the repository is not under git. Research findings go to `.scratch/slowing-laser/research/<slug>.md` and prototypes to `.scratch/slowing-laser/prototypes/<slug>/` (linked into the game's `mods/` folder when they must be loaded) instead of throwaway branches.
+- **Prototype shape**: a prototype here is a throwaway Factorio mod. Its mechanics are measured by a headless test that **the user runs by hand**; agents only build the mod and the command, then read the output the user pastes back. Whatever needs eyes (the look) the user checks in game; screenshots answer look questions.
+- **Who launches the game**: the user first asked to run every test by hand, then told the parent agent to run the tests itself. Agents that build prototypes never launch the game; the parent session runs `prototypes/run-all.sh` and reads the logs. Whatever needs eyes (the look) the user checks in game.
+- **Headless tests**: the game runs a bounded test without a window: `--test-scenario [mod/]name` loads a scenario until a script calls `script.finish_test(passed)`, `--test-ticks N` is the time limit, `--mod-directory PATH` isolates the mods folder. There is no `--headless` switch in 2.1.25. Recipe with citations: [What are the packaging rules for a 2.1 mod that is optional-dependent on Space Age?](issues/08-packaging-rules.md), section 6 of its findings. The game must be closed while a test runs.
+- **Without Space Age** means two states, and the mod must work in both: no expansion owned at all, and the expansion owned with `space-age` switched off while `quality`, `elevated-rails` and `recycler` may stay on.
+- **Facts learned by running the tests (2.1.25)**:
+  - `script.on_tick` no longer exists: register with `script.on_event(defines.events.on_tick, handler)`.
+  - The game's Lua has no `coroutine` and no `os`; a scenario cannot time itself — time whole runs from the shell.
+  - `hidden` is an entity property, not a flag.
+  - Units are commanded with `unit.commandable.set_command{ type = defines.command.go_to_location, … }`.
+  - Chunks: `surface.request_to_generate_chunks(position, radius)` then `surface.force_generate_chunk_requests()`; radius 100 costs about 100 seconds, 50 is enough for a small test.
+  - A mod missing from `mod-list.json` is switched on automatically: list the four Space Age mods explicitly as disabled for a run without Space Age.
+  - Beam edits go in `beam.action.action_delivery.target_effects`.
+  - Turrets ignore indestructible units; a turret shoots a demolisher's segment entities.
+  - Units crawl smoothly up to 92% slow and stand still at 94–95%.
+  - `unit.stickers` is nil when a unit has none; `commandable` is nil for segmented units; `LuaEntity::minable` is read-only.
+  - To stop a turret by script write `disabled_by_script`: `active` is read-only, and a turret keeps firing at a target that turns indestructible after it was acquired (only indestructible units are never acquired).
+  - A layer with `flags = {"mask"}` and `apply_runtime_tint = true` is painted in the force's colour (the user's tip): in a recoloured copy of an entity, drop those layers or the force colour covers the recolouring.
+  - `--test-scenario` runs at full speed: thousands of ticks in seconds.
+- **Subagent model**: the user wants subagents launched for this effort to run on GLM 5.3 Flash (`zai-glm/glm-5.3-flash`) — set while charting, after the first research agents on the default model ran too slowly.
+
+## Decisions so far
+
+<!-- the index: one line per decision, then zoom the link for the detail the ticket holds -->
+
+- [Destination](issues/01-charting-round-1-decisions.md#destination): an approved, implementation-ready spec with the risky mechanics proven by throwaway prototypes; building the mod is a separate effort
+- [Slow is movement-only](issues/01-charting-round-1-decisions.md#slow-is-movement-only): delivered like the Tesla turret's slow (a sticker); slowing attack speed is dropped
+- [Any enemy unit is slowed](issues/01-charting-round-1-decisions.md#any-enemy-unit-is-slowed): biters, spitters, pentapods and modded units, by kind rather than by list; demolishers were excluded by a later decision
+- [Slow model](issues/01-charting-round-1-decisions.md#slow-model): from max HP with quality; a contribution lives 1 s after its laser's last hit; contributions add up to the slow cap, 95% when decided and lowered to 90% later
+- [Slow curve: how fast does slow fall with max HP?](issues/02-slow-curve-exponent.md): a plain inverse proportion; one laser slows a big biter (375 max HP) by 50%, so anything up to 197 max HP hits the cap with one laser
+- [Demolishers cannot take stickers — drop them, or slow them another way?](issues/14-demolishers-cannot-take-stickers.md): not slowed — the slowing laser shoots them as the regular laser does (no damage, by their 100% laser resistance), but nothing is slowed; the sticker route cannot reach them and the curve would have given them under 1%
+- [What does "without Space Age" mean?](issues/15-meaning-of-without-space-age.md): both — no expansion at all, and the expansion with `space-age` switched off; the mod must load and work in either
+- [Factorio 2.1 only](issues/01-charting-round-1-decisions.md#factorio-21-only)
+- [Graphics without new art](issues/01-charting-round-1-decisions.md#graphics-without-new-art): tinted vanilla beam, body, icon and indicator sticker — later changed: tinting alone cannot recolour the head or keep the beam bright, so the mod ships recoloured copies of the vanilla sprites
+- [Everything else as for the regular laser](issues/01-charting-round-1-decisions.md#everything-else-as-for-the-regular-laser-except): damage share setting 0–100% (10% by default), same energy, recipe, range, rate, hull and circuits; no space platforms; own technology at 500 of each pack; English only
+- [Not in v1](issues/01-charting-round-1-decisions.md#not-in-v1): tiers, slowing ammo for the player, a GUI, overhaul-mod compatibility work, mod portal
+- [How do stickers apply, stack and expire on units in 2.1?](issues/03-sticker-mechanics.md): a sticker is a plain entity — attached with `surface.create_entity{target = …}`, refreshed by writing `time_to_live`, its strength fixed by its prototype; only `unit`, `character`, `car` and `spider-vehicle` prototypes take stickers, so demolishers (`segmented-unit`) are out of its reach; the engine's stacking behaviour is left to the prototype
+- [Which beam hook reports turret and target on every hit, even with zero damage?](issues/04-beam-hit-hook.md): a `script` trigger effect in the shot, handled in `on_script_trigger_effect`; one trigger per shot; `on_entity_damaged` is out (no event on zero damage)
+- [How is placement on space platforms forbidden in 2.1?](issues/05-platform-ban.md): `surface_conditions` on the entity, behind the `space_travel` feature flag; no collision-mask route exists; the item, recipe and technology need nothing
+- [What vanilla values must the spec copy or derive from?](issues/06-vanilla-reference-values.md): the regular laser and every enemy's max HP pinned for 2.1.25; quality's max-HP multiplier is `1 + 0.3 × level`; the mod needs its own beam copy and must copy the turret after Space Age's data-updates
+- [What are the packaging rules for a 2.1 mod that is optional-dependent on Space Age?](issues/08-packaging-rules.md): `factorio_version` 2.1 with an optional `? space-age` dependency; headless tests through `--test-scenario` and an isolated `--mod-directory`
+- [Which fields recolour the beam, the turret body and the icon?](issues/07-recolor-fields.md): `tint` is valid on every beam, turret-body, sticker and icon layer; shadows and masks stay untinted; the mod needs its own beam copy; recommended tints are computed from sampled vanilla art, but only the look prototype can confirm them
+- [What does a beam-delivered script effect report?](issues/16-beam-script-effect.md): measured — a `script` effect in the beam's own action fires once per shot with the turret as source and the hit unit as target, at zero damage, at full laser resistance and without Space Age; a demolisher is hit as one of its segment entities
+- [Does sticker-based stacking slow behave as specified?](issues/09-sticker-stacking-prototype.md): measured — stickers slow every enemy unit by the stated share; different sticker types multiply, the same type does not stack, `time_to_live` refreshes; legendary units have more HP and the same speed; demolishers refuse stickers
+- [Does an end-to-end slowing laser apply slow from real beam hits?](issues/10-end-to-end-prototype.md): measured — one turret gives a big biter exactly 50%; stacking, the 1 s lifetime after a turret's destruction, the 10% damage share, quality-scaled HP and the demolisher skip all hold, with and without Space Age, at a negligible cost
+- [Units at the 95% cap stand still — keep the cap or lower it?](issues/17-cap-freezes-units.md): at 94–95% units stand still instead of crawling, so the cap is 90%
+- [Slow indicator: keep the frost effect, change it or remove it?](issues/18-indicator-sticker.md): kept — the frost effect marks a slowed unit and disappears the moment the slow ends
+- [Do the sky-blue beam and winter body look right?](issues/11-look-prototype.md): settled — recoloured copies of the vanilla sprites: the beam sky blue and as bright as the original, the head "winter" with every warm pixel recoloured, the frost indicator tinted sky blue
+- [Write the spec draft](issues/12-write-spec-draft.md): written — `.scratch/slowing-laser/spec.md`, every decision and measurement in one place, nothing left open
+- [Approve the spec](issues/13-approve-spec.md): approved as written on 28.11.2026 — the destination is reached
+
+## Not yet specified
+
+<!-- in-scope fog: can't be ticketed yet; graduates as the frontier advances -->
+
+- Nothing. Every ticket is closed and the destination is reached; building the mod is a separate effort.
+
+## Out of scope
+
+<!-- work ruled beyond the destination; closed, never graduates -->
+
+- Slowing attack speed — dropped by the user while charting: Factorio 2.1 has no native mechanism, and emulating it by reducing damage and swapping units for slowed clones were both rejected.
+- Slowing demolishers — dropped by the user while charting: the slowing laser shoots them as the regular laser does, but they cannot take stickers and the curve would have given them under 1%, so they get no damage and no slow.
+- Building the mod — a separate effort once the spec is approved.
+- Factorio 2.0 support.
+- Slowing stationary enemies (worms), characters, vehicles, robots or asteroids.
+- Tiers and upgrades, slowing ammunition for the player, a GUI.
+- Special compatibility with overhaul mods; the generic rules only.
+- Non-English locales; publishing to the mod portal.

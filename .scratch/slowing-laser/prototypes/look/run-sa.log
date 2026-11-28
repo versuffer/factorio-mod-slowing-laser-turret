@@ -1,0 +1,76 @@
+   0.000 2026-11-28 16:25:16; Factorio 2.1.25 (build 88022, mac-arm64, steam, space-age)
+   0.001 Operating system: macOS 27.2.1
+   0.001 Not rotating logs.
+   0.001 Program arguments: "/Users/versuffer/Library/Application Support/Steam/steamapps/common/Factorio/factorio.app/Contents/MacOS/factorio" "--test-scenario" "slowing-laser-proto-look/load-test" "--mod-directory" "/var/folders/vx/yj9n6dy966l8h4vwlhd__l_h0000gn/T/tmp.AGzBJoaC0D/mods" "--test-ticks" "200000" "--disable-audio" "--no-log-rotation" 
+   0.001 Config path: /Users/versuffer/Library/Application Support/factorio/config/config.ini
+   0.001 Read data path: /Users/versuffer/Library/Application Support/Steam/steamapps/common/Factorio/factorio.app/Contents/data
+   0.001 Write data path: /Users/versuffer/Library/Application Support/factorio [256218/471482MB]
+   0.002 Binaries path: /Users/versuffer/Library/Application Support/Steam/steamapps/common/Factorio/factorio.app/Contents
+   0.046 System info: [CPU: arm64, 12 cores, RAM: 24576 MB]
+   0.060 Running in headless mode
+   0.060 Audio is disabled
+   0.060 Info ModManager.cpp:455: FeatureFlag: expansion, expansion-shaders, freezing, quality, rail-bridges, segmented-units, space-travel, spoiling
+   0.062 Loading mod core 0.0.0 (data.lua)
+   0.073 Loading mod base 2.1.25 (data.lua)
+   0.216 Loading mod elevated-rails 2.1.25 (data.lua)
+   0.236 Loading mod recycler 2.1.25 (data.lua)
+   0.247 Loading mod quality 2.1.25 (data.lua)
+   0.253 Loading mod space-age 2.1.25 (data.lua)
+   0.533 Loading mod base 2.1.25 (data-updates.lua)
+   0.540 Loading mod recycler 2.1.25 (data-updates.lua)
+   0.556 Loading mod quality 2.1.25 (data-updates.lua)
+   0.565 Loading mod space-age 2.1.25 (data-updates.lua)
+   0.573 Loading mod slowing-laser-proto-look 1.0.0 (data-final-fixes.lua)
+   0.575 Script @__slowing-laser-proto-look__/data-final-fixes.lua:180: LOOKFILE|__base__/graphics/entity/circuit-connector/ccm-universal-04a-base-sequence.png
+   0.575 Script @__slowing-laser-proto-look__/data-final-fixes.lua:180: LOOKFILE|__base__/graphics/entity/circuit-connector/ccm-universal-04b-base-shadow-sequence.png
+   0.575 Script @__slowing-laser-proto-look__/data-final-fixes.lua:180: LOOKFILE|__base__/graphics/entity/circuit-connector/ccm-universal-04c-wire-sequence.png
+   0.575 Script @__slowing-laser-proto-look__/data-final-fixes.lua:180: LOOKFILE|__base__/graphics/entity/circuit-connector/ccm-universal-04d-wire-shadow-sequence.png
+   0.575 Script @__slowing-laser-proto-look__/data-final-fixes.lua:180: LOOKFILE|__base__/graphics/entity/circuit-connector/ccm-universal-04e-blue-LED-on-sequence.png
+   0.575 Script @__slowing-laser-proto-look__/data-final-fixes.lua:180: LOOKFILE|__base__/graphics/entity/circuit-connector/ccm-universal-04f-blue-LED-off-sequence.png
+   0.575 Script @__slowing-laser-proto-look__/data-final-fixes.lua:180: LOOKFILE|__base__/graphics/entity/circuit-connector/ccm-universal-04h-green-LED-sequence.png
+   0.575 Script @__slowing-laser-proto-look__/data-final-fixes.lua:180: LOOKFILE|__base__/graphics/entity/circuit-connector/ccm-universal-04i-red-LED-sequence.png
+   0.575 Script @__slowing-laser-proto-look__/data-final-fixes.lua:180: LOOKFILE|__base__/graphics/entity/laser-turret/laser-turret-base-shadow.png
+   0.575 Script @__slowing-laser-proto-look__/data-final-fixes.lua:180: LOOKFILE|__base__/graphics/entity/laser-turret/laser-turret-base.png
+   0.575 Script @__slowing-laser-proto-look__/data-final-fixes.lua:180: LOOKFILE|__base__/graphics/entity/laser-turret/laser-turret-raising-shadow.png
+   0.575 Script @__slowing-laser-proto-look__/data-final-fixes.lua:180: LOOKFILE|__base__/graphics/entity/laser-turret/laser-turret-raising-shadow.png
+   0.575 Script @__slowing-laser-proto-look__/data-final-fixes.lua:180: LOOKFILE|__base__/graphics/entity/laser-turret/laser-turret-raising-shadow.png
+   0.575 Script @__slowing-laser-proto-look__/data-final-fixes.lua:180: LOOKFILE|__base__/graphics/entity/laser-turret/laser-turret-reflection.png
+   0.575 Script @__slowing-laser-proto-look__/data-final-fixes.lua:180: LOOKFILE|__base__/graphics/entity/laser-turret/laser-turret-shooting-shadow.png
+   0.575 Script @__slowing-laser-proto-look__/data-final-fixes.lua:180: LOOKFILE|__base__/sound/fight/laser-turret-activate-1.ogg
+   0.575 Script @__slowing-laser-proto-look__/data-final-fixes.lua:180: LOOKFILE|__base__/sound/fight/laser-turret-activate-2.ogg
+   0.575 Script @__slowing-laser-proto-look__/data-final-fixes.lua:180: LOOKFILE|__base__/sound/fight/laser-turret-activate-3.ogg
+   0.575 Script @__slowing-laser-proto-look__/data-final-fixes.lua:180: LOOKFILE|__base__/sound/fight/laser-turret-deactivate-1.ogg
+   0.575 Script @__slowing-laser-proto-look__/data-final-fixes.lua:180: LOOKFILE|__base__/sound/fight/laser-turret-deactivate-2.ogg
+   0.575 Script @__slowing-laser-proto-look__/data-final-fixes.lua:180: LOOKFILE|__base__/sound/fight/laser-turret-deactivate-3.ogg
+   0.575 Script @__slowing-laser-proto-look__/data-final-fixes.lua:180: LOOKFILE|__base__/sound/fight/laser-turret-deactivate-4.ogg
+   0.575 Script @__slowing-laser-proto-look__/data-final-fixes.lua:180: LOOKFILE|__base__/sound/open-close/turret-close.ogg
+   0.575 Script @__slowing-laser-proto-look__/data-final-fixes.lua:180: LOOKFILE|__base__/sound/open-close/turret-open.ogg
+   0.575 Script @__slowing-laser-proto-look__/data-final-fixes.lua:180: LOOKFILE|__slowing-laser-proto-look__/graphics/turret/head-winter-raising.png
+   0.575 Script @__slowing-laser-proto-look__/data-final-fixes.lua:180: LOOKFILE|__slowing-laser-proto-look__/graphics/turret/head-winter-raising.png
+   0.575 Script @__slowing-laser-proto-look__/data-final-fixes.lua:180: LOOKFILE|__slowing-laser-proto-look__/graphics/turret/head-winter-raising.png
+   0.575 Script @__slowing-laser-proto-look__/data-final-fixes.lua:180: LOOKFILE|__slowing-laser-proto-look__/graphics/turret/head-winter-shooting-light.png
+   0.575 Script @__slowing-laser-proto-look__/data-final-fixes.lua:180: LOOKFILE|__slowing-laser-proto-look__/graphics/turret/head-winter-shooting.png
+   0.621 Checksum for core: 3872468720
+   0.621 Checksum of base: 139038227
+   0.621 Checksum of elevated-rails: 1429039930
+   0.621 Checksum of recycler: 3293728126
+   0.621 Checksum of quality: 4220722184
+   0.621 Checksum of space-age: 3286692524
+   0.621 Checksum of slowing-laser-proto-look: 3473141579
+   0.846 Prototype list checksum: 4288917514
+   0.887 Info PlayerData.cpp:566: Cloud player-data.json unavailable
+   0.887 Info PlayerData.cpp:580: Local player-data.json available
+   0.889 Factorio initialised
+   0.896 Blueprint storage "blueprint-storage-2.dat" was not found, trying to load previous version storage "blueprint-storage.dat"
+   1.629 Loading level.dat: 1074380 bytes.
+   1.629 Info Scenario.cpp:153: Map version 2.1.25-10
+   1.642 Blueprint storage "blueprint-storage-2.dat" was not found, trying to load previous version storage "blueprint-storage.dat"
+   1.642 Checksum for script __level__/control.lua: 3266149394
+   1.643 Checksum for script __slowing-laser-proto-look__/control.lua: 208716569
+   1.734 Script @__level__/control.lua:15: LOOK|second 7: all three firing|turrets=3/3|big biters=3/3|indicator stickers=2|beams=3
+   1.783 Script @__level__/control.lua:15: LOOK|second 11: turret 3 paused for 1 s|turrets=3/3|big biters=3/3|indicator stickers=1|beams=2
+   1.821 Script @__level__/control.lua:15: LOOK|second 14: turret 3 still paused|turrets=3/3|big biters=3/3|indicator stickers=1|beams=2
+   1.884 Script @__level__/control.lua:15: LOOK|second 19: turret 3 firing again|turrets=3/3|big biters=3/3|indicator stickers=2|beams=3
+   1.897 Info RunTest.cpp:105: Test passed at tick 1201
+   1.897 Info GlobalContext.cpp:763: Deleting active scenario.
+   1.933 Goodbye

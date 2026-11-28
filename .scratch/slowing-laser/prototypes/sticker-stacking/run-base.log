@@ -1,0 +1,36 @@
+   0.000 2026-11-28 15:04:55; Factorio 2.1.25 (build 88022, mac-arm64, steam, space-age)
+   0.001 Operating system: macOS 27.2.1
+   0.001 Not rotating logs.
+   0.001 Program arguments: "/Users/versuffer/Library/Application Support/Steam/steamapps/common/Factorio/factorio.app/Contents/MacOS/factorio" "--test-scenario" "slowing-laser-proto-stickers/sticker-test" "--mod-directory" "/var/folders/vx/yj9n6dy966l8h4vwlhd__l_h0000gn/T/tmp.qVp40beJgC/mods" "--test-ticks" "30000" "--disable-audio" "--no-log-rotation" 
+   0.001 Config path: /Users/versuffer/Library/Application Support/factorio/config/config.ini
+   0.001 Read data path: /Users/versuffer/Library/Application Support/Steam/steamapps/common/Factorio/factorio.app/Contents/data
+   0.001 Write data path: /Users/versuffer/Library/Application Support/factorio [256310/471482MB]
+   0.001 Binaries path: /Users/versuffer/Library/Application Support/Steam/steamapps/common/Factorio/factorio.app/Contents
+   0.044 System info: [CPU: arm64, 12 cores, RAM: 24576 MB]
+   0.047 Running in headless mode
+   0.047 Audio is disabled
+   0.047 Info ModManager.cpp:455: FeatureFlag: 
+   0.049 Loading mod core 0.0.0 (data.lua)
+   0.056 Loading mod base 2.1.25 (data.lua)
+   0.139 Loading mod slowing-laser-proto-stickers 0.1.0 (data.lua)
+   0.144 Loading mod base 2.1.25 (data-updates.lua)
+   0.166 Checksum for core: 3872468720
+   0.166 Checksum of base: 139038227
+   0.166 Checksum of slowing-laser-proto-stickers: 3022051401
+   0.249 Prototype list checksum: 572433768
+   0.266 Info PlayerData.cpp:566: Cloud player-data.json unavailable
+   0.266 Info PlayerData.cpp:580: Local player-data.json available
+   0.267 Factorio initialised
+   0.270 Blueprint storage "blueprint-storage-2.dat" was not found, trying to load previous version storage "blueprint-storage.dat"
+   0.981 Loading level.dat: 920250 bytes.
+   0.981 Info Scenario.cpp:153: Map version 2.1.25-10
+   0.991 Blueprint storage "blueprint-storage-2.dat" was not found, trying to load previous version storage "blueprint-storage.dat"
+   0.993 Checksum for script __level__/control.lua: 3249608108
+   0.995 Error RunTest.cpp:67: Error loading scenario: The scenario level caused a non-recoverable error.
+Please report this error to the scenario author.
+
+Error while running event level::on_init()
+__level__/control.lua:793: attempt to index global 'coroutine' (a nil value)
+stack traceback:
+	__level__/control.lua:793: in function <__level__/control.lua:788>
+   1.008 Goodbye

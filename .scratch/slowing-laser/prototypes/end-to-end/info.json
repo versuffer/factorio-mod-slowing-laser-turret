@@ -1,0 +1,8 @@
+{
+  "name": "slowing-laser-proto-e2e",
+  "version": "0.1.0",
+  "title": "PROTOTYPE slowing laser: end to end",
+  "author": "throwaway",
+  "factorio_version": "2.1",
+  "dependencies": ["base >= 2.1.0", "? space-age"]
+}
