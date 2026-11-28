@@ -221,3 +221,27 @@
 | Принудительный поиск при урезанном бюджете | 0.810 |
 
 Ссылка «переключатели выключены» осталась измерением 0.4.0: 0.598 против 0.630 (+0.03 мс за тик).
+
+## Релиз — 1.0.0 (29.11.2026)
+
+Пользователь назначил моду версию 1.0.0 и попросил релиз: README, обновлённое описание мода, никакого упоминания тестов в текстах для игрока и zip для портала. Всё сделано одной правкой и закоммичено: `087c5d6` — «Release 1.0.0», последний коммит на `main` на момент записи (релизные тексты и скрипт упаковки).
+
+### Релизные тексты
+
+- **`README.md`** (английский, для игроков): миниатюра, суть мода, Features, «How the slow works» с таблицей (малый кусака — 90%, потолок; большой — 50%; бегемот — около 6%), Settings — обе настройки при старте («Regular laser damage (%)» и «Slow coefficient»), Target priority — приоритет всегда включён, выключателя нет, Compatibility — Factorio 2.1.7+, с Space Age и без него, на космические платформы ставить нельзя, Installation, Development со ссылкой на репозиторий `https://github.com/versuffer/factorio-mod-slowing-laser-turret`. Раздела о лицензии нет — автор её ещё не выбрал.
+- **`changelog.txt`** в формате Factorio: «Version: 1.0.0 / Date: 29. 11. 2026 / Features:» и восемь строк возможностей.
+- **Описание мода**: `description` в `info.json` — «A support laser turret that slows the enemies it hits: 1.5x range, more slow with Laser Weapons Damage research, and it always goes for enemies that are not slowed yet.»; тот же текст в секции `[mod-description]` локали. В `info.json` добавлено поле `"homepage": "https://github.com/versuffer/factorio-mod-slowing-laser-turret"`.
+- Тесты в этих текстах не упоминаются нигде — так решил пользователь.
+
+### Упаковка портала
+
+- **`tools/package.sh`** (без аргументов) строит `dist/slowing-laser-turret_1.0.0.zip`. Имя и версию читает из `info.json`; раскладывает в одну верхнюю папку `slowing-laser-turret_1.0.0/` только белый список: обязательные `info.json`, `settings.lua`, `data.lua`, `data-final-fixes.lua`, `control.lua`, `locale/`, `graphics/`; необязательные `thumbnail.png`, `changelog.txt`; проверяет разбор staged `info.json` и белый список; пакует `zip` из родительской папки (упаковка изнутри потеряла бы префикс верхней папки); проверяет по архиву ровно одну верхнюю папку и отсутствие `__MACOSX`/`.DS_Store`/`.git`; печатает размер и SHA-256.
+- **Оставлено за бортом нарочно**: `scenarios/` (портал отклоняет тестовые сценарии), `tests/`, `tools/`, `docs/`, `.scratch/`, `images/`, `GLOSSARY.md`, `AGENTS.md`, скрипты установки-удаления. `/dist/` в `.gitignore`.
+- **Готовый zip**: `dist/slowing-laser-turret_1.0.0.zip`, 2 236 746 байт, 15 файлов внутри папки `slowing-laser-turret_1.0.0/` (23 записи архива, из них 8 записей-папок), SHA-256 `8cac948d1c41dabcffc9c4165e7ee45ad74bc7630f0165135c21c1f5f360f6eb`. Zip в git не хранится — собирается заново из исходников.
+
+### Проверки релиза — 29.11.2026 (игра закрыта, шаги ведущего)
+
+- **Тест загрузки версии 1.0.0** — `tests/run.sh base load-test` и `tests/run.sh sa load-test`, оба зелёные: `SLTEST|done|failures=0`, код выхода 0; логи `tests/run-base-load-test.log` и `tests/run-sa-load-test.log`.
+- **Дымовая проверка упакованного zip** — `dist/slowing-laser-turret_1.0.0.zip` распакован в чистую временную папку модов с рукописным `mod-list.json` (только `base`, четыре мода Space Age перечислены выключенными); карта создана через `--create` — код выхода 0, ошибок нет, в логе «Loading mod slowing-laser-turret 1.0.0»; затем то же с включённым Space Age — код выхода 0, ошибок нет.
+
+Остались только шаги пользователя: загрузить zip на портал — портал требует одну верхнюю папку `slowing-laser-turret_1.0.0/`, что скрипт гарантирует (`factorio_version` в `info.json` — «2.1»; имя мода на портале должно совпадать с `"name": "slowing-laser-turret"` из репозитория), — и выбрать лицензию.
