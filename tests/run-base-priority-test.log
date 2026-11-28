@@ -1,72 +1,71 @@
-   0.000 2026-11-28 23:35:14; Factorio 2.1.25 (build 88022, mac-arm64, steam, space-age)
+   0.000 2026-11-29 00:05:02; Factorio 2.1.25 (build 88022, mac-arm64, steam, space-age)
    0.001 Operating system: macOS 27.2.1
-   0.002 Not rotating logs.
-   0.002 Program arguments: "/Users/versuffer/Library/Application Support/Steam/steamapps/common/Factorio/factorio.app/Contents/MacOS/factorio" "--test-scenario" "slowing-laser-turret/priority-test" "--mod-directory" "/var/folders/vx/yj9n6dy966l8h4vwlhd__l_h0000gn/T/tmp.m20mn42V6V/mods" "--test-ticks" "30000" "--disable-audio" "--no-log-rotation" 
-   0.002 Config path: /Users/versuffer/Library/Application Support/factorio/config/config.ini
-   0.002 Read data path: /Users/versuffer/Library/Application Support/Steam/steamapps/common/Factorio/factorio.app/Contents/data
-   0.002 Write data path: /Users/versuffer/Library/Application Support/factorio [256090/471482MB]
-   0.002 Binaries path: /Users/versuffer/Library/Application Support/Steam/steamapps/common/Factorio/factorio.app/Contents
-   0.043 System info: [CPU: arm64, 12 cores, RAM: 24576 MB]
-   0.046 Running in headless mode
-   0.046 Audio is disabled
+   0.001 Not rotating logs.
+   0.001 Program arguments: "/Users/versuffer/Library/Application Support/Steam/steamapps/common/Factorio/factorio.app/Contents/MacOS/factorio" "--test-scenario" "slowing-laser-turret/priority-test" "--mod-directory" "/var/folders/vx/yj9n6dy966l8h4vwlhd__l_h0000gn/T/tmp.YpPIzC8V4M/mods" "--test-ticks" "30000" "--disable-audio" "--no-log-rotation" 
+   0.001 Config path: /Users/versuffer/Library/Application Support/factorio/config/config.ini
+   0.001 Read data path: /Users/versuffer/Library/Application Support/Steam/steamapps/common/Factorio/factorio.app/Contents/data
+   0.001 Write data path: /Users/versuffer/Library/Application Support/factorio [256044/471482MB]
+   0.001 Binaries path: /Users/versuffer/Library/Application Support/Steam/steamapps/common/Factorio/factorio.app/Contents
+   0.044 System info: [CPU: arm64, 12 cores, RAM: 24576 MB]
+   0.047 Running in headless mode
+   0.047 Audio is disabled
    0.047 Info ModManager.cpp:455: FeatureFlag: 
-   0.048 Loading mod settings slowing-laser-turret 0.4.0 (settings.lua)
-   0.048 Loading mod core 0.0.0 (data.lua)
+   0.048 Loading mod settings slowing-laser-turret 0.4.1 (settings.lua)
+   0.050 Loading mod core 0.0.0 (data.lua)
    0.056 Loading mod base 2.1.25 (data.lua)
-   0.139 Loading mod slowing-laser-turret 0.4.0 (data.lua)
-   0.145 Loading mod base 2.1.25 (data-updates.lua)
-   0.150 Loading mod slowing-laser-turret 0.4.0 (data-final-fixes.lua)
-   0.172 Checksum for core: 3872468720
-   0.172 Checksum of base: 139038227
-   0.172 Checksum of slowing-laser-turret: 2326790818
-   0.253 Prototype list checksum: 3378531156
-   0.269 Info PlayerData.cpp:566: Cloud player-data.json unavailable
-   0.269 Info PlayerData.cpp:580: Local player-data.json available
-   0.270 Factorio initialised
-   0.274 Blueprint storage "blueprint-storage-2.dat" was not found, trying to load previous version storage "blueprint-storage.dat"
-   1.021 Loading level.dat: 652023 bytes.
-   1.021 Info Scenario.cpp:153: Map version 2.1.25-10
-   1.032 Blueprint storage "blueprint-storage-2.dat" was not found, trying to load previous version storage "blueprint-storage.dat"
-   1.034 Checksum for script __level__/control.lua: 3426406330
-   1.035 Checksum for script __slowing-laser-turret__/control.lua: 3136302621
-   1.035 Script @__level__/control.lua:566: SLTEST|env|priority-test|space-age=false|players=0
-   1.446 Script @__level__/control.lua:611: SLTEST|setup|T=13|U1=16|U2=17|U3=18
-   1.447 Script @__level__/control.lua:219: SLTEST|note|turret=T|tick=0|target=nil
-   1.448 Script @__level__/control.lua:219: SLTEST|note|turret=T|tick=1|target=U1
-   1.455 Script @__level__/control.lua:79: SLTEST|ok|S1 locks the nearest unslowed unit|target=U1
-   1.528 Script @__level__/control.lua:79: SLTEST|ok|S1 keeps it|0 contradicting samples over 30-399
-   1.528 Script @__level__/control.lua:79: SLTEST|ok|S1 hits land on U1|9 hits
-   1.528 Script @__level__/control.lua:79: SLTEST|ok|S1 no hits on U2/U3|U2=0 U3=0
-   1.567 Script @__level__/control.lua:79: SLTEST|ok|S2 the lock is not broken by a nearer newcomer|0 contradicting samples over 400-599
-   1.567 Script @__level__/control.lua:79: SLTEST|ok|S2 no hits on the newcomer|0
-   1.567 Script @__level__/control.lua:137: SLTEST|note|tick=600|S nudged to 5.5,-0.5 (the spot was taken)
-   1.567 Script @__level__/control.lua:329: SLTEST|note|tick=600|U1 destroyed
-   1.568 Script @__level__/control.lua:219: SLTEST|note|turret=T|tick=601|target=U4
-   1.626 Script @__level__/control.lua:79: SLTEST|ok|S3 prefers an unslowed unit over a nearer slowed one|target=U4 at tick 601
-   1.626 Script @__level__/control.lua:79: SLTEST|ok|S3 never targets the slowed unit|nil
-   1.626 Script @__level__/control.lua:79: SLTEST|ok|S3 no hits on the slowed unit|0
-   1.626 Script @__level__/control.lua:79: SLTEST|ok|S3 first hit within 80 ticks|606
-   1.626 Script @__level__/control.lua:368: SLTEST|note|tick=900|S4 U4 walks to 0,80
-   1.689 Script @__level__/control.lua:248: SLTEST|note|tick=1212|U4 left the 35 range
-   1.690 Script @__level__/control.lua:219: SLTEST|note|turret=T|tick=1221|target=U2
-   1.697 Script @__level__/control.lua:79: SLTEST|ok|S4 releases a target that leaves the range|U2 at tick 1221 (unslowed at the change)
-   1.697 Script @__level__/control.lua:79: SLTEST|ok|S4 no hits after it left|0
-   1.697 Script @__level__/control.lua:269: SLTEST|note|tick=1252|U4 destroyed after its checks
-   1.726 Script @__level__/control.lua:219: SLTEST|note|turret=T2|tick=1401|target=V1
-   1.786 Script @__level__/control.lua:79: SLTEST|ok|S5 a turret built from a ghost with the switch off is left alone|0 contradicting samples over 1450-1699
-   1.786 Script @__level__/control.lua:79: SLTEST|ok|S5 hits land on V1|6 hits
-   1.786 Script @__level__/control.lua:79: SLTEST|ok|S5 no hits on V2|0
-   1.786 Script @__level__/control.lua:408: SLTEST|note|S6 skipped: no player in a test scenario — the checkbox is for the user's eyes
-   1.806 Script @__level__/control.lua:439: SLTEST|note|S7 skipped: the paste event cannot be raised without a player — copy-paste is for the user's eyes in game
-   1.867 Script @__level__/control.lua:219: SLTEST|note|turret=T3|tick=2101|target=W1
-   1.867 Script @__level__/control.lua:219: SLTEST|note|turret=T4|tick=2101|target=W2
-   1.874 Script @__level__/control.lua:219: SLTEST|note|turret=T4|tick=2131|target=W1
-   1.885 Script @__level__/control.lua:219: SLTEST|note|turret=T3|tick=2181|target=W2
-   1.932 Script @__level__/control.lua:79: SLTEST|ok|S8 two turrets do not share a target|distinct targets at tick 2101
-   1.932 Script @__level__/control.lua:79: SLTEST|ok|S8 both units get hits|W1=7 W2=6
-   1.932 Script @__level__/control.lua:484: SLTEST|note|S9 skipped: no player in a test scenario — the checkbox is for the user's eyes
-   1.953 Script @__level__/control.lua:498: SLTEST|note|no error
-   1.953 Script @__level__/control.lua:499: SLTEST|done|failures=0
-   1.953 Info RunTest.cpp:105: Test passed at tick 2501
-   1.953 Info GlobalContext.cpp:763: Deleting active scenario.
-   1.969 Goodbye
+   0.137 Loading mod slowing-laser-turret 0.4.1 (data.lua)
+   0.141 Loading mod base 2.1.25 (data-updates.lua)
+   0.146 Loading mod slowing-laser-turret 0.4.1 (data-final-fixes.lua)
+   0.170 Checksum for core: 3872468720
+   0.170 Checksum of base: 139038227
+   0.170 Checksum of slowing-laser-turret: 2326790818
+   0.249 Prototype list checksum: 3378531156
+   0.267 Info PlayerData.cpp:566: Cloud player-data.json unavailable
+   0.267 Info PlayerData.cpp:580: Local player-data.json available
+   0.268 Factorio initialised
+   0.272 Blueprint storage "blueprint-storage-2.dat" was not found, trying to load previous version storage "blueprint-storage.dat"
+   1.010 Loading level.dat: 588197 bytes.
+   1.010 Info Scenario.cpp:153: Map version 2.1.25-10
+   1.020 Blueprint storage "blueprint-storage-2.dat" was not found, trying to load previous version storage "blueprint-storage.dat"
+   1.021 Checksum for script __level__/control.lua: 4017038735
+   1.023 Checksum for script __slowing-laser-turret__/control.lua: 1709076404
+   1.023 Script @__level__/control.lua:511: SLTEST|env|priority-test|space-age=false
+   1.433 Script @__level__/control.lua:556: SLTEST|setup|T=12|U1=15|U2=16|U3=17
+   1.433 Script @__level__/control.lua:208: SLTEST|note|turret=T|tick=0|target=nil
+   1.434 Script @__level__/control.lua:208: SLTEST|note|turret=T|tick=1|target=U1
+   1.443 Script @__level__/control.lua:75: SLTEST|ok|S1 locks the nearest unslowed unit|target=U1
+   1.515 Script @__level__/control.lua:75: SLTEST|ok|S1 keeps it|0 contradicting samples over 31-398
+   1.515 Script @__level__/control.lua:75: SLTEST|ok|S1 hits land on U1|9 hits
+   1.515 Script @__level__/control.lua:75: SLTEST|ok|S1 no hits on U2/U3|U2=0 U3=0
+   1.554 Script @__level__/control.lua:75: SLTEST|ok|S2 the lock is not broken by a nearer newcomer|0 contradicting samples over 401-598
+   1.554 Script @__level__/control.lua:75: SLTEST|ok|S2 no hits on the newcomer|0
+   1.554 Script @__level__/control.lua:127: SLTEST|note|tick=600|S nudged to 5.5,-0.5 (the spot was taken)
+   1.554 Script @__level__/control.lua:318: SLTEST|note|tick=600|U1 destroyed
+   1.554 Script @__level__/control.lua:208: SLTEST|note|turret=T|tick=601|target=U4
+   1.611 Script @__level__/control.lua:75: SLTEST|ok|S3 prefers an unslowed unit over a nearer slowed one|target=U4 at tick 601
+   1.611 Script @__level__/control.lua:75: SLTEST|ok|S3 never targets the slowed unit|nil
+   1.611 Script @__level__/control.lua:75: SLTEST|ok|S3 no hits on the slowed unit|0
+   1.611 Script @__level__/control.lua:75: SLTEST|ok|S3 first hit within 80 ticks|605
+   1.611 Script @__level__/control.lua:357: SLTEST|note|tick=900|S4 U4 walks to 0,80
+   1.673 Script @__level__/control.lua:237: SLTEST|note|tick=1212|U4 left the 35 range
+   1.675 Script @__level__/control.lua:208: SLTEST|note|turret=T|tick=1221|target=U2
+   1.681 Script @__level__/control.lua:75: SLTEST|ok|S4 releases a target that leaves the range|U2 at tick 1221 (unslowed at the change)
+   1.681 Script @__level__/control.lua:75: SLTEST|ok|S4 no hits after it left|0
+   1.681 Script @__level__/control.lua:258: SLTEST|note|tick=1252|U4 destroyed after its checks
+   1.709 Script @__level__/control.lua:208: SLTEST|note|turret=T2|tick=1401|target=V1
+   1.725 Script @__level__/control.lua:208: SLTEST|note|turret=T2|tick=1481|target=V2
+   1.768 Script @__level__/control.lua:75: SLTEST|ok|S5 a turret built from a ghost gets the priority too|V2 first reported at tick 1481
+   1.768 Script @__level__/control.lua:75: SLTEST|ok|S5 keeps V2 once it has it|0 contradicting samples from 1481 to 1699
+   1.768 Script @__level__/control.lua:75: SLTEST|ok|S5 hits land on V2|5 hits
+   1.768 Script @__level__/control.lua:75: SLTEST|ok|S5 barely any hits on the pre-slowed V1|1 hits
+   1.848 Script @__level__/control.lua:208: SLTEST|note|turret=T3|tick=2101|target=W1
+   1.848 Script @__level__/control.lua:208: SLTEST|note|turret=T4|tick=2101|target=W2
+   1.854 Script @__level__/control.lua:208: SLTEST|note|turret=T4|tick=2131|target=W1
+   1.865 Script @__level__/control.lua:208: SLTEST|note|turret=T3|tick=2181|target=W2
+   1.911 Script @__level__/control.lua:75: SLTEST|ok|S8 two turrets do not share a target|distinct targets at tick 2101
+   1.911 Script @__level__/control.lua:75: SLTEST|ok|S8 both units get hits|W1=7 W2=6
+   1.911 Script @__level__/control.lua:443: SLTEST|note|no error
+   1.911 Script @__level__/control.lua:444: SLTEST|done|failures=0
+   1.911 Info RunTest.cpp:105: Test passed at tick 2401
+   1.911 Info GlobalContext.cpp:763: Deleting active scenario.
+   1.928 Goodbye

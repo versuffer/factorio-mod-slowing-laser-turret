@@ -1,54 +1,54 @@
-   0.000 2026-11-28 23:23:56; Factorio 2.1.25 (build 88022, mac-arm64, steam, space-age)
+   0.000 2026-11-29 00:02:18; Factorio 2.1.25 (build 88022, mac-arm64, steam, space-age)
    0.001 Operating system: macOS 27.2.1
    0.001 Not rotating logs.
-   0.001 Program arguments: "/Users/versuffer/Library/Application Support/Steam/steamapps/common/Factorio/factorio.app/Contents/MacOS/factorio" "--test-scenario" "slowing-laser-turret/platform-test" "--mod-directory" "/var/folders/vx/yj9n6dy966l8h4vwlhd__l_h0000gn/T/tmp.6XNmpxp3NN/mods" "--test-ticks" "30000" "--disable-audio" "--no-log-rotation" 
+   0.001 Program arguments: "/Users/versuffer/Library/Application Support/Steam/steamapps/common/Factorio/factorio.app/Contents/MacOS/factorio" "--test-scenario" "slowing-laser-turret/platform-test" "--mod-directory" "/var/folders/vx/yj9n6dy966l8h4vwlhd__l_h0000gn/T/tmp.9CWEIPojdi/mods" "--test-ticks" "30000" "--disable-audio" "--no-log-rotation" 
    0.001 Config path: /Users/versuffer/Library/Application Support/factorio/config/config.ini
    0.001 Read data path: /Users/versuffer/Library/Application Support/Steam/steamapps/common/Factorio/factorio.app/Contents/data
-   0.001 Write data path: /Users/versuffer/Library/Application Support/factorio [256091/471482MB]
+   0.001 Write data path: /Users/versuffer/Library/Application Support/factorio [256033/471482MB]
    0.001 Binaries path: /Users/versuffer/Library/Application Support/Steam/steamapps/common/Factorio/factorio.app/Contents
-   0.049 System info: [CPU: arm64, 12 cores, RAM: 24576 MB]
-   0.053 Running in headless mode
-   0.053 Audio is disabled
-   0.053 Info ModManager.cpp:455: FeatureFlag: expansion, expansion-shaders, freezing, quality, rail-bridges, segmented-units, space-travel, spoiling
-   0.054 Loading mod settings slowing-laser-turret 0.4.0 (settings.lua)
-   0.055 Loading mod core 0.0.0 (data.lua)
-   0.062 Loading mod base 2.1.25 (data.lua)
-   0.142 Loading mod elevated-rails 2.1.25 (data.lua)
-   0.157 Loading mod recycler 2.1.25 (data.lua)
-   0.162 Loading mod quality 2.1.25 (data.lua)
-   0.168 Loading mod space-age 2.1.25 (data.lua)
-   0.288 Loading mod slowing-laser-turret 0.4.0 (data.lua)
-   0.296 Loading mod base 2.1.25 (data-updates.lua)
-   0.303 Loading mod recycler 2.1.25 (data-updates.lua)
-   0.314 Loading mod quality 2.1.25 (data-updates.lua)
-   0.321 Loading mod space-age 2.1.25 (data-updates.lua)
-   0.329 Loading mod slowing-laser-turret 0.4.0 (data-final-fixes.lua)
-   0.372 Checksum for core: 3872468720
-   0.372 Checksum of base: 139038227
-   0.372 Checksum of elevated-rails: 1429039930
-   0.372 Checksum of recycler: 3293728126
-   0.372 Checksum of quality: 4220722184
-   0.372 Checksum of space-age: 3286692524
-   0.372 Checksum of slowing-laser-turret: 2326790818
-   0.589 Prototype list checksum: 4247590053
-   0.625 Info PlayerData.cpp:566: Cloud player-data.json unavailable
-   0.625 Info PlayerData.cpp:580: Local player-data.json available
-   0.626 Factorio initialised
-   0.633 Blueprint storage "blueprint-storage-2.dat" was not found, trying to load previous version storage "blueprint-storage.dat"
-   1.381 Loading level.dat: 830270 bytes.
-   1.381 Info Scenario.cpp:153: Map version 2.1.25-10
-   1.394 Blueprint storage "blueprint-storage-2.dat" was not found, trying to load previous version storage "blueprint-storage.dat"
-   1.395 Checksum for script __level__/control.lua: 1092523409
-   1.396 Checksum for script __slowing-laser-turret__/control.lua: 3136302621
-   1.397 Script @__level__/control.lua:24: SLTEST|ok|space age active|nil
-   1.397 Script @__level__/control.lua:24: SLTEST|ok|platform created|nil
-   1.428 Script @__level__/control.lua:24: SLTEST|ok|platform surface exists|nil
-   1.428 Script @__level__/control.lua:24: SLTEST|ok|surface is a space platform|platform-1
-   1.428 Script @__level__/control.lua:24: SLTEST|ok|slowing laser turret: surface_conditions = gravity min 1|1 condition(s)
-   1.428 Script @__level__/control.lua:24: SLTEST|ok|regular laser turret: no surface conditions|nil
-   1.428 Script @__level__/control.lua:24: SLTEST|ok|flamethrower turret: vanilla pressure condition present (vanilla precedent)|1 condition(s)
-   1.428 Script @__level__/control.lua:85: SLTEST|note|create_entity ignored surface conditions: built
-   1.428 Script @__level__/control.lua:89: SLTEST|done|failures=0
-   1.430 Info RunTest.cpp:105: Test passed at tick 1
-   1.430 Info GlobalContext.cpp:763: Deleting active scenario.
-   1.467 Goodbye
+   0.043 System info: [CPU: arm64, 12 cores, RAM: 24576 MB]
+   0.047 Running in headless mode
+   0.047 Audio is disabled
+   0.047 Info ModManager.cpp:455: FeatureFlag: expansion, expansion-shaders, freezing, quality, rail-bridges, segmented-units, space-travel, spoiling
+   0.048 Loading mod settings slowing-laser-turret 0.4.1 (settings.lua)
+   0.049 Loading mod core 0.0.0 (data.lua)
+   0.056 Loading mod base 2.1.25 (data.lua)
+   0.138 Loading mod elevated-rails 2.1.25 (data.lua)
+   0.150 Loading mod recycler 2.1.25 (data.lua)
+   0.156 Loading mod quality 2.1.25 (data.lua)
+   0.161 Loading mod space-age 2.1.25 (data.lua)
+   0.294 Loading mod slowing-laser-turret 0.4.1 (data.lua)
+   0.302 Loading mod base 2.1.25 (data-updates.lua)
+   0.309 Loading mod recycler 2.1.25 (data-updates.lua)
+   0.320 Loading mod quality 2.1.25 (data-updates.lua)
+   0.327 Loading mod space-age 2.1.25 (data-updates.lua)
+   0.335 Loading mod slowing-laser-turret 0.4.1 (data-final-fixes.lua)
+   0.378 Checksum for core: 3872468720
+   0.378 Checksum of base: 139038227
+   0.378 Checksum of elevated-rails: 1429039930
+   0.378 Checksum of recycler: 3293728126
+   0.378 Checksum of quality: 4220722184
+   0.378 Checksum of space-age: 3286692524
+   0.378 Checksum of slowing-laser-turret: 2326790818
+   0.598 Prototype list checksum: 4247590053
+   0.634 Info PlayerData.cpp:566: Cloud player-data.json unavailable
+   0.634 Info PlayerData.cpp:580: Local player-data.json available
+   0.635 Factorio initialised
+   0.642 Blueprint storage "blueprint-storage-2.dat" was not found, trying to load previous version storage "blueprint-storage.dat"
+   1.396 Loading level.dat: 881217 bytes.
+   1.396 Info Scenario.cpp:153: Map version 2.1.25-10
+   1.410 Blueprint storage "blueprint-storage-2.dat" was not found, trying to load previous version storage "blueprint-storage.dat"
+   1.410 Checksum for script __level__/control.lua: 1092523409
+   1.411 Checksum for script __slowing-laser-turret__/control.lua: 1709076404
+   1.411 Script @__level__/control.lua:24: SLTEST|ok|space age active|nil
+   1.412 Script @__level__/control.lua:24: SLTEST|ok|platform created|nil
+   1.442 Script @__level__/control.lua:24: SLTEST|ok|platform surface exists|nil
+   1.442 Script @__level__/control.lua:24: SLTEST|ok|surface is a space platform|platform-1
+   1.442 Script @__level__/control.lua:24: SLTEST|ok|slowing laser turret: surface_conditions = gravity min 1|1 condition(s)
+   1.442 Script @__level__/control.lua:24: SLTEST|ok|regular laser turret: no surface conditions|nil
+   1.443 Script @__level__/control.lua:24: SLTEST|ok|flamethrower turret: vanilla pressure condition present (vanilla precedent)|1 condition(s)
+   1.443 Script @__level__/control.lua:85: SLTEST|note|create_entity ignored surface conditions: built
+   1.443 Script @__level__/control.lua:89: SLTEST|done|failures=0
+   1.444 Info RunTest.cpp:105: Test passed at tick 1
+   1.444 Info GlobalContext.cpp:763: Deleting active scenario.
+   1.482 Goodbye

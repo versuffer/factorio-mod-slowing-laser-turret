@@ -23,16 +23,18 @@
 -- event), lazily on a turret's first hit, and refreshed when the force's laser damage bonus changes. Needs
 -- base 2.1.7 (LuaEntity::set_tooltip_field).
 --
--- Target priority (0.4.0, ticket 27): a turret with the switch on — the default — locks the nearest enemy
--- unit in range that is not slowed yet and is not locked by another such turret, and keeps firing at it
--- even once its own hits have slowed it; it leaves the target only when that target dies or leaves the
--- range, then chooses again. With no un-slowed enemy in range the turret targets like a regular laser
--- turret. The switch lives in the turret's own window and is carried by blueprint tags and by copy-paste
--- of settings. Measured engine facts (ticket 26): a target written to shooting_target is honoured at once
--- and kept while it is valid and in range, so the mod only ever assigns when it has nothing valid locked.
--- The check runs every PRIORITY_POLL ticks; the area searches a fresh choice costs are capped per poll
--- (QUERY_BUDGET), turrets that had to wait are served first at the next poll (oldest first), so heavy
--- fighting can neither pile the searches into one tick nor starve a turret.
+-- Target priority (0.4.1, ticket 27): every turret locks the nearest enemy unit in range that is
+-- not slowed yet and not locked by another turret, and keeps firing at it even once its own hits
+-- have slowed it; it leaves the target only when that target dies or leaves the range, then
+-- chooses again. With no un-slowed enemy in range the turret targets like a regular laser turret.
+-- This is the turret's permanent behaviour with no switch and no persistence: a relative-GUI
+-- widget cannot be placed inside the vanilla turret window (measured in game — all four anchor
+-- positions land outside the frame), so no per-turret switch is offered. Measured engine facts
+-- (ticket 26): a target written to shooting_target is honoured at once and kept while it is valid
+-- and in range, so the mod only ever assigns when it has nothing valid locked. The check runs
+-- every PRIORITY_POLL ticks; the area searches a fresh choice costs are capped per poll
+-- (QUERY_BUDGET), turrets that had to wait are served first at the next poll (oldest first), so
+-- heavy fighting can neither pile the searches into one tick nor starve a turret.
 
 local NAME = "slowing-laser-turret"
 local HIT_EFFECT = NAME .. "-hit"
@@ -44,15 +46,11 @@ local TOOLTIP_KEY = "tooltip.slowing-laser-turret-slow"
 local SETTING_COEFFICIENT = "slowing-laser-turret-slow-coefficient"
 local PRIORITY_POLL = 10 -- ticks between the target checks
 local PRIORITY_RANGE = 35 -- tiles a locked or candidate target may be away (the turret's range is 36)
-local PRIORITY_TAG = "slowing-laser-turret-priority" -- the blueprint tag that carries the switch
-local SWITCH_FLOW = "slowing-laser-turret-priority-flow" -- relative GUI element names
-local SWITCH_BOX = "slowing-laser-turret-priority-box"
 local REASSERT_LIMIT = 3 -- polls a dropped lock is re-assigned before it is given up
 local QUERY_BUDGET = 6 -- area searches per poll at most; the rest wait for the next poll
 
 local contributions, tracked, schedule, wearing
 local pass_due = false -- set in on_init and on_load: the first tick then gives every turret its line
-local ensure_switch -- defined with the switch GUI below; the per-load pass creates it for every player
 
 local function load_state()
   contributions = storage.contributions
@@ -119,16 +117,12 @@ local function show_tooltip(turret)
   end
 end
 
--- Set the line on every existing turret: run once on the first tick after every load. The switch
--- is created once per player on the same pass.
+-- Set the line on every existing turret: run once on the first tick after every load.
 local function tooltip_pass()
   for _, surface in pairs(game.surfaces) do
     for _, turret in ipairs(surface.find_entities_filtered { name = NAME }) do
       show_tooltip(turret)
     end
-  end
-  for _, player in pairs(game.players) do
-    pcall(ensure_switch, player)
   end
 end
 
@@ -209,10 +203,6 @@ end
 
 local poll_queries = 0 -- area searches made in the current poll, reset by priority_check
 
-local function priority_on(turret)
-  return not (storage.priority and storage.priority[turret.unit_number] == false)
-end
-
 local function is_enemy_unit(turret, e)
   return e.valid and (e.type == "unit" or e.type == "spider-unit") and e.force ~= nil
     and not turret.force.is_friend(e.force)
@@ -271,14 +261,14 @@ local function forget_turret(turret_id)
   release_lock(turret_id)
   storage.turrets[turret_id] = nil
   if storage.tooltip then storage.tooltip[turret_id] = nil end
-  if storage.priority then storage.priority[turret_id] = nil end
   if storage.wait then storage.wait[turret_id] = nil end
 end
 
--- The target check, every PRIORITY_POLL ticks. Turrets that waited for the query budget at an
--- earlier poll are served first (oldest wait first), so no turret starves.
+-- The target check, every PRIORITY_POLL ticks, over every turret the mod has met. Turrets that
+-- waited for the query budget at an earlier poll are served first (oldest wait first), so no
+-- turret starves.
 local function priority_check()
-  storage.turrets, storage.priority = storage.turrets or {}, storage.priority or {}
+  storage.turrets = storage.turrets or {}
   storage.lock, storage.lock_owner = storage.lock or {}, storage.lock_owner or {}
   storage.wait = storage.wait or {}
   poll_queries = 0
@@ -295,7 +285,7 @@ local function priority_check()
     local turret = storage.turrets[id]
     if not turret.valid then
       forget_turret(id)
-    elseif priority_on(turret) then
+    else
       local lock = storage.lock[id]
       local current = turret.shooting_target
       if lock then
@@ -325,8 +315,6 @@ local function priority_check()
         end
       end
       if storage.lock[id] then storage.wait[id] = nil end
-    else
-      storage.wait[id] = nil
     end
   end
 end
@@ -381,29 +369,14 @@ end)
 -- The tooltip line
 ----------------------------------------------------------------------------------------------------
 
--- A turret that appears by the player's or a robot's hand, as a clone, or from a revived ghost
--- gets its line at once. Blueprint and ghost tags carry the switch; a clone carries no tags, so
--- the destination's switch is copied from the source.
+-- A turret that appears by the player's or a robot's hand, or as a clone, gets its line at once.
 local function turret_appeared(ev)
   local turret = ev.entity or ev.destination
   if turret then show_tooltip(turret) end
-  if not (turret and turret.valid) then return end
-  if ev.tags and ev.tags[PRIORITY_TAG] == false then
-    storage.priority = storage.priority or {}
-    storage.priority[turret.unit_number] = false
-  elseif ev.source and ev.source.valid and ev.source.name == NAME then
-    local ok, err = pcall(function()
-      storage.priority = storage.priority or {}
-      storage.priority[turret.unit_number] = storage.priority[ev.source.unit_number] ~= false
-    end)
-    if not ok then log("slowing laser turret: clone switch copy failed: " .. tostring(err)) end
-  end
 end
 script.on_event(defines.events.on_built_entity, turret_appeared, { { filter = "name", name = NAME } })
 script.on_event(defines.events.on_robot_built_entity, turret_appeared, { { filter = "name", name = NAME } })
 script.on_event(defines.events.on_entity_cloned, turret_appeared, { { filter = "name", name = NAME } })
--- Ghosts revived by script raise this with the ghost's tags (a revived ghost carries the switch).
-script.on_event(defines.events.script_raised_revive, turret_appeared, { { filter = "name", name = NAME } })
 
 -- When a research changes the force's laser damage bonus, every turret of that force gets the new
 -- value. Other research triggers nothing: the bonus is compared with the remembered one, so the
@@ -419,126 +392,4 @@ script.on_event(defines.events.on_research_finished, function(ev)
       show_tooltip(turret)
     end
   end
-end)
-
-----------------------------------------------------------------------------------------------------
--- The priority switch
-----------------------------------------------------------------------------------------------------
-
--- The switch, once per player, anchored to the mod turret's own window: the game shows the
--- relative element only while that window is open, so nothing is destroyed on close; the state is
--- refreshed on every open.
-function ensure_switch(player)
-  local rel = player.gui.relative
-  local flow = rel[SWITCH_FLOW]
-  if not flow then
-    flow = rel.add
-    {
-      type = "flow",
-      name = SWITCH_FLOW,
-      anchor =
-      {
-        gui = defines.relative_gui_type.turret_gui,
-        position = defines.relative_gui_position.top,
-        name = NAME
-      }
-    }
-    flow.add
-    {
-      type = "checkbox",
-      name = SWITCH_BOX,
-      caption = { "gui.slowing-laser-turret-priority" },
-      tooltip = { "gui.slowing-laser-turret-priority-tooltip" },
-      state = true
-    }
-  end
-  return flow[SWITCH_BOX]
-end
-
--- Refresh the switch's state whenever a mod turret's window is opened.
-script.on_event(defines.events.on_gui_opened, function(ev)
-  local ok, err = pcall(function()
-    if ev.gui_type ~= defines.gui_type.entity then return end
-    local entity = ev.entity
-    if not (entity and entity.valid and entity.name == NAME) then return end
-    local player = game.get_player(ev.player_index)
-    if not player then return end
-    local box = ensure_switch(player)
-    box.state = priority_on(entity)
-  end)
-  if not ok then log("slowing laser turret: gui open failed: " .. tostring(err)) end
-end)
-
--- A click on the switch: remember the setting; switching off drops the lock at once. The turret is
--- read from player.opened (the event carries no entity), and the equality guard makes a script-set
--- state harmless whether or not writing it raises the event (undocumented).
-script.on_event(defines.events.on_gui_checked_state_changed, function(ev)
-  local ok, err = pcall(function()
-    local element = ev.element
-    if not (element and element.valid and element.name == SWITCH_BOX) then return end
-    local player = game.get_player(ev.player_index)
-    local turret = player and player.opened
-    if not (turret and turret.valid and turret.name == NAME) then return end
-    local want = element.state
-    if want ~= priority_on(turret) then
-      storage.priority = storage.priority or {}
-      storage.priority[turret.unit_number] = want
-      if not want then release_lock(turret.unit_number) end
-    end
-  end)
-  if not ok then log("slowing laser turret: gui switch failed: " .. tostring(err)) end
-end)
-
--- Write the switch into the blueprint: one tag per mapped turret, through the item stack or the
--- blueprint record from the shelf. The blueprint's own entity list is the primary source (each
--- entry carries entity_number); the mapping is a lazy userdata dictionary that only supports
--- indexing by that number, not pairs. The whole body is pcall'd: this optional persistence must
--- never break the game.
-script.on_event(defines.events.on_player_setup_blueprint, function(ev)
-  local ok, err = pcall(function()
-    local book = ev.stack or ev.record
-    if not book then return end
-    -- both LuaItemStack (via LuaItemCommon) and LuaRecord give the entity list through this method
-    local ok_list, entities = pcall(book.get_blueprint_entities, book)
-    if not ok_list or type(entities) ~= "table" or #entities == 0 then
-      -- no entity list at event time: bounded key probe of the lazy mapping, last resort
-      local misses = 0
-      for i = 1, 2000 do
-        local ok_key, entity = pcall(function() return ev.mapping and ev.mapping[i] end)
-        if not ok_key or entity == nil then
-          misses = misses + 1
-          if misses >= 2 then break end -- two empty keys in a row: past the end
-        else
-          misses = 0
-          if entity.valid and entity.name == NAME then
-            book.set_blueprint_entity_tag(i, PRIORITY_TAG, priority_on(entity))
-          end
-        end
-      end
-      return
-    end
-    for _, bp in ipairs(entities) do
-      if bp.name == NAME then
-        local source = ev.mapping and ev.mapping[bp.entity_number]
-        if source and source.valid and source.name == NAME then
-          book.set_blueprint_entity_tag(bp.entity_number, PRIORITY_TAG, priority_on(source))
-        end
-      end
-    end
-  end)
-  if not ok then log("slowing laser turret: blueprint tag failed: " .. tostring(err)) end
-end)
-
--- Copy-paste of settings copies the switch; a switch turned off drops the lock at once.
-script.on_event(defines.events.on_entity_settings_pasted, function(ev)
-  local ok, err = pcall(function()
-    local source, destination = ev.source, ev.destination
-    if not (source and source.valid and destination and destination.valid) then return end
-    if source.name ~= NAME or destination.name ~= NAME then return end
-    storage.priority = storage.priority or {}
-    local want = priority_on(source)
-    storage.priority[destination.unit_number] = want
-    if not want then release_lock(destination.unit_number) end
-  end)
-  if not ok then log("slowing laser turret: settings paste failed: " .. tostring(err)) end
 end)

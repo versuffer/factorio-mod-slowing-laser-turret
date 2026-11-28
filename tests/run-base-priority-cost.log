@@ -1,60 +1,56 @@
-   0.000 2026-11-28 23:35:31; Factorio 2.1.25 (build 88022, mac-arm64, steam, space-age)
-   0.001 Operating system: macOS 27.2.1
-   0.001 Not rotating logs.
-   0.001 Program arguments: "/Users/versuffer/Library/Application Support/Steam/steamapps/common/Factorio/factorio.app/Contents/MacOS/factorio" "--test-scenario" "slowing-laser-turret/priority-cost" "--mod-directory" "/var/folders/vx/yj9n6dy966l8h4vwlhd__l_h0000gn/T/tmp.ZRf7XYb7ik/mods" "--test-ticks" "30000" "--disable-audio" "--no-log-rotation" 
-   0.001 Config path: /Users/versuffer/Library/Application Support/factorio/config/config.ini
-   0.001 Read data path: /Users/versuffer/Library/Application Support/Steam/steamapps/common/Factorio/factorio.app/Contents/data
-   0.001 Write data path: /Users/versuffer/Library/Application Support/factorio [256090/471482MB]
+   0.000 2026-11-29 00:00:46; Factorio 2.1.25 (build 88022, mac-arm64, steam, space-age)
+   0.002 Operating system: macOS 27.2.1
+   0.002 Not rotating logs.
+   0.002 Program arguments: "/Users/versuffer/Library/Application Support/Steam/steamapps/common/Factorio/factorio.app/Contents/MacOS/factorio" "--test-scenario" "slowing-laser-turret/priority-cost" "--mod-directory" "/var/folders/vx/yj9n6dy966l8h4vwlhd__l_h0000gn/T/tmp.gRgCm3ylHm/mods" "--test-ticks" "30000" "--disable-audio" "--no-log-rotation" 
+   0.002 Config path: /Users/versuffer/Library/Application Support/factorio/config/config.ini
+   0.002 Read data path: /Users/versuffer/Library/Application Support/Steam/steamapps/common/Factorio/factorio.app/Contents/data
+   0.002 Write data path: /Users/versuffer/Library/Application Support/factorio [256035/471482MB]
    0.002 Binaries path: /Users/versuffer/Library/Application Support/Steam/steamapps/common/Factorio/factorio.app/Contents
-   0.043 System info: [CPU: arm64, 12 cores, RAM: 24576 MB]
-   0.046 Running in headless mode
-   0.046 Audio is disabled
-   0.047 Info ModManager.cpp:455: FeatureFlag: 
-   0.047 Loading mod settings slowing-laser-turret 0.4.0 (settings.lua)
-   0.048 Loading mod core 0.0.0 (data.lua)
-   0.056 Loading mod base 2.1.25 (data.lua)
-   0.135 Loading mod slowing-laser-turret 0.4.0 (data.lua)
-   0.140 Loading mod base 2.1.25 (data-updates.lua)
-   0.145 Loading mod slowing-laser-turret 0.4.0 (data-final-fixes.lua)
-   0.167 Checksum for core: 3872468720
-   0.167 Checksum of base: 139038227
-   0.167 Checksum of slowing-laser-turret: 2326790818
-   0.249 Prototype list checksum: 3378531156
-   0.267 Info PlayerData.cpp:566: Cloud player-data.json unavailable
-   0.268 Info PlayerData.cpp:580: Local player-data.json available
-   0.268 Factorio initialised
-   0.272 Blueprint storage "blueprint-storage-2.dat" was not found, trying to load previous version storage "blueprint-storage.dat"
-   1.026 Loading level.dat: 859046 bytes.
-   1.027 Info Scenario.cpp:153: Map version 2.1.25-10
-   1.040 Blueprint storage "blueprint-storage-2.dat" was not found, trying to load previous version storage "blueprint-storage.dat"
-   1.040 Checksum for script __level__/control.lua: 1919678186
-   1.041 Checksum for script __slowing-laser-turret__/control.lua: 3136302621
-   1.041 Script @__level__/control.lua:346: SLTEST|env|priority-cost|50 turrets x 3 biters
-   1.524 Script @__level__/control.lua:63: SLTEST|MARK|tick=0
-   1.526 Script @__level__/control.lua:98: SLTEST|note|tick=1|ghost path failed at 0,0, building normally
-   1.527 Script @__level__/control.lua:198: SLTEST|note|tick=1|turrets=50|via_ghosts=49|units=150
-   2.242 Script @__level__/control.lua:63: SLTEST|MARK|tick=1200
-   2.242 Script @__level__/control.lua:217: SLTEST|note|tick=1200|teardown destroyed=50 turrets
-   2.244 Script @__level__/control.lua:247: SLTEST|note|tick=1200|on set turrets=50|units=150
-   2.483 Script @__level__/control.lua:63: SLTEST|MARK|tick=1600|valid_targets=50
-   3.994 Script @__level__/control.lua:63: SLTEST|MARK|tick=4000|valid_targets=50
-   3.994 Script @__level__/control.lua:289: SLTEST|note|tick=4000|churn destroyed=50
-   4.119 Script @__level__/control.lua:289: SLTEST|note|tick=4200|churn destroyed=50
-   4.243 Script @__level__/control.lua:289: SLTEST|note|tick=4400|churn destroyed=50
-   4.369 Script @__level__/control.lua:289: SLTEST|note|tick=4600|churn destroyed=50
-   4.494 Script @__level__/control.lua:289: SLTEST|note|tick=4800|churn destroyed=50
-   4.620 Script @__level__/control.lua:289: SLTEST|note|tick=5000|churn destroyed=50
-   4.744 Script @__level__/control.lua:289: SLTEST|note|tick=5200|churn destroyed=50
-   4.872 Script @__level__/control.lua:289: SLTEST|note|tick=5400|churn destroyed=50
-   4.994 Script @__level__/control.lua:289: SLTEST|note|tick=5600|churn destroyed=50
-   5.119 Script @__level__/control.lua:289: SLTEST|note|tick=5800|churn destroyed=50
-   5.243 Script @__level__/control.lua:289: SLTEST|note|tick=6000|churn destroyed=50
-   5.366 Script @__level__/control.lua:289: SLTEST|note|tick=6200|churn destroyed=50
-   5.494 Script @__level__/control.lua:63: SLTEST|MARK|tick=6400|valid_targets=50|max_changes_per_tick=50
-   5.494 Script @__level__/control.lua:289: SLTEST|note|tick=6400|churn destroyed=50
-   5.495 Script @__level__/control.lua:324: SLTEST|note|tick=6400|preslowed=150 units, re-attached every 30 ticks
-   7.346 Script @__level__/control.lua:63: SLTEST|MARK|tick=8800|valid_targets=50
-   7.346 Script @__level__/control.lua:300: SLTEST|done|tick=8800|valid_targets=50|hook_hits=10665
-   7.347 Info RunTest.cpp:105: Test passed at tick 8801
-   7.347 Info GlobalContext.cpp:763: Deleting active scenario.
-   7.366 Goodbye
+   0.056 System info: [CPU: arm64, 12 cores, RAM: 24576 MB]
+   0.060 Running in headless mode
+   0.060 Audio is disabled
+   0.060 Info ModManager.cpp:455: FeatureFlag: 
+   0.061 Loading mod settings slowing-laser-turret 0.4.1 (settings.lua)
+   0.062 Loading mod core 0.0.0 (data.lua)
+   0.069 Loading mod base 2.1.25 (data.lua)
+   0.172 Loading mod slowing-laser-turret 0.4.1 (data.lua)
+   0.193 Loading mod base 2.1.25 (data-updates.lua)
+   0.200 Loading mod slowing-laser-turret 0.4.1 (data-final-fixes.lua)
+   0.230 Checksum for core: 3872468720
+   0.230 Checksum of base: 139038227
+   0.230 Checksum of slowing-laser-turret: 2326790818
+   0.316 Prototype list checksum: 3378531156
+   0.334 Info PlayerData.cpp:566: Cloud player-data.json unavailable
+   0.334 Info PlayerData.cpp:580: Local player-data.json available
+   0.336 Factorio initialised
+   0.339 Blueprint storage "blueprint-storage-2.dat" was not found, trying to load previous version storage "blueprint-storage.dat"
+   1.066 Loading level.dat: 976972 bytes.
+   1.066 Info Scenario.cpp:153: Map version 2.1.25-10
+   1.078 Blueprint storage "blueprint-storage-2.dat" was not found, trying to load previous version storage "blueprint-storage.dat"
+   1.079 Checksum for script __level__/control.lua: 2679433790
+   1.080 Checksum for script __slowing-laser-turret__/control.lua: 1709076404
+   1.080 Script @__level__/control.lua:265: SLTEST|env|priority-cost|50 turrets x 3 biters
+   1.537 Script @__level__/control.lua:55: SLTEST|MARK|tick=0
+   1.539 Script @__level__/control.lua:171: SLTEST|note|tick=1|turrets=50|units=150
+   1.797 Script @__level__/control.lua:55: SLTEST|MARK|tick=400|valid_targets=50
+   3.183 Script @__level__/control.lua:55: SLTEST|MARK|tick=2400|valid_targets=50
+   3.183 Script @__level__/control.lua:213: SLTEST|note|tick=2400|churn destroyed=50
+   3.319 Script @__level__/control.lua:213: SLTEST|note|tick=2600|churn destroyed=50
+   3.452 Script @__level__/control.lua:213: SLTEST|note|tick=2800|churn destroyed=50
+   3.584 Script @__level__/control.lua:213: SLTEST|note|tick=3000|churn destroyed=50
+   3.716 Script @__level__/control.lua:213: SLTEST|note|tick=3200|churn destroyed=50
+   3.851 Script @__level__/control.lua:213: SLTEST|note|tick=3400|churn destroyed=50
+   3.983 Script @__level__/control.lua:213: SLTEST|note|tick=3600|churn destroyed=50
+   4.118 Script @__level__/control.lua:213: SLTEST|note|tick=3800|churn destroyed=50
+   4.253 Script @__level__/control.lua:213: SLTEST|note|tick=4000|churn destroyed=50
+   4.384 Script @__level__/control.lua:213: SLTEST|note|tick=4200|churn destroyed=50
+   4.517 Script @__level__/control.lua:213: SLTEST|note|tick=4400|churn destroyed=50
+   4.651 Script @__level__/control.lua:213: SLTEST|note|tick=4600|churn destroyed=50
+   4.781 Script @__level__/control.lua:55: SLTEST|MARK|tick=4800|valid_targets=50|max_changes_per_tick=50
+   4.782 Script @__level__/control.lua:213: SLTEST|note|tick=4800|churn destroyed=50
+   4.782 Script @__level__/control.lua:243: SLTEST|note|tick=4800|preslowed=150 units, re-attached every 30 ticks
+   6.724 Script @__level__/control.lua:55: SLTEST|MARK|tick=7200|valid_targets=50
+   6.724 Script @__level__/control.lua:224: SLTEST|done|tick=7200|valid_targets=50|hook_hits=8702
+   6.725 Info RunTest.cpp:105: Test passed at tick 7201
+   6.725 Info GlobalContext.cpp:763: Deleting active scenario.
+   6.745 Goodbye

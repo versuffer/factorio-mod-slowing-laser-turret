@@ -1,6 +1,6 @@
 {
   "name": "slowing-laser-turret",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "title": "Slowing Laser Turret",
   "author": "versuffer",
   "description": "A laser turret that trades damage for slowing enemy units.",

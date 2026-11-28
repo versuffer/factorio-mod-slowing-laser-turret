@@ -1,9 +1,10 @@
--- Priority test (ticket 27): checks the 0.4.0 target priority from outside the mod — the turret
--- with the switch on locks the nearest un-slowed enemy in range, keeps it through its own slowing,
--- releases it on death or when it leaves the range, prefers un-slowed units over nearer slowed
--- ones, does not share a target with a neighbouring turret, and honours the switch carried by
--- ghost tags, copy-paste and the turret window's checkbox. One line per check, SLTEST|...; the
--- test passes only if every check holds. Run with tests/run.sh [base|sa] priority-test.
+-- Priority test (ticket 27): checks the target priority — since 0.4.1 the turret's permanent
+-- behaviour — from outside the mod: every turret locks the nearest un-slowed enemy in range,
+-- keeps it through its own slowing, releases it on death or when it leaves the range, prefers
+-- un-slowed units over nearer slowed ones, does not share a target with a neighbouring turret,
+-- and applies to turrets built by script and revived from ghosts alike. One line per check,
+-- SLTEST|...; the test passes only if every check holds. Run with tests/run.sh [base|sa]
+-- priority-test.
 --
 -- Phase table (windows are [start, end)):
 --   S1 ticks    0-400  T(0,0); U1(8,0) U2(0,9) U3(0,-10): T locks U1, the nearest unslowed, and
@@ -21,19 +22,16 @@
 --                      sticker the turret gave it by the time the check runs; the checks run
 --                      once, 40 ticks after the crossing (the walk is slowed, so the timing is
 --                      free), then the unit is destroyed
---   S5 tick   1400     T2(0,60) is revived from a ghost with the switch off; V1(0,66) pre-slowed
---      ticks 1400-1700 (re-sticked to 2400), V2(0,68) unslowed: T2 stays on V1 like a regular
---                      laser turret
---   S6 ticks  1700-1702  T's window: the checkbox exists and shows on; T2's: shows off (needs a
---                      player; a test scenario has none, so it is skipped with a note)
---   S7 tick   1800     skipped with a note: the paste event cannot run headlessly at all
---      ticks 1800-2100  (script.raise_event rejects on_entity_settings_pasted, copy_settings
---                      raises it only for a player); one informational copy_settings call, no
---                      checks; T2's switch therefore stays OFF after S5
---   S8 tick   2100     T3(60,0) T4(60,12) (switches on, built normally); W1(60,5) W2(60,7):
---      ticks 2100-2400  different targets by 2130, both units hit by 2400
---   S9 ticks  2400-2401  T2's window again: the checkbox shows on after the paste (needs a player)
---   end tick   2500    done; a tick limit at 6000 forces the finish
+--   S5 tick   1400     T2(0,60) is revived from a tags-less ghost; V1(0,66) pre-slowed (re-sticked
+--      ticks 1400-1700  to 2400), V2(0,68) unslowed: the revive raises no build event, so the mod
+--                      first tracks T2 through its own first hit (~1441) — the mod assigns V2 at
+--                      the next poll, and the engine reports it only once the turret has turned:
+--                      the first sample reading V2 must come by 1500, and from there to 1699 every
+--                      sample must stay V2; hits on V2 >= 4 by 1700, on V1 <= 1
+--   wait ticks 1700-2099  quiet; S8's turrets and units are built at 2100
+--   S8 tick   2100     T3(60,0) T4(60,12) built normally; W1(60,5) W2(60,7): different targets by
+--      ticks 2100-2400  2130, both units hit by 2400
+--   end tick   2400    done; a tick limit at 6000 forces the finish
 --
 -- Every unit is held at its home: each tick its commandable is re-issued a go_to_location command
 -- there (idle biters wander — ticket 26's first run drifted 65 tiles), except the walking S4 unit.
@@ -44,10 +42,7 @@ local NAME = "slowing-laser-turret"
 local HIT_EFFECT = NAME .. "-hit"
 local SLOW_PREFIX = NAME .. "-slow-"
 local STICKER_50 = NAME .. "-slow-50"
-local PRIORITY_TAG = "slowing-laser-turret-priority"
-local FLOW = "slowing-laser-turret-priority-flow"
-local BOX = "slowing-laser-turret-priority-box"
-local END_TICK = 2500
+local END_TICK = 2400
 local TICK_LIMIT = 6000
 
 local failures = 0
@@ -64,8 +59,9 @@ local last_target = {} -- turret key -> last sampled unit_number or false
 local hits = {} -- { tick = , src = , tgt = } one entry per hook hit
 local slowed_at = {} -- name -> tick -> true/false: did the unit wear a slow sticker at that tick
 local excluded = {} -- name -> true: hold_units leaves it alone (the walking S4 unit)
-local player -- the run's first player, if any (a test scenario has none)
-local s1_bad, s2_bad, s5_bad = 0, 0, 0 -- samples contradicting the S1/S2/S5 expectation
+local s1_bad, s2_bad = 0, 0 -- samples contradicting the S1/S2 expectation
+local s5_bad = 0 -- samples contradicting the S5 expectation once the target has arrived
+local s5_on, s5_first_bad -- S5: the first tick T2 reports V2, the first contradicting tick
 local s3_saw_s, s3_num, s3_tick -- S3: saw the slowed unit as target; the new target and its tick
 local L_num, L_name, left_tick, s4_done -- S4: the walking unit, its leave tick, checks state
 local s8_tick -- S8: the first tick with two different targets
@@ -84,12 +80,6 @@ end
 local function first_player()
   for _, p in pairs(game.players) do return p end
   return nil
-end
-
-local function count_players()
-  local n = 0
-  for _ in pairs(game.players) do n = n + 1 end
-  return n
 end
 
 local function name_of(num)
@@ -153,15 +143,14 @@ local function register_turret(key, t)
   turret_key[t.unit_number] = key
 end
 
--- Turret T2 must come from a ghost that carries the switch OFF (the S5 premise); if the ghost
--- path fails the turret is built normally and the failure is recorded as such.
+-- Turret T2 comes from a ghost revived by script (the ghost carries no tags — the priority has
+-- none to carry); a failed ghost path falls back to a normal build and is recorded as a failure.
 local function build_t2()
   local ok, ghost = pcall(function()
     return surface.create_entity
       { name = "entity-ghost", inner_name = NAME, position = { 0, 60 }, force = "player", create_build_effect = false }
   end)
   if ok and ghost and ghost.valid then
-    ghost.tags = { [PRIORITY_TAG] = false }
     local revived = pcall(function() ghost.revive { raise_revive = true } end)
     local found = revived and surface.find_entities_filtered { name = NAME, position = { 0, 60 }, radius = 0.5 }
     local t = found and found[1]
@@ -285,11 +274,11 @@ steps.s1 = function(t)
   if t == 30 then
     local num = targets.T and targets.T[30]
     check(num == U1, "S1 locks the nearest unslowed unit", "target=" .. name_of(num))
-  elseif t > 30 and targets.T and targets.T[t] ~= U1 then
+  elseif t > 30 and t < 399 and targets.T and targets.T[t] ~= U1 then
     s1_bad = s1_bad + 1
   end
   if t == 399 then
-    check(s1_bad == 0, "S1 keeps it", s1_bad .. " contradicting samples over 30-399")
+    check(s1_bad == 0, "S1 keeps it", s1_bad .. " contradicting samples over 31-398")
     check(hits_on(U1, 30, 400) >= 7, "S1 hits land on U1", hits_on(U1, 30, 400) .. " hits")
     check(hits_on(U2, 0, 400) + hits_on(U3, 0, 400) == 0, "S1 no hits on U2/U3",
       "U2=" .. hits_on(U2, 0, 400) .. " U3=" .. hits_on(U3, 0, 400))
@@ -305,12 +294,12 @@ steps.s2 = function(t)
     if U4 == nil then
       check(false, "S2 the lock is not broken by a nearer newcomer", "U4 spawn failed")
     end
-  elseif t > 400 and targets.T and targets.T[t] ~= U1 then
+  elseif t > 400 and t < 599 and targets.T and targets.T[t] ~= U1 then
     s2_bad = s2_bad + 1
   end
   if t == 599 then
     check(s2_bad == 0, "S2 the lock is not broken by a nearer newcomer",
-      s2_bad .. " contradicting samples over 400-599")
+      s2_bad .. " contradicting samples over 401-598")
     check(hits_on(U4, 400, 600) == 0, "S2 no hits on the newcomer", tostring(hits_on(U4, 400, 600)))
     stage = "s3"
   end
@@ -330,7 +319,7 @@ steps.s3 = function(t)
     else
       check(false, "S3 prefers an unslowed unit over a nearer slowed one", "U1 was already gone")
     end
-  elseif t > 600 and targets.T then
+  elseif t > 600 and t < 899 and targets.T then
     local num = targets.T[t]
     if num == S then s3_saw_s = true end
     if s3_num == nil and num ~= nil and num ~= S and (num == U2 or num == U3 or num == U4) then
@@ -374,8 +363,10 @@ steps.s4 = function(t)
   if t == 1399 then stage = "s5" end
 end
 
--- S5: T2 from a switch-off ghost must behave like a regular laser turret: the nearest unit (the
--- pre-slowed V1) from tick 1450 on, never V2.
+-- S5: a turret built from a ghost gets the priority too. The ghost carries no tags and the revive
+-- raises no build event, so the mod first tracks T2 through its own first hit; it assigns V2 at
+-- the next poll, and the engine reports the new target only once the turret has turned: the first
+-- sample reading V2 may take a few polls, but from then on the target must stay V2.
 steps.s5 = function(t)
   if t == 1400 then
     build_t2()
@@ -385,61 +376,31 @@ steps.s5 = function(t)
     local v2 = spawn("V2", 0, 68)
     V2 = v2 and v2.unit_number or nil
     if V1 == nil or V2 == nil then
-      check(false, "S5 a turret built from a ghost with the switch off is left alone",
-        "V1/V2 spawn failed")
+      check(false, "S5 a turret built from a ghost gets the priority too", "V1/V2 spawn failed")
     end
-  elseif t >= 1450 and t < 1700 and targets.T2 and targets.T2[t] ~= V1 then
-    s5_bad = s5_bad + 1
+  elseif t >= 1450 and t < 1699 and targets.T2 then
+    if s5_on == nil and targets.T2[t] == V2 then
+      s5_on = t
+    elseif s5_on ~= nil and targets.T2[t] ~= V2 then
+      if s5_first_bad == nil then s5_first_bad = t end
+      s5_bad = s5_bad + 1
+    end
   end
   if t == 1699 then
-    check(s5_bad == 0, "S5 a turret built from a ghost with the switch off is left alone",
-      s5_bad .. " contradicting samples over 1450-1699")
-    check(hits_on(V1, 1400, 1700) >= 4, "S5 hits land on V1", hits_on(V1, 1400, 1700) .. " hits")
-    check(hits_on(V2, 1400, 1700) == 0, "S5 no hits on V2", tostring(hits_on(V2, 1400, 1700)))
-    stage = "s6"
+    check(s5_on ~= nil and s5_on <= 1500, "S5 a turret built from a ghost gets the priority too",
+      s5_on and ("V2 first reported at tick " .. s5_on) or "T2 never reported V2 by 1699")
+    check(s5_on ~= nil and s5_bad == 0, "S5 keeps V2 once it has it",
+      s5_bad == 0 and ("0 contradicting samples from " .. tostring(s5_on) .. " to 1699")
+        or (s5_bad .. " contradicting samples, first at tick " .. tostring(s5_first_bad)))
+    check(hits_on(V2, 1400, 1700) >= 4, "S5 hits land on V2", hits_on(V2, 1400, 1700) .. " hits")
+    check(hits_on(V1, 1400, 1700) <= 1, "S5 barely any hits on the pre-slowed V1",
+      hits_on(V1, 1400, 1700) .. " hits")
+    stage = "wait8"
   end
 end
 
--- S6: open each turret's window; the checkbox must exist and show that turret's setting. Needs a
--- player: a test scenario has none, so without one the step is skipped with a note.
-steps.s6 = function(t)
-  if t == 1700 then
-    if player == nil then
-      log("SLTEST|note|S6 skipped: no player in a test scenario — the checkbox is for the user's eyes")
-    else
-      local ok, err = pcall(function() player.opened = turrets.T end)
-      if not ok then log("SLTEST|note|opening T failed: " .. tostring(err)) end
-    end
-  elseif t == 1701 and player then
-    local flow = player.gui.relative[FLOW]
-    local box = flow and flow[BOX]
-    check(box ~= nil, "S6 the switch shows each turret's setting (element)", tostring(box ~= nil))
-    check(box ~= nil and box.state == true, "S6 the switch shows each turret's setting (T on)",
-      box and tostring(box.state))
-    local ok, err = pcall(function() player.opened = turrets.T2 end)
-    if not ok then log("SLTEST|note|opening T2 failed: " .. tostring(err)) end
-  elseif t == 1702 and player then
-    local flow = player.gui.relative[FLOW]
-    local box = flow and flow[BOX]
-    check(box ~= nil and box.state == false, "S6 the switch shows each turret's setting (T2 off)",
-      box and tostring(box.state))
-    pcall(function() player.opened = nil end)
-  end
-  if t == 1799 then stage = "s7" end
-end
-
--- S7: the paste event cannot run headlessly at all — script.raise_event rejects
--- on_entity_settings_pasted ("can't be raised through script", measured) and copy_settings raises
--- it only for a player, and a test scenario has none. One informational copy_settings call, no
--- checks and no failures: copy-paste of the switch is for the user's eyes in game. T2's switch
--- therefore stays OFF after S5; nothing later depends on it being on (S8 uses T3/T4, S9 is
--- skipped without a player).
-steps.s7 = function(t)
-  if t == 1800 then
-    log("SLTEST|note|S7 skipped: the paste event cannot be raised without a player"
-      .. " — copy-paste is for the user's eyes in game")
-    pcall(function() turrets.T.copy_settings(turrets.T2) end)
-  end
+-- The quiet stretch while S4's and S5's mechanics settle; S8 builds at 2100.
+steps.wait8 = function(t)
   if t == 2099 then stage = "s8" end
 end
 
@@ -472,29 +433,13 @@ steps.s8 = function(t)
       s8_tick and ("distinct targets at tick " .. s8_tick) or "no distinct target pair by 2130")
     check(hits_on(W1, 2100, 2400) >= 3 and hits_on(W2, 2100, 2400) >= 3, "S8 both units get hits",
       "W1=" .. hits_on(W1, 2100, 2400) .. " W2=" .. hits_on(W2, 2100, 2400))
-    stage = "s9"
+    stage = "finish"
   end
 end
 
--- S9: T2's window again — the checkbox must show on after the paste. Needs a player; without one
--- the step is skipped with a note.
-steps.s9 = function(t)
-  if t == 2400 then
-    if player == nil then
-      log("SLTEST|note|S9 skipped: no player in a test scenario — the checkbox is for the user's eyes")
-    else
-      local ok, err = pcall(function() player.opened = turrets.T2 end)
-      if not ok then log("SLTEST|note|opening T2 again failed: " .. tostring(err)) end
-    end
-  elseif t == 2401 and player then
-    local flow = player.gui.relative[FLOW]
-    local box = flow and flow[BOX]
-    log(string.format("SLTEST|note|tick=2401|T2 checkbox after the paste=%s",
-      box and tostring(box.state) or "missing"))
-    check(box ~= nil and box.state == true, "S9 the pasted switch shows on", box and tostring(box.state))
-    pcall(function() player.opened = nil end)
-  end
-  if t == 2500 then
+-- The end: S8's checks are the last; the finish lands on the end tick.
+steps.finish = function(t)
+  if t == END_TICK then
     log("SLTEST|note|no error")
     log(string.format("SLTEST|done|failures=%d", failures))
     pcall(function() script.finish_test(failures == 0) end)
@@ -563,10 +508,10 @@ script.on_event(defines.events.on_script_trigger_effect, function(ev)
 end)
 
 script.on_init(function()
-  log(string.format("SLTEST|env|priority-test|space-age=%s|players=%d",
-    tostring(script.active_mods["space-age"] ~= nil), count_players()))
-  player = first_player()
+  log(string.format("SLTEST|env|priority-test|space-age=%s",
+    tostring(script.active_mods["space-age"] ~= nil)))
   surface = game.surfaces[1]
+  local player = first_player()
   surface.request_to_generate_chunks({ 20, 32 }, 8)
   -- the player's corner is outside the radius-8 request above: generate its chunk too
   surface.request_to_generate_chunks({ -400, -400 }, 1)
