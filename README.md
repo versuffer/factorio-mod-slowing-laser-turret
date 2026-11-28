@@ -4,6 +4,8 @@
 
 A support turret that trades damage for control: every one of its hits slows the enemy unit it strikes, so targets stay longer inside your line of fire while your other defences do the real damage. It shoots 1.5 times as far as a laser turret, and its slow grows together with your Laser Weapons Damage research.
 
+![A wall of slowing laser turrets holding back an enemy swarm](images/demo.gif)
+
 ## Features
 
 - **Long range** — 1.5 times the laser turret's: 36 tiles instead of 24.
