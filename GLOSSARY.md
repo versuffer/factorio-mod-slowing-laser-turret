@@ -1,21 +1,21 @@
 # Slowing Laser
 
-A Factorio 2.1 mod that adds the slowing laser: a support turret that trades damage for slowing enemy units. This glossary fixes the words used in the spec, the tickets and the code.
+A Factorio 2.1 mod that adds the slowing laser turret: a support turret that trades damage for slowing enemy units. This glossary fixes the words used in the spec, the tickets and the code.
 
 ## Language
 
-**Slowing laser**:
-The support turret this mod adds: a laser turret that deals a fraction of the regular laser's damage and slows the enemy units it hits.
-_Avoid_: slow laser, frost laser, ice laser
-_Also said_: замедляющий лазер
+**Slowing laser turret**:
+The support turret this mod adds: a laser turret that shoots 1.5 times as far as the regular laser, deals a fraction of its damage and slows the enemy units it hits.
+_Avoid_: slow laser, frost laser, ice laser, slowing laser (its name until 0.1.0)
+_Also said_: замедляющая лазерная турель
 
 **Regular laser**:
-The vanilla laser turret, the baseline the slowing laser is scaled against for damage, energy use and recipe.
+The vanilla laser turret, the baseline the slowing laser turret is scaled against for damage, range, energy use and recipe.
 _Avoid_: normal laser, vanilla laser, simple laser
 _Also said_: обычный лазер
 
 **Damage share**:
-The slowing laser's damage as a percentage of the regular laser's damage; a mod setting, 10% by default.
+The slowing laser turret's damage as a percentage of the regular laser's damage; a mod setting, 10% by default.
 _Avoid_: damage multiplier, damage percent
 _Also said_: настройка урона
 
@@ -25,25 +25,35 @@ _Avoid_: debuff, snare, stun, attack slow
 _Also said_: замедление
 
 **Slow cap**:
-The largest slow a unit can have from slowing lasers: 90%.
+The largest slow a unit can have from slowing laser turrets: 90%.
 _Also said_: потолок замедления
 
 **Slow power**:
-The fixed strength of a single slowing laser, independent of the target: a unit with 375 max HP (a big biter) is slowed 50% by one laser.
+The strength of a single slowing laser turret, independent of the target. Without slow progression, a unit with 375 max HP (a big biter) is slowed 50% by one turret.
 _Avoid_: slow amount, slow strength
 _Also said_: мощность замедления
 
+**Laser damage bonus**:
+The percentage by which a force's Laser Weapons Damage research raises its laser damage; the slowing laser turret's damage and its slow power both rise by it.
+_Avoid_: damage modifier, research level
+_Also said_: бонус к урону лазером
+
+**Slow progression**:
+The growth of the slow power with the Laser Weapons Damage research of the turret's force: the slow power rises by the laser damage bonus.
+_Avoid_: upgrade, tier, tech scaling
+_Also said_: прогрессия замедления
+
 **Slow curve**:
-The rule that turns an enemy unit's max HP into the slow one slowing laser applies: the slow power divided by max HP, never above the slow cap.
+The rule that turns an enemy unit's max HP into the slow one slowing laser turret applies: the slow power divided by max HP, never above the slow cap.
 _Avoid_: formula, scaling, HP table
 _Also said_: кривая «HP → замедление»
 
 **Contribution**:
-The share of slow that one slowing laser adds to a unit; it lives for one second after that laser's last hit on it.
-_Also said_: вклад лазера
+The share of slow that one slowing laser turret adds to a unit; it lives for one second after that turret's last hit on it, and keeps the slow it was given by that hit.
+_Also said_: вклад турели
 
 **Stacking**:
-The adding up of contributions from several slowing lasers on one unit, bounded by the slow cap.
+The adding up of contributions from several slowing laser turrets on one unit, bounded by the slow cap.
 _Avoid_: compounding, multiplying
 _Also said_: сложение эффектов
 
@@ -58,7 +68,7 @@ _Avoid_: enemy, mob, target (a target is anything the turret shoots at)
 _Also said_: вражеский юнит; "черви с вулкана" (demolishers) are not enemy units
 
 **Target**:
-Anything the slowing laser shoots at — exactly what the regular laser shoots at. Every enemy unit is a target; so are enemies that take no slow, such as worms and demolishers.
+Anything the slowing laser turret shoots at — exactly what the regular laser shoots at. Every enemy unit is a target; so are enemies that take no slow, such as worms and demolishers.
 _Also said_: цель
 
 **Without Space Age**:
@@ -68,4 +78,4 @@ _Also said_: без Space Age
 **Max HP**:
 An enemy unit's maximum health with quality included; the only property of a target that slow depends on.
 _Avoid_: health, current HP
-_Also said_: максимальное HP
+_Also said_: макс. HP

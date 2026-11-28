@@ -1,11 +1,13 @@
 # Slowing Laser
 
 Labels: wayfinder:map
-Status: complete — the specification is approved (28.11.2026)
+Status: round 2 — the three changes the user sent the day the mod was built are charted and being built in one session (28.11.2026). Round 1 is complete: its specification was approved and mod 0.1.0 was built to it.
 
 ## Destination
 
-An approved, implementation-ready specification at `.scratch/slowing-laser/spec.md`: every design decision made, and the risky mechanics confirmed by throwaway prototypes, so that building the mod needs no further decisions. Building the mod itself is a separate effort.
+**Round 2:** the specification at `.scratch/slowing-laser/spec.md` revised for the three changes — range 1.5 times the regular laser's, the name "slowing laser turret" everywhere, slow progression with the Laser Weapons Damage research — and mod 0.2.0 built and tested to it.
+
+**Round 1 (reached):** an approved, implementation-ready specification at `.scratch/slowing-laser/spec.md`: every design decision made, and the risky mechanics confirmed by throwaway prototypes, so that building the mod needs no further decisions. Building the mod itself was a separate effort and is done (`build.md`, `handoff.md`).
 
 ## Notes
 
@@ -51,6 +53,10 @@ An approved, implementation-ready specification at `.scratch/slowing-laser/spec.
   - A layer with `flags = {"mask"}` and `apply_runtime_tint = true` is painted in the force's colour (the user's tip): in a recoloured copy of an entity, drop those layers or the force colour covers the recolouring.
   - `--test-scenario` runs at full speed: thousands of ticks in seconds.
 - **Subagent model**: the user wants subagents launched for this effort to run on GLM 5.3 Flash (`zai-glm/glm-5.3-flash`) — set while charting, after the first research agents on the default model ran too slowly.
+- **Round 2 (28.11.2026, after the build)**: the user sent three changes to the built mod — range 1.5 times the regular laser's, the name "slowing laser turret", slow progression with Laser Weapons Damage. They were charted and built in one session by the user's choice ([charting round 2](issues/19-charting-round-2-decisions.md)), so this round overrides the planning-only rule: the map carries its own execution.
+- **Git**: the "No git" note above describes round 1. Since the build the repository is under git: commit by steps, commit messages in English.
+- **Vocabulary since round 2**: the turret is the *slowing laser turret*, and its slow power grows with the *slow progression*. Tickets 01–18 and the round-1 records keep the old name "slowing laser": they are history and are not rewritten.
+- **Who launches the game** (unchanged): the session that drives the map, through `tests/run.sh`, and only while the user's game is closed. The user's game may be open while the files are edited; tests and the reinstall wait for it.
 
 ## Decisions so far
 
@@ -80,13 +86,14 @@ An approved, implementation-ready specification at `.scratch/slowing-laser/spec.
 - [Slow indicator: keep the frost effect, change it or remove it?](issues/18-indicator-sticker.md): kept — the frost effect marks a slowed unit and disappears the moment the slow ends
 - [Do the sky-blue beam and winter body look right?](issues/11-look-prototype.md): settled — recoloured copies of the vanilla sprites: the beam sky blue and as bright as the original, the head "winter" with every warm pixel recoloured, the frost indicator tinted sky blue
 - [Write the spec draft](issues/12-write-spec-draft.md): written — `.scratch/slowing-laser/spec.md`, every decision and measurement in one place, nothing left open
-- [Approve the spec](issues/13-approve-spec.md): approved as written on 28.11.2026 — the destination is reached
+- [Approve the spec](issues/13-approve-spec.md): approved as written on 28.11.2026 — round 1's destination is reached
+- [Charting round 2: range, the name and slow progression](issues/19-charting-round-2-decisions.md): range = the regular laser's × 1.5, derived; "slowing laser turret" everywhere, internal names included, old saves not migrated; slow power = 187.5 × (1 + the force's laser damage bonus), cap 90%; built in the charting session, version 0.2.0
 
 ## Not yet specified
 
 <!-- in-scope fog: can't be ticketed yet; graduates as the frontier advances -->
 
-- Nothing. Every ticket is closed and the destination is reached; building the mod is a separate effort.
+- Nothing. Round 2's three changes are all ticketed (19–22); beyond them the user has sent nothing.
 
 ## Out of scope
 
@@ -94,9 +101,10 @@ An approved, implementation-ready specification at `.scratch/slowing-laser/spec.
 
 - Slowing attack speed — dropped by the user while charting: Factorio 2.1 has no native mechanism, and emulating it by reducing damage and swapping units for slowed clones were both rejected.
 - Slowing demolishers — dropped by the user while charting: the slowing laser shoots them as the regular laser does, but they cannot take stickers and the curve would have given them under 1%, so they get no damage and no slow.
-- Building the mod — a separate effort once the spec is approved.
+- Building mod 0.1.0 — a separate effort once the spec was approved (done; round 2 builds only its own three changes, see Notes).
+- Migrating old saves to the renamed mod — ruled out with [the rename](issues/19-charting-round-2-decisions.md): the renamed mod is another mod to a save made with 0.1.0, and the mod had test saves only.
 - Factorio 2.0 support.
 - Slowing stationary enemies (worms), characters, vehicles, robots or asteroids.
-- Tiers and upgrades, slowing ammunition for the player, a GUI.
+- Tiers and separate upgrades of the turret (stronger variants, its own upgrade technologies), slowing ammunition for the player, a GUI. The slow progression through the vanilla Laser Weapons Damage research is in scope since [round 2](issues/19-charting-round-2-decisions.md).
 - Special compatibility with overhaul mods; the generic rules only.
 - Non-English locales; publishing to the mod portal.
