@@ -1,7 +1,7 @@
 # Slowing Laser
 
 Labels: wayfinder:map
-Status: round 2 is complete — the specification was revised for the three changes the user sent the day the mod was built, and mod 0.2.0 was built, tested and installed (28.11.2026). Round 1 is complete: its specification was approved and mod 0.1.0 was built to it. A follow-up question from the user — showing the current slow in the turret's tooltip — is researched and awaits the user's decision. A second follow-up question — preferring enemies that are not slowed — is researched: not possible as asked. The same evening, mod 0.3.0 added the tooltip line and the slow coefficient setting (built, tested, confirmed in game).
+Status: round 2 is complete — the specification was revised for the three changes the user sent the day the mod was built, and mod 0.2.0 was built, tested and installed (28.11.2026). Round 1 is complete: its specification was approved and mod 0.1.0 was built to it. A follow-up question from the user — showing the current slow in the turret's tooltip — is researched and awaits the user's decision. A second follow-up question — preferring enemies that are not slowed — is researched: not possible as asked. The same evening, mod 0.3.0 added the tooltip line and the slow coefficient setting (built, tested, confirmed in game). The re-aiming prototype is measured; whether to build the option is the user's open decision.
 
 ## Destination
 
@@ -58,7 +58,8 @@ Status: round 2 is complete — the specification was revised for the three chan
 - **Vocabulary since round 2**: the turret is the *slowing laser turret*, and its slow power grows with the *slow progression*. Tickets 01–18 and the round-1 records keep the old name "slowing laser": they are history and are not rewritten.
 - **Who launches the game** (unchanged): the session that drives the map, through `tests/run.sh`, and only while the user's game is closed. The user's game may be open while the files are edited; tests and the reinstall wait for it.
 - **Addition 0.3.0 (28.11.2026, late)**: asked by the user: a tooltip line, a slow coefficient setting (startup, by the user's decision), a new visible name of the damage setting. Settings the user wants changeable are startup settings unless they say otherwise. Test scenarios ignore `mod-settings.json`: a startup setting is pinned for a headless run by the throwaway helper mod `tests/run.sh` writes (its `settings.lua` changes the default at the settings stage).
-- **Correction**: `LuaEntity::shooting_target` is read/write for turrets in 2.1.25 — the earlier note understated it ("usable for polling, not needed"); see [the targeting ticket](issues/24-prioritise-not-slowed-enemies.md). Whether to prototype re-aiming for "prefer not slowed enemies" is an open question to the user.
+- **Correction**: `LuaEntity::shooting_target` is read/write for turrets in 2.1.25 — the earlier note understated it ("usable for polling, not needed"); see [the targeting ticket](issues/24-prioritise-not-slowed-enemies.md). The re-aiming prototype is done and measured — [Does a turret keep a target assigned by script, and can re-aiming emulate "prefer not slowed enemies"?](issues/26-priority-re-aiming-prototype.md).
+- **Tooltip line and item description (28.11.2026, late)**: the user keeps the tooltip line where the game puts it; the item description carries the base slow power (fixed at load) while the placed turret's tooltip shows the live value.
 
 ## Decisions so far
 
@@ -96,12 +97,13 @@ Status: round 2 is complete — the specification was revised for the three chan
 - [Can the turret's tooltip show the current slow?](issues/23-tooltip-current-slow.md): in principle yes — 2.1 has prototype and per-entity runtime tooltip fields (`custom_tooltip_fields`, `LuaEntity::set_tooltip_field`, needs base 2.1.7); the section it appears in and the look are for the user's eyes; built in 0.3.0 as the coefficient line `Slow <slow power> / max HP`; in game it shows in the status block, not in Effect
 - [Can the turret be made to prefer enemies that are not slowed yet?](issues/24-prioritise-not-slowed-enemies.md): no as a real targeting rule — the 2.1 per-turret priority list holds enemy types, not unit states, and no script hook picks the unit a turret shoots; the vanilla type-priority GUI is what the turret copy can offer (unverified in game)
 - [Build 0.3.0: the tooltip line, the slow coefficient setting and the damage setting's new name](issues/25-build-0-3-0.md): each turret's tooltip carries its slow power per max HP, refreshed with the research; the slow coefficient is a startup setting, 1 by default, 0.1–10; base >= 2.1.7; eleven headless runs green plus the whole mod set
+- [Does a turret keep a target assigned by script, and can re-aiming emulate "prefer not slowed enemies"?](issues/26-priority-re-aiming-prototype.md): measured — an assigned in-range target is honoured at once and kept; an out-of-range one is dropped in 4–9 ticks without blocking; the turret re-targets by itself after the target dies; the candidate rule switches on the next tick and costs about 0.25 ms per tick for 50 turrets; it spreads the slow over the enemies in range (one turret holds one enemy continuously); whether to build it, and with which rule, is the user's open decision
 
 ## Not yet specified
 
 <!-- in-scope fog: can't be ticketed yet; graduates as the frontier advances -->
 
-- Whether to build "prefer not slowed enemies" by re-aiming turrets from script (`shooting_target` is writable): proposed to the user as a throwaway prototype on 28.11.2026; not yet answered.
+- Whether to build "prefer not slowed enemies" by re-aiming turrets from script (`shooting_target` is writable), and with which rule — A (as prototyped) or B (sticky: newcomers first, then keep the current target); the lead recommends A; the shape would be a per-turret switch in the turret's window, saved in blueprints.
 
 ## Out of scope
 

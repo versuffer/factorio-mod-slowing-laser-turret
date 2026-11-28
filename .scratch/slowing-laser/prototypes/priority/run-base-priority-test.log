@@ -1,0 +1,116 @@
+   0.000 2026-11-28 22:25:45; Factorio 2.1.25 (build 88022, mac-arm64, steam, space-age)
+   0.001 Operating system: macOS 27.2.1
+   0.002 Not rotating logs.
+   0.002 Program arguments: "/Users/versuffer/Library/Application Support/Steam/steamapps/common/Factorio/factorio.app/Contents/MacOS/factorio" "--test-scenario" "slowing-laser-proto-priority/priority-test" "--mod-directory" "/var/folders/vx/yj9n6dy966l8h4vwlhd__l_h0000gn/T/tmp.fj72qDiBc9/mods" "--test-ticks" "4000" "--disable-audio" "--no-log-rotation" 
+   0.002 Config path: /Users/versuffer/Library/Application Support/factorio/config/config.ini
+   0.002 Read data path: /Users/versuffer/Library/Application Support/Steam/steamapps/common/Factorio/factorio.app/Contents/data
+   0.002 Write data path: /Users/versuffer/Library/Application Support/factorio [256048/471482MB]
+   0.002 Binaries path: /Users/versuffer/Library/Application Support/Steam/steamapps/common/Factorio/factorio.app/Contents
+   0.055 System info: [CPU: arm64, 12 cores, RAM: 24576 MB]
+   0.058 Running in headless mode
+   0.058 Audio is disabled
+   0.058 Info ModManager.cpp:455: FeatureFlag: 
+   0.059 Loading mod settings slowing-laser-turret 0.3.0 (settings.lua)
+   0.060 Loading mod core 0.0.0 (data.lua)
+   0.068 Loading mod base 2.1.25 (data.lua)
+   0.151 Loading mod slowing-laser-turret 0.3.0 (data.lua)
+   0.156 Loading mod base 2.1.25 (data-updates.lua)
+   0.161 Loading mod slowing-laser-turret 0.3.0 (data-final-fixes.lua)
+   0.184 Checksum for core: 3872468720
+   0.184 Checksum of base: 139038227
+   0.184 Checksum of slowing-laser-turret: 2326790818
+   0.184 Checksum of slowing-laser-proto-priority: 0
+   0.265 Prototype list checksum: 3378531156
+   0.284 Info PlayerData.cpp:566: Cloud player-data.json unavailable
+   0.284 Info PlayerData.cpp:580: Local player-data.json available
+   0.285 Factorio initialised
+   0.288 Blueprint storage "blueprint-storage-2.dat" was not found, trying to load previous version storage "blueprint-storage.dat"
+   1.013 Loading level.dat: 877223 bytes.
+   1.013 Info Scenario.cpp:153: Map version 2.1.25-10
+   1.026 Blueprint storage "blueprint-storage-2.dat" was not found, trying to load previous version storage "blueprint-storage.dat"
+   1.028 Checksum for script __level__/control.lua: 1969104816
+   1.028 Checksum for script __slowing-laser-turret__/control.lua: 3753919284
+   1.029 Checksum for script __slowing-laser-proto-priority__/control.lua: 556931257
+   1.029 Script @__level__/control.lua:538: SLPP|env|space-age=false|quality=false
+   1.453 Script @__level__/control.lua:580: SLPP|setup|tick=0|turret=17|A=20|B=21|C=22|D=23|E=24|F=25|G=26
+   1.453 Script @__level__/control.lua:111: SLPP|EVT|tick=0|target=nil
+   1.454 Script @__level__/control.lua:111: SLPP|EVT|tick=1|target=24
+   1.470 Script @__level__/control.lua:598: SLPP|HOLD|tick=60|units=7|under_command=7
+   1.470 Script @__level__/control.lua:600: SLPP|PWR|tick=60|turret_energy=801000
+   1.499 Script @__level__/control.lua:259: SLPP|PHASE|tick=200|1|Uauto=E|assign Uother=A
+   1.499 Script @__level__/control.lua:100: SLPP|ASSIGN|tick=200|1-Uother|to=20|ok=true|read_back=20|err=none
+   1.499 Script @__level__/control.lua:111: SLPP|EVT|tick=201|target=20
+   1.580 Script @__level__/control.lua:271: SLPP|PHASE|tick=600|2|assign D (out of range)=23
+   1.580 Script @__level__/control.lua:100: SLPP|ASSIGN|tick=600|2-out-of-range-D|to=23|ok=true|read_back=23|err=none
+   1.580 Script @__level__/control.lua:111: SLPP|EVT|tick=601|target=23
+   1.581 Script @__level__/control.lua:111: SLPP|EVT|tick=605|target=24
+   1.641 Script @__level__/control.lua:283: SLPP|PHASE|tick=900|3|assign E again=24
+   1.641 Script @__level__/control.lua:100: SLPP|ASSIGN|tick=900|3-again|to=24|ok=true|read_back=24|err=none
+   1.662 Script @__level__/control.lua:298: SLPP|PHASE|tick=1000|4|destroy E (the turret's current target)
+   1.662 Script @__level__/control.lua:111: SLPP|EVT|tick=1001|target=nil
+   1.663 Script @__level__/control.lua:111: SLPP|EVT|tick=1005|target=22
+   1.682 Script @__level__/control.lua:311: SLPP|PHASE|tick=1100|4b|recreating E at (6,0)
+   1.704 Script @__level__/control.lua:339: SLPP|PHASE|tick=1200|5|pre-slowed E; no assignment from here (the logic runs)
+   1.704 Script @__slowing-laser-proto-priority__/control.lua:53: SLPP|LOGIC|tick=1200|turret=17|from=22|to=20|err=none
+   1.704 Script @__level__/control.lua:111: SLPP|EVT|tick=1201|target=20
+   1.720 Script @__slowing-laser-proto-priority__/control.lua:53: SLPP|LOGIC|tick=1260|turret=17|from=20|to=22|err=none
+   1.720 Script @__level__/control.lua:111: SLPP|EVT|tick=1261|target=22
+   1.736 Script @__slowing-laser-proto-priority__/control.lua:53: SLPP|LOGIC|tick=1320|turret=17|from=22|to=20|err=none
+   1.736 Script @__level__/control.lua:111: SLPP|EVT|tick=1321|target=20
+   1.751 Script @__slowing-laser-proto-priority__/control.lua:53: SLPP|LOGIC|tick=1380|turret=17|from=20|to=22|err=none
+   1.751 Script @__level__/control.lua:111: SLPP|EVT|tick=1381|target=22
+   1.766 Script @__slowing-laser-proto-priority__/control.lua:53: SLPP|LOGIC|tick=1440|turret=17|from=22|to=20|err=none
+   1.766 Script @__level__/control.lua:111: SLPP|EVT|tick=1441|target=20
+   1.780 Script @__slowing-laser-proto-priority__/control.lua:53: SLPP|LOGIC|tick=1500|turret=17|from=20|to=22|err=none
+   1.781 Script @__level__/control.lua:111: SLPP|EVT|tick=1501|target=22
+   1.795 Script @__slowing-laser-proto-priority__/control.lua:53: SLPP|LOGIC|tick=1560|turret=17|from=22|to=20|err=none
+   1.795 Script @__level__/control.lua:111: SLPP|EVT|tick=1561|target=20
+   1.808 Script @__slowing-laser-proto-priority__/control.lua:53: SLPP|LOGIC|tick=1620|turret=17|from=20|to=22|err=none
+   1.808 Script @__level__/control.lua:111: SLPP|EVT|tick=1621|target=22
+   1.823 Script @__slowing-laser-proto-priority__/control.lua:53: SLPP|LOGIC|tick=1680|turret=17|from=22|to=20|err=none
+   1.824 Script @__level__/control.lua:111: SLPP|EVT|tick=1681|target=20
+   1.840 Script @__slowing-laser-proto-priority__/control.lua:53: SLPP|LOGIC|tick=1740|turret=17|from=20|to=22|err=none
+   1.840 Script @__level__/control.lua:111: SLPP|EVT|tick=1741|target=22
+   1.854 Script @__slowing-laser-proto-priority__/control.lua:53: SLPP|LOGIC|tick=1800|turret=17|from=22|to=20|err=none
+   1.854 Script @__level__/control.lua:111: SLPP|EVT|tick=1801|target=20
+   1.870 Script @__slowing-laser-proto-priority__/control.lua:53: SLPP|LOGIC|tick=1860|turret=17|from=20|to=22|err=none
+   1.870 Script @__level__/control.lua:111: SLPP|EVT|tick=1861|target=22
+   1.885 Script @__slowing-laser-proto-priority__/control.lua:53: SLPP|LOGIC|tick=1920|turret=17|from=22|to=20|err=none
+   1.886 Script @__level__/control.lua:111: SLPP|EVT|tick=1921|target=20
+   1.901 Script @__slowing-laser-proto-priority__/control.lua:53: SLPP|LOGIC|tick=1980|turret=17|from=20|to=22|err=none
+   1.901 Script @__level__/control.lua:111: SLPP|EVT|tick=1981|target=22
+   1.905 Script @__level__/control.lua:356: SLPP|PHASE|tick=2000|6|fresh unit=H
+   1.916 Script @__slowing-laser-proto-priority__/control.lua:53: SLPP|LOGIC|tick=2040|turret=17|from=22|to=20|err=none
+   1.916 Script @__level__/control.lua:111: SLPP|EVT|tick=2041|target=20
+   1.930 Script @__slowing-laser-proto-priority__/control.lua:53: SLPP|LOGIC|tick=2100|turret=17|from=20|to=22|err=none
+   1.930 Script @__level__/control.lua:111: SLPP|EVT|tick=2101|target=22
+   1.946 Script @__slowing-laser-proto-priority__/control.lua:53: SLPP|LOGIC|tick=2160|turret=17|from=22|to=20|err=none
+   1.946 Script @__level__/control.lua:111: SLPP|EVT|tick=2161|target=20
+   1.960 Script @__slowing-laser-proto-priority__/control.lua:53: SLPP|LOGIC|tick=2220|turret=17|from=20|to=22|err=none
+   1.961 Script @__level__/control.lua:111: SLPP|EVT|tick=2221|target=22
+   1.975 Script @__slowing-laser-proto-priority__/control.lua:53: SLPP|LOGIC|tick=2280|turret=17|from=22|to=20|err=none
+   1.975 Script @__level__/control.lua:111: SLPP|EVT|tick=2281|target=20
+   1.990 Script @__slowing-laser-proto-priority__/control.lua:53: SLPP|LOGIC|tick=2340|turret=17|from=20|to=22|err=none
+   1.990 Script @__level__/control.lua:111: SLPP|EVT|tick=2341|target=22
+   2.004 Script @__slowing-laser-proto-priority__/control.lua:53: SLPP|LOGIC|tick=2400|turret=17|from=22|to=20|err=none
+   2.005 Script @__level__/control.lua:111: SLPP|EVT|tick=2401|target=20
+   2.019 Script @__slowing-laser-proto-priority__/control.lua:53: SLPP|LOGIC|tick=2460|turret=17|from=20|to=22|err=none
+   2.019 Script @__level__/control.lua:111: SLPP|EVT|tick=2461|target=22
+   2.034 Script @__slowing-laser-proto-priority__/control.lua:53: SLPP|LOGIC|tick=2520|turret=17|from=22|to=20|err=none
+   2.034 Script @__level__/control.lua:111: SLPP|EVT|tick=2521|target=20
+   2.048 Script @__slowing-laser-proto-priority__/control.lua:53: SLPP|LOGIC|tick=2580|turret=17|from=20|to=22|err=none
+   2.049 Script @__level__/control.lua:111: SLPP|EVT|tick=2581|target=22
+   2.054 Script @__level__/control.lua:72: SLPP|RESULT|M1-auto|PASS|automatic target by tick 200: true|unit=E|first_target_tick=1|hits_on_it_0_200=4
+   2.054 Script @__level__/control.lua:72: SLPP|RESULT|M2-kept|PASS|assigned A at tick 200: read_back_ok=true|kept=399/400 ticks|first_revert=none(to=-)|dist_of_assigned_at_revert=- tiles|dist_of_assigned_at_phase_end=8.0 tiles|hits_on_it=10|hits_on_others=0|delay_assignment_to_first_hit=5 ticks
+   2.054 Script @__level__/control.lua:72: SLPP|RESULT|M3-outofrange|PASS|assigned D (45 tiles) at tick 600: read_back=D|target_read_600_899=20,23,24|kept_D=4/300 ticks|hits_in_window=8 (E=8)|err=nil
+   2.054 Script @__level__/control.lua:72: SLPP|RESULT|M4-recovery|PASS|re-assigned E at tick 900: read_back_ok=true|hits_900_999=2 (E=2)|err=nil
+   2.054 Script @__level__/control.lua:72: SLPP|RESULT|M5-after-death|PASS|destroyed=E|target_back_at_tick=1005|new_target=C|first_hit_on_new_target_tick=1055
+   2.054 Script @__level__/control.lua:72: SLPP|RESULT|M6-logic|PASS|target segments (tick:unit) 1200-1999: 1200:C 1201:A 1261:C 1321:A 1381:C 1441:A 1501:C 1561:A 1621:C 1681:A 1741:C 1801:A 1861:C 1921:A 1981:C|hits_per_unit_1200_1999: A=7 B=0 C=6 E=0 F=0 G=0 H=0|first_change=1201(to=A)=1 ticks after 1200|switched_to=A (the target one tick after the change)|hits_on_E_after_change=0|hits_on_switched_to=7|first_hit_on_E_at>=1200=nil
+   2.054 Script @__level__/control.lua:72: SLPP|RESULT|M7-new-unit|PASS|fresh unit=H(unit 99)|first_targeted_at=nil|ticks_from_2000_to_first_hit=none|target segments (tick:unit) 2000-2599: 2000:C 2041:A 2101:C 2161:A 2221:C 2281:A 2341:C 2401:A 2461:C 2521:A 2581:C|hits_per_unit_2000_2599: A=5 B=0 C=5 E=0 F=0 G=0 H=0|target_slowed_fraction_2000_2599=10/60 (sampled every 10 ticks)
+   2.054 Script @__level__/control.lua:72: SLPP|RESULT|M8-wander|PASS|max distance from creation (tiles): A=0.00 B=0.00 C=0.00 E=0.00(recreated@1100) F=0.00
+   2.054 Script @__level__/control.lua:72: SLPP|RESULT|M9-alive|PASS|health at tick 2600: A=374 B=375 C=375 D=375 E=375 F=375 G=375 H=375
+   2.054 Script @__level__/control.lua:527: SLPP|done|tick=2600|hook_hits=51
+   2.054 Script @__slowing-laser-proto-priority__/control.lua:63: SLPP|STATS|tick=2600|assignments=24|queries=24|errors=0
+   2.055 Info RunTest.cpp:105: Test passed at tick 2601
+   2.055 Info GlobalContext.cpp:763: Deleting active scenario.
+   2.071 Goodbye

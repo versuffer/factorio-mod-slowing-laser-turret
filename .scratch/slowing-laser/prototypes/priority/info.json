@@ -1,0 +1,8 @@
+{
+  "name": "slowing-laser-proto-priority",
+  "version": "0.0.1",
+  "title": "Slowing Laser prototype: target re-aiming",
+  "author": "slowing-laser-prototype",
+  "factorio_version": "2.1",
+  "dependencies": ["base >= 2.1.7", "slowing-laser-turret"]
+}
