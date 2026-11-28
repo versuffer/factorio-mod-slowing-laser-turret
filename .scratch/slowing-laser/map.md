@@ -1,7 +1,7 @@
 # Slowing Laser
 
 Labels: wayfinder:map
-Status: round 2 — the three changes the user sent the day the mod was built are charted and being built in one session (28.11.2026). Round 1 is complete: its specification was approved and mod 0.1.0 was built to it.
+Status: round 2 is complete — the specification was revised for the three changes the user sent the day the mod was built, and mod 0.2.0 was built, tested and installed (28.11.2026). Round 1 is complete: its specification was approved and mod 0.1.0 was built to it.
 
 ## Destination
 
@@ -88,12 +88,15 @@ Status: round 2 — the three changes the user sent the day the mod was built ar
 - [Write the spec draft](issues/12-write-spec-draft.md): written — `.scratch/slowing-laser/spec.md`, every decision and measurement in one place, nothing left open
 - [Approve the spec](issues/13-approve-spec.md): approved as written on 28.11.2026 — round 1's destination is reached
 - [Charting round 2: range, the name and slow progression](issues/19-charting-round-2-decisions.md): range = the regular laser's × 1.5, derived; "slowing laser turret" everywhere, internal names included, old saves not migrated; slow power = 187.5 × (1 + the force's laser damage bonus), cap 90%; built in the charting session, version 0.2.0
+- [How does the control stage read a force's Laser Weapons Damage research?](issues/20-laser-damage-bonus-readout.md): the bonus is read with `LuaForce::get_ammo_damage_modifier("laser")` at each hit — one call, no cache; measured vanilla values; the infinite technology's `level` counts 7 + completions
+- [Revise the spec for round 2](issues/21-revise-spec-round-2.md): both spec files revised — `spec.md` (Russian, authoritative) and `spec.en.md`
+- [Build 0.2.0: the rename, range 36 and slow progression](issues/22-build-0-2-0.md): 0.2.0 — the rename everywhere, range 36, slow progression; all tests green; reinstalled under the new name
 
 ## Not yet specified
 
 <!-- in-scope fog: can't be ticketed yet; graduates as the frontier advances -->
 
-- Nothing. Round 2's three changes are all ticketed (19–22); beyond them the user has sent nothing.
+- Nothing. All four round-2 tickets are resolved — the charting, the research question, the spec revision and the build; the user has sent nothing beyond them.
 
 ## Out of scope
 
