@@ -2,7 +2,7 @@
 -- both Space Age states. Prints one SLTEST| line per check into the log; the test passes only
 -- if every check holds. Run it with tests/run.sh (base = without Space Age, sa = with it).
 
-local NAME = "slowing-laser"
+local NAME = "slowing-laser-turret"
 local failures = 0
 
 local function check(ok, label, detail)

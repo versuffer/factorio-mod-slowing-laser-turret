@@ -1,9 +1,9 @@
--- Slowing Laser — data stage.
+-- Slowing Laser Turret — data stage.
 -- Everything that does not depend on Space Age's edits to the vanilla laser turret: the slow
 -- stickers, the item, the recipe and the technology. The turret and the beam are copied in
 -- data-final-fixes.lua, which always runs after Space Age's data-updates (spec 5.1).
 
-local NAME = "slowing-laser"
+local NAME = "slowing-laser-turret"
 local LIFETIME = 60 -- ticks a laser's contribution lives after its last hit (spec 5.2)
 local CAP = 90 -- slow cap in percent; the applied slow never exceeds it (spec 5.2)
 
@@ -53,7 +53,7 @@ data:extend
     name = NAME,
     icons = { { icon = "__" .. NAME .. "__/graphics/icons/icon.png", icon_size = 64 } },
     subgroup = "turret",
-    order = "b[turret]-bb[slowing-laser]", -- right after the regular laser (b), before the flamethrower (c)
+    order = "b[turret]-bb[slowing-laser-turret]", -- right after the regular laser (b), before the flamethrower (c)
     inventory_move_sound = item_sounds.turret_inventory_move,
     pick_sound = item_sounds.turret_inventory_pickup,
     drop_sound = item_sounds.turret_inventory_move,

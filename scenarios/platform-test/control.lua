@@ -16,7 +16,7 @@
 -- including the regular laser turret, so it distinguishes nothing. The refusal message on a
 -- real platform is confirmed in game (build step 8, the user's eyes).
 
-local NAME = "slowing-laser"
+local NAME = "slowing-laser-turret"
 local failures = 0
 local done = false
 
@@ -72,7 +72,7 @@ script.on_event(defines.events.on_tick, function(ev)
   local entities = prototypes.get_entity_filtered {}
   local ours = entities[NAME] and entities[NAME].surface_conditions
   check(ours ~= nil and #ours == 1 and ours[1].property == "gravity" and ours[1].min == 1,
-    "slowing laser: surface_conditions = gravity min 1", ours and #ours .. " condition(s)")
+    "slowing laser turret: surface_conditions = gravity min 1", ours and #ours .. " condition(s)")
   local laser = entities["laser-turret"] and entities["laser-turret"].surface_conditions
   check(laser == nil, "regular laser turret: no surface conditions", tostring(laser))
   local flame = entities["flamethrower-turret"] and entities["flamethrower-turret"].surface_conditions

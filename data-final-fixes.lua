@@ -1,11 +1,11 @@
--- Slowing Laser — data-final-fixes: the turret and the beam.
+-- Slowing Laser Turret — data-final-fixes: the turret and the beam.
 -- This file always runs last, in particular after Space Age's data-updates edits to the vanilla
 -- laser turret (it adds heating_energy, space-age/base-data-updates.lua:128), so the copies carry
 -- them (spec 5.1). Vanilla prototypes are never modified: the mod points its own copies at
 -- recoloured copies of the vanilla sprites (spec 7; the pictures are made by tools/recolor.py).
 -- Structure carried over from prototypes/look (ticket 11), which the user approved in game.
 
-local NAME = "slowing-laser"
+local NAME = "slowing-laser-turret"
 local MOD = "__" .. NAME .. "__"
 
 local BEAM_BODY = MOD .. "/graphics/beam/beam-body.png"
@@ -16,7 +16,7 @@ local GROUND_GLOW = { 0.1, 0.35, 0.7 } -- replaces the vanilla red {0.5, 0.05, 0
 -- damage per delivery and the turret's damage_modifier is 2, so a 100% share is the regular 20
 -- damage per shot and the default 10% is 1×2 = 2. At 0% the damage effect is dropped and the
 -- laser still slows: applying the slow never depends on the damage dealt (spec 5.4, measured).
-local share = settings.startup["slowing-laser-damage-share"].value
+local share = settings.startup["slowing-laser-turret-damage-share"].value
 local beam_damage = 10 * share / 100
 
 local function has_flag(layer, flag)

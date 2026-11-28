@@ -1,5 +1,5 @@
 #!/bin/bash
-# Headless test runner for the slowing-laser mod (pattern carried over from the prototypes).
+# Headless test runner for the slowing-laser-turret mod (pattern carried over from the prototypes).
 # Usage: ./run.sh [base|sa] [scenario]   (defaults: sa load-test)
 #   base = without Space Age   sa = with Space Age
 # Prints the scenario's SLTEST| lines; exit code 0 = the test passed.
@@ -7,7 +7,7 @@ set -u
 
 FACTORIO="/Users/versuffer/Library/Application Support/Steam/steamapps/common/Factorio/factorio.app/Contents/MacOS/factorio"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-MOD_NAME="slowing-laser"
+MOD_NAME="slowing-laser-turret"
 
 VARIANT="${1:-sa}"
 SCENARIO="${2:-load-test}"

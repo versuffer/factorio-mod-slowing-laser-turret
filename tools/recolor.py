@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Recolour the vanilla laser turret and beam sprites for the Slowing Laser mod.
+"""Recolour the vanilla laser turret and beam sprites for the Slowing Laser Turret mod.
 
 Carried over from prototypes/look/tools/recolor.py (2026-11-28), which the user approved in
 game: run as is, it reproduces the approved PNGs pixel for pixel, and it also produces the

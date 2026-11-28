@@ -1,4 +1,4 @@
--- Slowing Laser — control stage.
+-- Slowing Laser Turret — control stage.
 -- The slow mechanics, carried over from prototypes/end-to-end (control.lua, block "The logic")
 -- with the approved spec numbers (spec 5.2): slow power 187.5 (50% at 375 max HP — a big biter),
 -- slow cap 90%, contribution lifetime 1 second (60 ticks), one sticker prototype per percent.
@@ -10,7 +10,7 @@
 -- refreshed (time_to_live) while it keeps hitting. The indicator therefore shows exactly while
 -- the slow lasts (spec 5.2, ticket 18).
 
-local NAME = "slowing-laser"
+local NAME = "slowing-laser-turret"
 local HIT_EFFECT = NAME .. "-hit"
 local SLOW_PREFIX = NAME .. "-slow-"
 local SLOW_POWER = 18750 -- percent x max HP: 50% at 375 max HP (a big biter) (spec 5.2)
@@ -86,7 +86,7 @@ local function apply(unit)
     local ok, err = pcall(function()
       unit.surface.create_entity { name = wanted, position = unit.position, target = unit }
     end)
-    if not ok then log("slowing laser: sticker attach failed: " .. tostring(err)) end
+    if not ok then log("slowing laser turret: sticker attach failed: " .. tostring(err)) end
   else
     pcall(function() current.time_to_live = LIFETIME end)
   end

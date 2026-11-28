@@ -1,4 +1,4 @@
--- Mechanics test (handoff section 9, step 5): drives enemy units past real slowing lasers and
+-- Mechanics test (handoff section 9, step 5): drives enemy units past real slowing laser turrets and
 -- checks the approved spec numbers from outside the mod — by the stickers on the unit, by the
 -- measured speeds, and by the damage events. One line per job and per check, SLTEST|RES|...;
 -- the test passes only if every check holds. Run with tests/run.sh [base|sa] mechanics-test.
@@ -17,7 +17,7 @@
 -- Speed bounds are wide (the measured ratios include each unit's acceleration); the exact
 -- assertions are the worn percents, which are read from the sticker's name on the unit.
 
-local NAME = "slowing-laser"
+local NAME = "slowing-laser-turret"
 local SLOW_PREFIX = NAME .. "-slow-"
 
 local failures = 0

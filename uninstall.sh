@@ -1,10 +1,10 @@
 #!/bin/bash
-# Removes the slowing-laser mod from the game's mods folder: the symlink and the mod-list.json
+# Removes the slowing-laser-turret mod from the game's mods folder: the symlink and the mod-list.json
 # entry. Touches nothing else (the mod folder, other mods, saves). Run with the game CLOSED:
 #   ./uninstall.sh
 set -euo pipefail
 
-MOD_NAME="slowing-laser"
+MOD_NAME="slowing-laser-turret"
 MODS_DIR="$HOME/Library/Application Support/factorio/mods"
 LINK="$MODS_DIR/$MOD_NAME"
 MOD_LIST="$MODS_DIR/mod-list.json"
