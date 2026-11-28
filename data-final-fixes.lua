@@ -19,6 +19,9 @@ local GROUND_GLOW = { 0.1, 0.35, 0.7 } -- replaces the vanilla red {0.5, 0.05, 0
 local share = settings.startup["slowing-laser-turret-damage-share"].value
 local beam_damage = 10 * share / 100
 
+-- The turret's range as a multiple of the regular laser's (spec 5.6).
+local RANGE_FACTOR = 1.5
+
 local function has_flag(layer, flag)
   for _, f in ipairs(layer.flags or {}) do
     if f == flag then return true end
@@ -92,7 +95,7 @@ end
 beam.action.action_delivery.target_effects = effects
 
 ----------------------------------------------------------------------------------------------------
--- The turret: a copy of the vanilla laser turret with its own beam, item and pictures.
+-- The turret: a copy of the vanilla laser turret with its own beam, item, pictures and range.
 ----------------------------------------------------------------------------------------------------
 
 local turret = util.table.deepcopy(data.raw["electric-turret"]["laser-turret"])
@@ -105,6 +108,16 @@ for _, field in ipairs({ "folded_animation", "preparing_animation", "prepared_an
   if turret[field] then retarget(turret[field]) end
 end
 turret.attack_parameters.ammo_type.action.action_delivery.beam = beam.name
+
+-- Range: 1.5 times the regular laser's, taken from the copy at load time rather than fixed, so the
+-- turret keeps the ratio whatever another mod does to the regular laser (spec 5.6). The beam's own
+-- max length is scaled by the same factor: in vanilla it equals the range, and a beam is not
+-- drawn past it.
+turret.attack_parameters.range = math.floor(turret.attack_parameters.range * RANGE_FACTOR + 0.5)
+local delivery = turret.attack_parameters.ammo_type.action.action_delivery
+if delivery.max_length then
+  delivery.max_length = math.floor(delivery.max_length * RANGE_FACTOR + 0.5)
+end
 
 -- Cannot be built on a space platform (spec 5.7); the field is only legal behind the
 -- space_travel feature flag (research/platform-ban.md), and without Space Age there are no
