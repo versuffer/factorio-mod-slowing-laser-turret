@@ -1,6 +1,6 @@
 # Slowing Laser Turret — specification (reference copy)
 
-**Reference copy.** The authoritative specification is the Russian `spec.md` next to this file; the user read and approved that one on 2026-11-28. If the two ever differ, `spec.md` is right. Second edition — 28.11.2026, the same evening, on three remarks the user made after the build: range 1.5 times the regular laser's, the name "slowing laser turret" everywhere, slow progression with the Laser Weapons Damage research; the decisions are in [ticket 19](issues/19-charting-round-2-decisions.md), the facts in [ticket 20](issues/20-laser-damage-bonus-readout.md); the edition matches mod version 0.2.0.
+**Reference copy.** The authoritative specification is the Russian `spec.md` next to this file; the user read and approved that one on 2026-11-28. If the two ever differ, `spec.md` is right. Second edition — 28.11.2026, the same evening, on three remarks the user made after the build: range 1.5 times the regular laser's, the name "slowing laser turret" everywhere, slow progression with the Laser Weapons Damage research; the decisions are in [ticket 19](issues/19-charting-round-2-decisions.md), the facts in [ticket 20](issues/20-laser-damage-bonus-readout.md); the edition matches mod version 0.2.0. An addition to the second edition — 28.11.2026, later the same evening, on the user's questions: the tooltip line, the "Slow coefficient" setting, the damage setting's new visible name; mod 0.3.0, the minimum `base` raised to 2.1.7 ([ticket 23](issues/23-tooltip-current-slow.md), [ticket 25](issues/25-build-0-3-0.md)); "prefer not-yet-slowed enemies" was researched ([ticket 24](issues/24-prioritise-not-slowed-enemies.md)): impossible as an engine rule — the 2.1 per-turret priority list holds enemy types and there is no target-selection event; but `LuaEntity::shooting_target` is writable for turrets, so the option can be emulated by re-aiming turrets from script; the behaviour under an assigned target is undocumented, and a throwaway prototype was proposed to the user — not yet decided.
 
 Written for [ticket 12](issues/12-write-spec-draft.md), approved in [ticket 13](issues/13-approve-spec.md). Written 2026-11-28 against Factorio 2.1.25.
 
@@ -32,7 +32,7 @@ The mod adds one new turret, the **slowing laser turret**: a sibling of the regu
 
 ## 3. Constraints
 
-The conclusion first: the design is bounded by six hard facts, all verified on 2.1.25.
+The conclusion first: the design is bounded by seven hard facts, all verified on 2.1.25.
 
 | Constraint | Fact | Source |
 |---|---|---|
@@ -42,6 +42,7 @@ The conclusion first: the design is bounded by six hard facts, all verified on 2
 | Tints | A `Color` tint only darkens per channel (multiply): it cannot turn the turret head's gold accents blue or keep a pale beam bright | `[07]` |
 | Slow freeze | Units crawl smoothly only up to 92% slow; at 94–95% they stand still instead. Hence the cap 90%, where a unit still crawls at a tenth of its speed | measured `[10]`, decided `[17]` |
 | Progression | the laser damage bonus is read at runtime through `LuaForce::get_ammo_damage_modifier("laser")`; the vanilla research's increments are uneven — +20/+20/+30/+40/+50/+70/+70% for levels 1–7 and +70% per infinite level | `[19, 20]` |
+| Tooltip | lines in an entity's tooltip are added through a prototype's `custom_tooltip_fields` (since 2.0.59) or `LuaEntity::set_tooltip_field` (since 2.1.7); vanilla itself uses neither, and the documentation does not say in which tooltip section they show | `[23]` |
 
 Also binding for testing: there is no `--headless` switch in 2.1.25, and the game's Lua has no `coroutine` and no `os` `[08, map Notes]`.
 
@@ -70,9 +71,11 @@ The decisions at a glance (each is detailed below and cited where it was made):
 
 | Decision | Value |
 |---|---|
-| Damage share | startup setting 0–100%, default 10%; still slows at 0% `[01]` |
+| Damage share | startup setting 0–100%, default 10%; still slows at 0% `[01]`; shown as "Regular laser damage (%)" `[25]` |
 | Slow curve | `slow = min(90%, slow power / max HP)`; without slow progression the slow power is 187.5 `[02, 17, 19]` |
-| Slow progression | slow power = 187.5 × (1 + the laser damage bonus of the turret's force) `[19, 20]` |
+| Slow progression | slow power = 187.5 × (1 + the laser damage bonus of the turret's force) × slow coefficient `[19, 20, 25]` |
+| Slow coefficient | a startup setting that multiplies the slow power: 1 by default, 0.1 to 10; the damage is untouched `[25]` |
+| Turret tooltip | one line, `Slow  187.5 / max HP` — the slow power; refreshed with the research `[23, 25]` |
 | Contribution lifetime | 1 s after the turret's last hit `[01]` |
 | Stacking | contributions add, bounded by the cap `[01]` |
 | Slow cap | 90% `[17]` |
@@ -96,7 +99,7 @@ The slowing laser turret is a copy of the regular laser turret — same hull, en
 
 - Slow is computed from the unit's **max HP, quality included** — read with `entity.prototype.get_max_health(entity.quality)`; measured: a legendary medium biter reads 187.5 against 75 `[06, 09]`.
 - **Slow curve** (the user's numbers, exact, without slow progression): `slow = min(90%, 50% × 375 / max HP)` — equivalently **base slow power = 187.5** `[02, 17, 19]`. Calibration: one turret slows a **big biter** (375 max HP) by 50%; anything up to 197 max HP reached the old 95% cap with one turret, up to ≈ 208 max HP reaches the 90% cap (arithmetic: 187.5 ÷ 0.9) `[02, 17]`.
-- **Slow progression** `[19, 20]`: **slow power = 187.5 × (1 + laser damage bonus)**, so slow of one turret on a unit = min(90%, slow power / max HP). The bonus is the turret's force's laser damage bonus — `force.get_ammo_damage_modifier("laser")`, the same number the Laser Weapons Damage research raises the turret's own damage by; the player-facing rule is "+X% laser damage = +X% slow power". Vanilla per level (identical with and without Space Age): levels 1–7 cumulatively +20, +40, +70, +110, +160, +230, +300%, then +70% per infinite level. The bonus is read when the hit lands, and a contribution keeps the slow computed at its hit — research that finishes mid-fight applies with the next shot. The cap, stacking and the contribution lifetime do not change. "Level" in the table is the number of completed levels of the series: levels 1–6 are the finite technologies, from the 7th on it is how many times `laser-weapons-damage-7` has been completed. One turret's slow by research state:
+- **Slow progression** `[19, 20, 25]`: **slow power = 187.5 × (1 + laser damage bonus) × slow coefficient**, so slow of one turret on a unit = min(90%, slow power / max HP). The slow coefficient is a startup setting, 1 by default; the cap is unchanged. The bonus is the turret's force's laser damage bonus — `force.get_ammo_damage_modifier("laser")`, the same number the Laser Weapons Damage research raises the turret's own damage by; the player-facing rule is "+X% laser damage = +X% slow power". Vanilla per level (identical with and without Space Age): levels 1–7 cumulatively +20, +40, +70, +110, +160, +230, +300%, then +70% per infinite level. The bonus is read when the hit lands, and a contribution keeps the slow computed at its hit — research that finishes mid-fight applies with the next shot. The cap, stacking and the contribution lifetime do not change. "Level" in the table is the number of completed levels of the series: levels 1–6 are the finite technologies, from the 7th on it is how many times `laser-weapons-damage-7` has been completed; with a slow coefficient of k every slow power in the table is multiplied by k. One turret's slow by research state:
 
   | Laser Weapons Damage | Laser damage bonus | Slow power | Big biter (375 max HP) | Behemoth (3 000 max HP) |
   |---|---|---|---|---|
@@ -124,9 +127,10 @@ The slowing laser turret is a copy of the regular laser turret — same hull, en
 - **Demolishers are shot but not slowed**: treated exactly as the regular laser treats them — the shot lands on a segment entity and deals no damage (100% laser resistance), the hook fires, the mod skips such targets silently: no sticker, no error `[14, 16, 10]`.
 - **Worms**: shot and damaged, never slowed — stationary, no movement to slow `[01]`.
 
-### 5.4 The damage share setting
+### 5.4 Settings
 
-A **startup mod setting, 0–100%, default 10%**. At 10% the turret deals 2 damage per shot (beam amount 1 × turret `damage_modifier` 2) against the regular laser's 20 (without research; with it the turret's damage and the regular laser's grow by the same bonus, so the share holds `[19]`). At **0% the damage effect is dropped from the beam but the turret still slows** — applying slow never depends on damage dealt; measured both ways `[01, 10, prototypes/end-to-end/data.lua]`.
+- **Damage share**: a **startup mod setting, 0–100%, default 10%**, shown as "Regular laser damage (%)" `[25]`. At 10% the turret deals 2 damage per shot (beam amount 1 × turret `damage_modifier` 2) against the regular laser's 20 (without research; with it the turret's damage and the regular laser's grow by the same bonus, so the share holds `[19]`). At **0% the damage effect is dropped from the beam but the turret still slows** — applying slow never depends on damage dealt; measured both ways `[01, 10, prototypes/end-to-end/data.lua]`.
+- **Slow coefficient** `[25]`: a startup setting, default 1, range 0.1–10. It multiplies the slow power (the formula in 5.2); the damage is untouched. It is read at each hit — a startup setting cannot change during a game — and changing it restarts the game; the tooltip line (5.9) shows the power with it.
 
 ### 5.5 Technology
 
@@ -159,6 +163,16 @@ Max HP from `[06]`, curve from `[02]` with the 90% cap `[17]` (computed; the big
 
 Quality multiplies the unit's max HP by `1 + 0.3 × level` (×1.3/1.6/1.9/2.5), and the slow falls accordingly — measured: a legendary big biter (937.5 HP) gets 20% `[06, 10]`. The curve is defined for every max HP above zero, so modded enemies need no special cases `[02]`.
 
+### 5.9 The turret's tooltip
+
+Every slowing laser turret's tooltip (the box shown when the mouse hovers over the turret) carries one line: `Slow  187.5 / max HP` — the turret's slow power, the coefficient the slow is computed from (slow of one turret in percent = min(90%, slow power / max HP)), shown with the force's current laser damage bonus and the slow coefficient. Format: up to two decimals, no trailing zeros — 225 after Laser Weapons Damage level 1, 393.75 after levels 1–4, 618.75 after levels 1–6, 1143.75 after ten completed levels, 1275 after eleven. The 90% cap applies to the resulting percentage, not to the power, so the line is never capped. (The user first asked for "the current slow"; a percentage for one target was proposed and the user chose the coefficient tied to max HP instead `[23]`.)
+
+- **Locale**: section `[tooltip]`, key `slowing-laser-turret-slow=Slow`; the line's value is plain text built by the mod.
+- **Set**: when a turret is built by a player or a robot, or cloned (the events `on_built_entity`, `on_robot_built_entity`, `on_entity_cloned`); on the first tick after every load, for every turret (script-created turrets raise no build event); and lazily on a turret's first hit (safety net).
+- **Refreshed**: by `on_research_finished`, but only when the force's laser damage bonus actually changed (compared with the remembered value), so the scan over the surfaces runs only for the few Laser Weapons Damage completions; any other research triggers nothing.
+- **How**: `LuaEntity::set_tooltip_field{name, value, id}` (exists since 2.1.7). The field's id is kept per turret in `storage.tooltip[unit_number]`, so a refresh updates the existing line instead of adding one. Consequence: the mod now requires `"base >= 2.1.7"` (was 2.1.0).
+- **Confirmed in game** (the user's screenshot, 28.11.2026): the line stands in the tooltip's status block, right under the status line ("Working"), above the "Turret" section — not in the "Effect" section. The section is the game's choice; the user decided to leave the line there.
+
 ## 6. The proven mechanics
 
 Every claim below was measured headlessly on 2.1.25 and has a log.
@@ -187,6 +201,7 @@ Every claim below was measured headlessly on 2.1.25 and has a log.
 - **Cost** (`prototypes/end-to-end/`, `run-cost.log` `[10]`): 300 units kept slowed for 3600 ticks through 27 300 hits cost 0.24 s of simulation on top of 0.87 s unslowed — ≈ 0.07 ms per tick, 9 µs per hit. Negligible.
 - **Cap behaviour** (`[10, 17]`): crawl is smooth up to 92% (0.0469 at 80%, 0.0234 at 90%, 0.0156 at 92% vs 0.2383 unslowed); at 94–95% a unit alternates crawling and standing, and a capped medium biter stood still for 3300 ticks under real fire — the reason for the 90% cap.
 - **Range and progression** (`scenarios/mechanics-test`, `tests/run-base-mechanics-test.log`, `tests/run-sa-mechanics-test.log`; identical with and without Space Age `[20, 22]`): a worm 30 tiles from the turret is shot (8 shots in 300 ticks), one at 40 tiles gets no shot in 300 ticks; the laser damage bonus reads as vanilla's, on the same tick as the research: +20% after level 1, +110% after levels 1–4, +230% after levels 1–6, +510% after ten completed levels; damage per hit 2 / 2.4 / 4.2 / 6.6 / 12.2; a big biter 60% at level 1 and the 90% cap from level 4; a behemoth 21% at level 6 and 38% at level 10. The infinite technology reads `level` 7 before any research, and writing `level = N` credits N − 7 completions: `level = 10` gave bonus 4.4, for which the mod, by its rule, gave the behemoth 34%, so the test sets ten completed levels with `level = 11`. The load test reads the range of 36 and the beam's `max_length` of 36.
+- **Tooltip and slow coefficient** (`scenarios/tooltip-test`, `tests/run.sh base tooltip-test` and `sa`; with a coefficient: `tests/run.sh base tooltip-test 2` and `0.5`, also `sa`; `tests/run-base-tooltip-test.log`, `tests/run-sa-tooltip-test.log`, `tests/run-{base,sa}-tooltip-test-c2.log`, `tests/run-{base,sa}-tooltip-test-c0.5.log`; identical with and without Space Age `[23, 25]`): the line reads `187.5 / max HP` with no research, 225 after level 1, 393.75 after levels 1–4, 618.75 after levels 1–6, 1143.75 after ten completed levels, 1275 after `laser-weapons-damage-7.level = 12`; exactly one field on every turret at every step; a script-made turret gets the line on the first tick, a turret made later on its first hit, a clone at once; an unrelated research changes nothing; after `clear_tooltip_fields()` the next bonus change restores exactly one line; the game returns the field's `name` as the LocalisedString table it was given (`{"tooltip.slowing-laser-turret-slow"}`), the first field's id is 1. Coefficient 2: the line `375 / max HP`, a big biter slowed to the 90% cap (100% computed), damage per hit 2.0; after level 1 the line 450, after levels 1–4 787.5, after levels 1–6 1237.5, after `.level = 12` 2550. Coefficient 0.5: the line `93.75 / max HP`, a big biter 25%, damage per hit 2.0; 112.5, 196.88 (196.875 rounded to two decimals), 309.38, 637.5. The load test additionally checks the slow coefficient's default 1; the mechanics, platform and whole-mod-set (about 240 mods) runs stay green with the new code. Confirmed in game (the user's screenshot): with research giving +370% laser damage, the turret's line read `Slow: 881.25 / max HP` (187.5 × 4.7) while the "Effect" section of the same tooltip read "Damage: 2 + 7.4" (2 + 7.4 = 2 × 4.7): the line and the damage agree; the item's tooltip has no such line — only a placed turret does.
 
 ## 7. The look
 
@@ -220,17 +235,19 @@ Pinned for 2.1.25 from the local data `[06]`; the mod derives its numbers from t
 
 **Quality**: max-HP multiplier `1 + 0.3 × level`; levels 1/2/3/5 (uncommon/rare/epic/legendary) → ×1.3/×1.6/×1.9/×2.5; runtime read: `entity.prototype.get_max_health(entity.quality)` `[06]`.
 
+**Tooltip fields** (`research/tooltip-fields.md` `[23]`): `Prototype::custom_tooltip_fields` (since 2.0.59; `CustomTooltipField`: `name` and `value` required, `order` defaults to 100); `LuaEntity::set_tooltip_field`, `get_tooltip_field(s)`, `clear_tooltip_field(s)` (since 2.1.7; `RuntimeTooltipField = {id?, name, value, order?}`). The game returns `name` as the same LocalisedString table it was given. Unused by vanilla — no shipped example to copy.
+
 **Three warnings** `[06]`: (1) the mod needs **its own beam copy** — the vanilla beam is shared; (2) **copy the turret after Space Age's data-updates** (in `data-updates.lua`), or `heating_energy` is missed; (3) scale the beam delivery's `max_length` together with the range — or the beam ends at the old range `[19]`.
 
 ## 9. Packaging, Space Age, platforms
 
-- **`info.json`**: `"name": "slowing-laser-turret"`, `"title": "Slowing Laser Turret"`, `"factorio_version": "2.1"`; `"dependencies": ["base >= 2.1.0", "? space-age"]` — once `dependencies` is given, `base` must be listed; **no `*_required` flag** may be set (each would require owning the expansion); do **not** declare `space_travel_required` `[08]`.
+- **`info.json`**: `"name": "slowing-laser-turret"`, `"title": "Slowing Laser Turret"`, `"version": "0.3.0"`, `"factorio_version": "2.1"`; `"dependencies": ["base >= 2.1.7", "? space-age"]` — 2.1.7 because the tooltip line needs `LuaEntity::set_tooltip_field` `[23, 25]`; once `dependencies` is given, `base` must be listed; **no `*_required` flag** may be set (each would require owning the expansion); do **not** declare `space_travel_required` `[08]`.
 - **Folder**: `{mod-name}` or `{mod-name}_{version}` in the game's `mods/` folder, or a symlink to the project folder — proven to load; `"enabled": true` in `mod-list.json`. Suggested mod name `slowing-laser-turret` (research/packaging-rules.md, recommendation).
-- **Prototype names**: unique per type; clashes fail silently, so prefix every prototype and setting with the mod name `[08]`. Since the second edition the prefix is `slowing-laser-turret-`: the entity, item, recipe and technology `slowing-laser-turret`; the beam `slowing-laser-turret-beam`; the stickers `slowing-laser-turret-slow-01…90`; the beam's script effect `slowing-laser-turret-hit`; the setting `slowing-laser-turret-damage-share` `[19]`.
+- **Prototype names**: unique per type; clashes fail silently, so prefix every prototype and setting with the mod name `[08]`. Since the second edition the prefix is `slowing-laser-turret-`: the entity, item, recipe and technology `slowing-laser-turret`; the beam `slowing-laser-turret-beam`; the stickers `slowing-laser-turret-slow-01…90`; the beam's script effect `slowing-laser-turret-hit`; the settings `slowing-laser-turret-damage-share` and `slowing-laser-turret-slow-coefficient` `[19, 25]`.
 
 **Renaming (second edition)**: until 0.1.0 everything was named `slowing-laser`; the second edition renames it everywhere by the user's decision `[19]`. To a save made with 0.1.0 the renamed mod is another mod — the save reports `slowing-laser` missing and its placed turrets stay as markers of a missing mod; no migration is written. The effort folder `.scratch/slowing-laser/` and tickets 01–18 keep the old name as history.
 
-- **Locale**: English only `[01]`; `locale/en/<any name>.cfg`, UTF-8 without BOM, sections `[entity-name]`, `[entity-description]`, `[item-name]`, `[recipe-name]`, `[technology-name]`, `[technology-description]`, `[mod-name]`, `[mod-description]`, `[mod-setting-name]`, `[mod-setting-description]` `[08]`.
+- **Locale**: English only `[01]`; `locale/en/<any name>.cfg`, UTF-8 without BOM, sections `[entity-name]`, `[entity-description]`, `[item-name]`, `[recipe-name]`, `[technology-name]`, `[technology-description]`, `[mod-name]`, `[mod-description]`, `[mod-setting-name]`, `[mod-setting-description]` `[08]`. Tooltip keys may live in any section; the mod uses `[tooltip]` `[25]`.
 - **Platform ban**: on the entity only — `surface_conditions = {{property = "gravity", min = 1}}`, written only when `feature_flags["space_travel"]` is set; without it the entity stays unrestricted (no platforms exist without Space Age). There is no collision-mask route; item, recipe and technology need nothing; the player sees "`__1__` can't be built on this surface." `gravity min = 1` is the agent's call (vanilla's condition for vehicles and rails) and may be vetoed `[05]`.
 - **Without Space Age, both states** `[15]`: (A) no expansion owned — none of the four mods runs; (B) expansion owned, `space-age` off, `quality`/`elevated-rails`/`recycler` on. Whatever needs `space-age` or `quality` sits behind feature flags; the load-test covers both states.
 - Placement paths in game (ghost, blueprint paste, upgrade planner, fast-replace, hub auto-build) were not exercised by any prototype; the upgrade-planner bypass was fixed in 2.1.18 — worth covering in the builder's tests `[05]`.
@@ -246,6 +263,7 @@ factorio --test-scenario <mod>/<scenario> --mod-directory <temp mods folder> --t
 - The scenario runs **headless, without a window and at full speed** (thousands of ticks in seconds) until a script calls `script.finish_test(passed)`; `--test-ticks N` is the time limit; exit code 0/1. There is **no `--headless` switch**.
 - The temp mods folder holds a symlink named after the mod plus a hand-written `mod-list.json`; **the four Space Age mods (`space-age`, `quality`, `elevated-rails`, `recycler`) must be listed explicitly with `enabled: false`** for a run without Space Age — a mod missing from the list is switched on automatically.
 - `prototypes/run-all.sh` runs every prototype's `run.sh` twice (base, `sa`), refuses to start when Factorio is running, and appends everything to `run-all.log`. **The user launches the game, or the parent agent runs `run-all.sh`; builders never launch the game themselves** `[map Notes]`. What needs eyes (the look) the user checks in game and sends screenshots.
+- The mod's own tests run through `tests/run.sh [base|sa] [scenario] [slow-coefficient]` `[25]`.
 
 **The 2.1 gotchas** (map Notes):
 
@@ -261,6 +279,7 @@ factorio --test-scenario <mod>/<scenario> --mod-directory <temp mods folder> --t
 | Beams | edits go in `beam.action.action_delivery.target_effects` |
 | Masks | a layer with `flags = {"mask"}` and `apply_runtime_tint = true` is painted in the force's colour — remove such layers from a recoloured copy, or the force colour covers the recolouring |
 | Land for tests | `surface.request_to_generate_chunks(position, radius)` + `force_generate_chunk_requests()`; radius 50 suffices, 100 costs ≈ 100 s |
+| `--test-scenario` and startup settings | `mod-settings.json` in the mod directory is ignored and deleted; changing `default_value` at the data stage has no effect; what works is a helper mod whose `settings.lua` changes the default at the settings stage `[25]` |
 
 **What each test must show**:
 
@@ -268,7 +287,8 @@ factorio --test-scenario <mod>/<scenario> --mod-directory <temp mods folder> --t
 - `prototypes/sticker-stacking-2/` (`run-sa.log`): the ratio table; different types multiply, same type does not stack; `time_to_live` refresh; spider-units accept stickers; demolisher refusal text; legendary units: more HP, same speed `[09]`.
 - `prototypes/end-to-end/` (`run-base.log`, `run-sa.log`, `run-cost.log`, `run-noload.log`): 50% on a big biter at 0% and 10% share; stacking and the 1 s lifetime through a turret's destruction; quality-scaled HP; demolisher skip; no attach errors; cost `[10]`.
 - `prototypes/look/` (`run-base.log`, `run-sa.log`): three turrets and three biters built; indicator stickers 2, 1, 1, 2 at seconds 7, 11, 14 and 19 — the indicator disappears one second after the third turret stops firing `[11, 18]`.
-- A builder's own tests should additionally show: the mod loads in **both** without-Space-Age states; the platform ban refuses placement through the placement paths `[05]` lists as unverified; the indicator appears and disappears with the slow; the load test checks the prototype and setting names under the new prefix and the range of 36; the mechanics test additionally shows: a target at 30 tiles is shot, one at 40 is not; the laser damage bonus reads as vanilla's at levels 1, 4, 6 and 10; the slow and the damage per hit grow with the research (the table in 5.2) `[22]`.
+- `scenarios/tooltip-test` (`tests/run.sh base tooltip-test` and `sa`; with a coefficient: `tests/run.sh base tooltip-test 2` and `0.5`, also `sa`) (`tests/run-base-tooltip-test.log`, `tests/run-sa-tooltip-test.log`, `tests/run-{base,sa}-tooltip-test-c2.log`, `tests/run-{base,sa}-tooltip-test-c0.5.log`): the line reads 187.5 / max HP with no research, 225 after level 1, 393.75 after levels 1–4, 618.75 after levels 1–6, 1143.75 after ten completed levels, 1275 after `laser-weapons-damage-7.level = 12`; exactly one field on every turret at every step; set on the first tick for a script-made turret, on the first hit for a turret made later, at once for a clone; an unrelated research changes nothing; after `clear_tooltip_fields()` the next bonus change restores exactly one line; `name` comes back as the given LocalisedString table, the first field's id is 1. Coefficient 2: 375 / max HP, a big biter at the 90% cap (100% computed), damage per hit 2.0, then 450 / 787.5 / 1237.5 / 2550; coefficient 0.5: 93.75 / max HP, a big biter 25%, damage per hit 2.0, then 112.5 / 196.88 (196.875 rounded to two decimals) / 309.38 / 637.5 `[25]`.
+- A builder's own tests should additionally show: the mod loads in **both** without-Space-Age states; the platform ban refuses placement through the placement paths `[05]` lists as unverified; the indicator appears and disappears with the slow; the load test checks the prototype and setting names under the new prefix, the range of 36 and the slow coefficient's default 1; the mechanics test additionally shows: a target at 30 tiles is shot, one at 40 is not; the laser damage bonus reads as vanilla's at levels 1, 4, 6 and 10; the slow and the damage per hit grow with the research (the table in 5.2) `[22]`.
 
 ## 11. What is left to the builder
 
@@ -283,9 +303,10 @@ Each item is small enough for a sensible builder to decide without changing what
 7. **What happens to a save when the mod is removed** — unspecified.
 8. **The order of effects in the beam's action** — the prototypes put the `script` effect first, damage second (vanilla puts the chain effect first "in case the beam kills the target" `[16]`); keep or revisit.
 9. **Agent's calls the user may still veto**: the slow cap bounds **slows from slowing laser turrets only** — other sources (Tesla turrets, other mods) combine by the engine's rules `[01]`; and `gravity min = 1` as the platform-ban condition `[05]`.
-10. **The minimum `base` version** — raise `"base >= 2.1.0"` to the real minimum, justified by a `changelog.txt` line `[08]`.
+10. **The minimum `base` version** — resolved: raised to `"base >= 2.1.7"` (was 2.1.0), justified by the 2.1.7 changelog line "Added LuaEntity::set_tooltip_field…" `[25]`.
 11. **When the progression bonus is read** — at every hit; a contribution keeps the slow computed then (the builder's decision, `[19, 22]`).
+12. **Where in the tooltip the line appears** — resolved: in the tooltip's status block, right under the status line ("Working"), above the "Turret" section; the section is the game's choice, and the user decided to leave the line there (confirmed in game, the user's screenshot `[23, 25]`).
 
 ## 12. Open points
 
-None. Every decision the map holds is settled; the last one was the head's shade and the recolouring of its yellow part `[11]`. The second edition last settled the progression rule, how far the renaming goes, and how the range is derived `[19]`.
+None. Every decision the map holds is settled; the last one was the head's shade and the recolouring of its yellow part `[11]`. The second edition last settled the progression rule, how far the renaming goes, and how the range is derived `[19]`. The later addition settled the tooltip line with the slow coefficient and the coefficient setting itself `[23, 25]`; "prefer not-yet-slowed enemies" was researched `[24]`: impossible as an engine rule — the 2.1 per-turret priority list holds enemy types and there is no target-selection event; but `LuaEntity::shooting_target` is writable for turrets, so the option can be emulated by re-aiming turrets from script; the behaviour under an assigned target is undocumented, and a throwaway prototype was proposed to the user — not yet decided `[24]`.
