@@ -1,0 +1,78 @@
+   0.000 2026-11-28 17:27:14; Factorio 2.1.25 (build 88022, mac-arm64, steam, space-age)
+   0.002 Operating system: macOS 27.2.1
+   0.002 Not rotating logs.
+   0.002 Program arguments: "/Users/versuffer/Library/Application Support/Steam/steamapps/common/Factorio/factorio.app/Contents/MacOS/factorio" "--test-scenario" "slowing-laser/mechanics-test" "--mod-directory" "/var/folders/vx/yj9n6dy966l8h4vwlhd__l_h0000gn/T/tmp.fGG2Fp7qh2/mods" "--test-ticks" "30000" "--disable-audio" "--no-log-rotation" 
+   0.002 Config path: /Users/versuffer/Library/Application Support/factorio/config/config.ini
+   0.002 Read data path: /Users/versuffer/Library/Application Support/Steam/steamapps/common/Factorio/factorio.app/Contents/data
+   0.002 Write data path: /Users/versuffer/Library/Application Support/factorio [256209/471482MB]
+   0.002 Binaries path: /Users/versuffer/Library/Application Support/Steam/steamapps/common/Factorio/factorio.app/Contents
+   0.041 System info: [CPU: arm64, 12 cores, RAM: 24576 MB]
+   0.043 Running in headless mode
+   0.043 Audio is disabled
+   0.044 Info ModManager.cpp:455: FeatureFlag: 
+   0.045 Loading mod settings slowing-laser 0.1.0 (settings.lua)
+   0.045 Loading mod core 0.0.0 (data.lua)
+   0.052 Loading mod base 2.1.25 (data.lua)
+   0.132 Loading mod slowing-laser 0.1.0 (data.lua)
+   0.137 Loading mod base 2.1.25 (data-updates.lua)
+   0.141 Loading mod slowing-laser 0.1.0 (data-final-fixes.lua)
+   0.163 Checksum for core: 3872468720
+   0.163 Checksum of base: 139038227
+   0.163 Checksum of slowing-laser: 415424549
+   0.242 Prototype list checksum: 1742324296
+   0.260 Info PlayerData.cpp:566: Cloud player-data.json unavailable
+   0.260 Info PlayerData.cpp:580: Local player-data.json available
+   0.261 Factorio initialised
+   0.264 Blueprint storage "blueprint-storage-2.dat" was not found, trying to load previous version storage "blueprint-storage.dat"
+   1.092 Loading level.dat: 784886 bytes.
+   1.092 Info Scenario.cpp:153: Map version 2.1.25-10
+   1.106 Blueprint storage "blueprint-storage-2.dat" was not found, trying to load previous version storage "blueprint-storage.dat"
+   1.107 Checksum for script __level__/control.lua: 2793430079
+   1.108 Checksum for script __slowing-laser__/control.lua: 179904458
+   1.108 Script @__level__/control.lua:279: SLTEST|env|space-age=false|quality=false
+  39.626 Script @__level__/control.lua:222: SLTEST|job|01-big-biter-50pct
+  40.459 Script @__level__/control.lua:116: SLTEST|job-end|01-big-biter-50pct|ticks=897|hook hits=8|final y=100.1
+  40.460 Script @__level__/control.lua:29: SLTEST|RES|PASS|01-big-biter-50pct: worn before-range|expected 0, saw 0
+  40.460 Script @__level__/control.lua:29: SLTEST|RES|PASS|01-big-biter-50pct: speed before-range|expected 0.200..0.260, saw 0.2266
+  40.460 Script @__level__/control.lua:29: SLTEST|RES|PASS|01-big-biter-50pct: sticker count before-range|expected 0, saw 0
+  40.460 Script @__level__/control.lua:29: SLTEST|RES|PASS|01-big-biter-50pct: worn slowed|expected 50, saw 50
+  40.460 Script @__level__/control.lua:29: SLTEST|RES|PASS|01-big-biter-50pct: speed slowed|expected 0.090..0.140, saw 0.1133
+  40.460 Script @__level__/control.lua:29: SLTEST|RES|PASS|01-big-biter-50pct: sticker count slowed|expected 1, saw 1
+  40.460 Script @__level__/control.lua:29: SLTEST|RES|PASS|01-big-biter-50pct: was shot often enough|8 hits
+  40.460 Script @__level__/control.lua:29: SLTEST|RES|PASS|01-big-biter-50pct: damage per hit|expected 2.00, saw 2.000 over 8 hits
+  40.460 Script @__level__/control.lua:29: SLTEST|RES|PASS|01-big-biter-50pct: kept crawling|final y 100.1, need >= 90
+  40.460 Script @__level__/control.lua:222: SLTEST|job|02-medium-biter-cap
+  41.046 Script @__level__/control.lua:116: SLTEST|job-end|02-medium-biter-cap|ticks=2079|hook hits=38|final y=100.2
+  41.046 Script @__level__/control.lua:29: SLTEST|RES|PASS|02-medium-biter-cap: worn slowed|expected 90, saw 90
+  41.046 Script @__level__/control.lua:29: SLTEST|RES|PASS|02-medium-biter-cap: speed slowed|expected 0.012..0.060, saw 0.0233
+  41.046 Script @__level__/control.lua:29: SLTEST|RES|PASS|02-medium-biter-cap: sticker count slowed|expected 1, saw 1
+  41.046 Script @__level__/control.lua:29: SLTEST|RES|PASS|02-medium-biter-cap: kept crawling|final y 100.2, need >= 50
+  41.046 Script @__level__/control.lua:222: SLTEST|job|03a-behemoth-one-laser
+  41.131 Script @__level__/control.lua:116: SLTEST|job-end|03a-behemoth-one-laser|ticks=462|hook hits=3|final y=70.2
+  41.131 Script @__level__/control.lua:29: SLTEST|RES|PASS|03a-behemoth-one-laser: worn one-laser|expected 6, saw 6
+  41.131 Script @__level__/control.lua:29: SLTEST|RES|PASS|03a-behemoth-one-laser: speed one-laser|expected 0.250..0.300, saw 0.2813
+  41.131 Script @__level__/control.lua:29: SLTEST|RES|PASS|03a-behemoth-one-laser: sticker count one-laser|expected 1, saw 1
+  41.131 Script @__level__/control.lua:29: SLTEST|RES|PASS|03a-behemoth-one-laser: kept crawling|final y 70.2, need >= 58
+  41.131 Script @__level__/control.lua:222: SLTEST|job|03b-behemoth-stacking
+  41.225 Script @__level__/control.lua:116: SLTEST|job-end|03b-behemoth-stacking|ticks=486|hook hits=6|final y=75.0
+  41.225 Script @__level__/control.lua:29: SLTEST|RES|PASS|03b-behemoth-stacking: worn both|expected 12, saw 12
+  41.225 Script @__level__/control.lua:29: SLTEST|RES|PASS|03b-behemoth-stacking: speed both|expected 0.220..0.280, saw 0.2617
+  41.226 Script @__level__/control.lua:29: SLTEST|RES|PASS|03b-behemoth-stacking: sticker count both|expected 1, saw 1
+  41.226 Script @__level__/control.lua:29: SLTEST|RES|PASS|03b-behemoth-stacking: kept crawling|final y 75.0, need >= 65
+  41.226 Script @__level__/control.lua:222: SLTEST|job|04-second-turret-destroyed
+  41.361 Script @__level__/control.lua:116: SLTEST|job-end|04-second-turret-destroyed|ticks=723|hook hits=7|final y=135.2
+  41.361 Script @__level__/control.lua:29: SLTEST|RES|PASS|04-second-turret-destroyed: worn both|expected 12, saw 12
+  41.361 Script @__level__/control.lua:29: SLTEST|RES|PASS|04-second-turret-destroyed: speed both|expected 0.220..0.280, saw 0.2617
+  41.361 Script @__level__/control.lua:29: SLTEST|RES|PASS|04-second-turret-destroyed: sticker count both|expected 1, saw 1
+  41.361 Script @__level__/control.lua:29: SLTEST|RES|PASS|04-second-turret-destroyed: after destroy destroyed-turret-contribution|expected 12, saw 12
+  41.361 Script @__level__/control.lua:29: SLTEST|RES|PASS|04-second-turret-destroyed: after destroy survivor-contribution|expected 6, saw 6
+  41.361 Script @__level__/control.lua:29: SLTEST|RES|PASS|04-second-turret-destroyed: after destroy expired|expected 0, saw 0
+  41.361 Script @__level__/control.lua:29: SLTEST|RES|PASS|04-second-turret-destroyed: kept crawling|final y 135.2, need >= 125
+  41.361 Script @__level__/control.lua:222: SLTEST|job|08-worm-shot-not-slowed
+  41.458 Script @__level__/control.lua:116: SLTEST|job-end|08-worm-shot-not-slowed|ticks=400|hook hits=9|final y=45.0
+  41.459 Script @__level__/control.lua:29: SLTEST|RES|PASS|08-worm-shot-not-slowed: was shot|9 hits
+  41.459 Script @__level__/control.lua:29: SLTEST|RES|PASS|08-worm-shot-not-slowed: sticker count|0
+  41.459 Script @__level__/control.lua:191: SLTEST|done|failures=0
+  41.459 Info RunTest.cpp:105: Test passed at tick 5048
+  41.459 Info GlobalContext.cpp:763: Deleting active scenario.
+  41.550 Goodbye
