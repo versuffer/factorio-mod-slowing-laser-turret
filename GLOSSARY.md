@@ -67,6 +67,21 @@ The frost effect shown on an enemy unit exactly while it is slowed; it is gone t
 _Avoid_: frost, sticker, debuff icon
 _Also said_: индикатор замедления, изморозь
 
+**Priority switch**:
+The per-turret on-or-off setting of the target priority; on by default.
+_Avoid_: priority checkbox, targeting option
+_Also said_: переключатель приоритета
+
+**Target lock**:
+A turret's decision to keep firing at one chosen target until it dies or leaves the turret's range.
+_Avoid_: stickiness, focus fire
+_Also said_: фиксация на цели
+
+**Target priority**:
+The rule by which a turret with its priority switch on takes a new target: the nearest enemy unit in range that is not slowed and is not another turret's locked target.
+_Avoid_: smart targeting, targeting AI, slow priority
+_Also said_: приоритет целей
+
 **Enemy unit**:
 Any hostile creature that moves and can carry a sticker: biters, spitters, pentapods, and units added by other mods. Worms (stationary) and demolishers are not enemy units.
 _Avoid_: enemy, mob, target (a target is anything the turret shoots at)
