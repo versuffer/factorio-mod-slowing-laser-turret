@@ -1,9 +1,10 @@
 {
   "name": "slowing-laser-turret",
-  "version": "0.4.1",
+  "version": "1.0.0",
   "title": "Slowing Laser Turret",
   "author": "versuffer",
-  "description": "A laser turret that trades damage for slowing enemy units.",
+  "description": "A support laser turret that slows the enemies it hits: 1.5x range, more slow with Laser Weapons Damage research, and it always goes for enemies that are not slowed yet.",
   "factorio_version": "2.1",
+  "homepage": "https://github.com/versuffer/factorio-mod-slowing-laser-turret",
   "dependencies": ["base >= 2.1.7", "? space-age"]
 }

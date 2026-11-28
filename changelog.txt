@@ -1,0 +1,12 @@
+----------------------------------------------------------------------------------------------------
+Version: 1.0.0
+Date: 29. 11. 2026
+  Features:
+    - Adds the slowing laser turret: a support turret that slows the enemies it hits.
+    - Each hit slows its target; the lower the target's max health, the stronger the slow.
+    - Slows of several turrets add up to a 90% cap; slowed units keep crawling, marked by frost.
+    - Shoots 1.5 times as far as a laser turret: 36 tiles instead of 24.
+    - Deals a share of the regular laser's damage (default 10%); at 0% it only slows.
+    - Laser Weapons Damage research raises its damage and its slow power by the same percentage.
+    - Prioritises enemies that are not slowed yet; keeps its target until it dies or leaves range.
+    - Same recipe and energy use as the laser turret; unlocked by its own research after it.
