@@ -1,6 +1,6 @@
-# Slowing Laser — specification (reference copy)
+# Slowing Laser Turret — specification (reference copy)
 
-**Reference copy.** The authoritative specification is the Russian `spec.md` next to this file; the user read and approved that one on 2026-11-28. If the two ever differ, `spec.md` is right.
+**Reference copy.** The authoritative specification is the Russian `spec.md` next to this file; the user read and approved that one on 2026-11-28. If the two ever differ, `spec.md` is right. Second edition — 28.11.2026, the same evening, on three remarks the user made after the build: range 1.5 times the regular laser's, the name "slowing laser turret" everywhere, slow progression with the Laser Weapons Damage research; the decisions are in [ticket 19](issues/19-charting-round-2-decisions.md), the facts in [ticket 20](issues/20-laser-damage-bonus-readout.md); the edition matches mod version 0.2.0.
 
 Written for [ticket 12](issues/12-write-spec-draft.md), approved in [ticket 13](issues/13-approve-spec.md). Written 2026-11-28 against Factorio 2.1.25.
 
@@ -8,20 +8,20 @@ Written for [ticket 12](issues/12-write-spec-draft.md), approved in [ticket 13](
 
 ## 1. Intent and why
 
-The mod adds one new turret, the **slowing laser**: a sibling of the regular laser that trades damage for control — it deals a fraction of the regular laser's damage and slows the movement of every enemy unit it hits, more for weak enemies, less for strong ones, stacking up to a cap. It exists to hold enemies inside the defense line while the real damage is dealt by other turrets, and it reads as its own thing (sky-blue beam, frost indicator) without any new art: its look is recoloured copies of the game's own sprites `[01, 07, 11]`.
+The mod adds one new turret, the **slowing laser turret**: a sibling of the regular laser that trades damage for control — it shoots 1.5 times as far as the regular laser `[19]`, deals a fraction of its damage and slows the movement of every enemy unit it hits, more for weak enemies, less for strong ones, stacking up to a cap; the slow grows with the "Laser Weapons Damage" research `[19]`. It exists to hold enemies inside the defense line while the real damage is dealt by other turrets, and it reads as its own thing (sky-blue beam, frost indicator) without any new art: its look is recoloured copies of the game's own sprites `[01, 07, 11]`.
 
 ## 2. Goals, non-goals, anti-goals
 
 **Goals** (all from charting round 1 `[01]` unless noted):
 
-- One turret, the slowing laser, with its own item, recipe, technology and look; recognised by kind as "the laser turret's support sibling".
+- One turret, the slowing laser turret, with its own item, recipe, technology and look; recognised by kind as "the laser turret's support sibling".
 - Slows **any enemy unit** — biters, spitters, pentapods (wrigglers, strafers, stompers) and units added by other mods — by kind, not by a hand-written list.
-- Movement-only slow, predictable from **max HP**, contributions of several lasers **stack**, bounded by the **slow cap** 90% `[01, 02, 17]`.
+- Movement-only slow, predictable from **max HP**, contributions of several turrets **stack**, bounded by the **slow cap** 90% `[01, 02, 17]`, and grows with the Laser Weapons Damage research `[19]`.
 - Works with Space Age and **without Space Age in both of its states** `[15]`; never placeable on a space platform `[05]`.
 - No new art: the look comes from the game's own sprites, recoloured `[01, 07]`.
-- Everything else as for the regular laser `[01]`; the whole design proven by prototypes before building `[01]`.
+- Everything else as for the regular laser, except the range: 1.5 times as far `[01, 19]`; the whole design proven by prototypes before building `[01]`.
 
-**Non-goals** (out of scope for v1, `[01]` and the map): tiers and upgrades; slowing ammunition for the player; a GUI; special compatibility work for overhaul mods (the generic rules only); publishing to the mod portal; non-English locales; new art assets.
+**Non-goals** (out of scope for v1, `[01]` and the map): tiers and separate upgrades of the turret (the slow progression through the vanilla Laser Weapons Damage research is in scope, `[19]`); slowing ammunition for the player; a GUI; special compatibility work for overhaul mods (the generic rules only); publishing to the mod portal; non-English locales; new art assets.
 
 **Anti-goals** (deliberately rejected, do not reintroduce):
 
@@ -32,7 +32,7 @@ The mod adds one new turret, the **slowing laser**: a sibling of the regular las
 
 ## 3. Constraints
 
-The conclusion first: the design is bounded by five hard facts, all verified on 2.1.25.
+The conclusion first: the design is bounded by six hard facts, all verified on 2.1.25.
 
 | Constraint | Fact | Source |
 |---|---|---|
@@ -41,6 +41,7 @@ The conclusion first: the design is bounded by five hard facts, all verified on 
 | Stickers | Stickers attach only to `unit`, `character`, `car` and `spider-vehicle` prototypes; a demolisher head is a `segmented-unit` and refuses them ("Can't create sticker, target does not accept stickers."). `spider-unit` enemies (strafers, stompers) do take them, though the doc rule does not list them | `[03]`, measured `[09]` |
 | Tints | A `Color` tint only darkens per channel (multiply): it cannot turn the turret head's gold accents blue or keep a pale beam bright | `[07]` |
 | Slow freeze | Units crawl smoothly only up to 92% slow; at 94–95% they stand still instead. Hence the cap 90%, where a unit still crawls at a tenth of its speed | measured `[10]`, decided `[17]` |
+| Progression | the laser damage bonus is read at runtime through `LuaForce::get_ammo_damage_modifier("laser")`; the vanilla research's increments are uneven — +20/+20/+30/+40/+50/+70/+70% for levels 1–7 and +70% per infinite level | `[19, 20]` |
 
 Also binding for testing: there is no `--headless` switch in 2.1.25, and the game's Lua has no `coroutine` and no `os` `[08, map Notes]`.
 
@@ -70,30 +71,49 @@ The decisions at a glance (each is detailed below and cited where it was made):
 | Decision | Value |
 |---|---|
 | Damage share | startup setting 0–100%, default 10%; still slows at 0% `[01]` |
-| Slow curve | `slow = min(90%, 50% × 375 / max HP)` (slow power 187.5) `[02, 17]` |
-| Contribution lifetime | 1 s after the laser's last hit `[01]` |
+| Slow curve | `slow = min(90%, slow power / max HP)`; without slow progression the slow power is 187.5 `[02, 17, 19]` |
+| Slow progression | slow power = 187.5 × (1 + the laser damage bonus of the turret's force) `[19, 20]` |
+| Contribution lifetime | 1 s after the turret's last hit `[01]` |
 | Stacking | contributions add, bounded by the cap `[01]` |
 | Slow cap | 90% `[17]` |
 | Slowed targets | any enemy unit; demolishers and worms shot but never slowed `[01, 14]` |
 | Technology | after `laser-turret`; 500 of each of 4 packs; 30 s `[01]` |
-| Recipe, energy, range, rate, hull, circuits | same as the regular laser `[01]` |
+| Range | 1.5 times the regular laser's: 36 against 24; derived from the regular laser `[19]` |
+| Recipe, energy, rate of fire, hull, circuits | same as the regular laser `[01]` |
 | Space platforms | not placeable `[01, 05]` |
 | Turret quality | does not change the slow `[01]` |
 | Locale | English only `[01]` |
 
 ### 5.1 The turret and its numbers
 
-The slowing laser is a copy of the regular laser turret — same hull, energy, range, rate and circuits — with four differences: its own beam (damage share + hook + look), its own technology, the platform ban, and the slow delivered on every hit `[01, 06]`.
+The slowing laser turret is a copy of the regular laser turret — same hull, energy, rate of fire and circuits — with five differences: its own beam (damage share + hook + look), its own research, the platform ban, 1.5 times the range and the slow on every hit `[01, 06, 19]`.
 
 - **Damage share** (see 5.4) is the only damage difference.
 - **Copy after Space Age's data-updates**: the copy is made in the mod's own `data-updates.lua` (Space Age, a dependency, has run its own by then) or in `data-final-fixes.lua`, which always runs last — or the copy misses Space Age's `heating_energy = "50kW"` on the vanilla turret `[06]`. The prototypes used `data-final-fixes.lua` `[11]`.
+- **Range** — 1.5 times the regular laser's: at the data stage the copy multiplies its range (24 → 36) and the beam's max length (the beam delivery's `max_length`, 24 in vanilla too) by 1.5. The number is not hard-coded: if another mod changes the regular laser, the ratio holds `[19]`. For scale in 2.1.25: tesla 30, rocket turret 36, railgun turret 40.
 
 ### 5.2 The slow model
 
 - Slow is computed from the unit's **max HP, quality included** — read with `entity.prototype.get_max_health(entity.quality)`; measured: a legendary medium biter reads 187.5 against 75 `[06, 09]`.
-- **Slow curve** (the user's numbers, exact): `slow = min(90%, 50% × 375 / max HP)` — equivalently **slow power = 187.5**. Calibration: one laser slows a **big biter** (375 max HP) by 50%; anything up to 197 max HP reached the old 95% cap with one laser, up to ≈ 208 max HP reaches the 90% cap (arithmetic: 187.5 ÷ 0.9) `[02, 17]`.
-- **Contribution**: each laser's contribution lives **1 second** (60 ticks) after that laser's last hit on the unit; a laser fires every 40 ticks, so a firing laser keeps its contribution alive `[01, 09]`.
-- **Stacking**: contributions of all slowing lasers on a unit **add up**, bounded by the slow cap; measured: two turrets on a behemoth biter give 6% + 6% → 12% `[01, 10]`.
+- **Slow curve** (the user's numbers, exact, without slow progression): `slow = min(90%, 50% × 375 / max HP)` — equivalently **base slow power = 187.5** `[02, 17, 19]`. Calibration: one turret slows a **big biter** (375 max HP) by 50%; anything up to 197 max HP reached the old 95% cap with one turret, up to ≈ 208 max HP reaches the 90% cap (arithmetic: 187.5 ÷ 0.9) `[02, 17]`.
+- **Slow progression** `[19, 20]`: **slow power = 187.5 × (1 + laser damage bonus)**, so slow of one turret on a unit = min(90%, slow power / max HP). The bonus is the turret's force's laser damage bonus — `force.get_ammo_damage_modifier("laser")`, the same number the Laser Weapons Damage research raises the turret's own damage by; the player-facing rule is "+X% laser damage = +X% slow power". Vanilla per level (identical with and without Space Age): levels 1–7 cumulatively +20, +40, +70, +110, +160, +230, +300%, then +70% per infinite level. The bonus is read when the hit lands, and a contribution keeps the slow computed at its hit — research that finishes mid-fight applies with the next shot. The cap, stacking and the contribution lifetime do not change. "Level" in the table is the number of completed levels of the series: levels 1–6 are the finite technologies, from the 7th on it is how many times `laser-weapons-damage-7` has been completed. One turret's slow by research state:
+
+  | Laser Weapons Damage | Laser damage bonus | Slow power | Big biter (375 max HP) | Behemoth (3 000 max HP) |
+  |---|---|---|---|---|
+  | not researched | 0% | 187.5 | 50% | 6.25% |
+  | level 1 | +20% | 225 | 60% | 7.5% |
+  | level 2 | +40% | 262.5 | 70% | 8.75% |
+  | level 3 | +70% | 318.75 | 85% | 10.6% |
+  | level 4 | +110% | 393.75 | 90% (the cap) | 13.1% |
+  | level 5 | +160% | 487.5 | 90% | 16.25% |
+  | level 6 | +230% | 618.75 | 90% | 20.6% |
+  | level 7 | +300% | 750 | 90% | 25% |
+  | level 10 | +510% | 1 143.75 | 90% | 38.1% |
+  | level 22 | +1 350% | 2 718.75 | 90% | 90% (the cap) |
+
+  A big biter is capped by one turret from level 4, a behemoth only from level 22, so the progression keeps the turret useful against large enemies without turning it into a freeze.
+- **Contribution**: each turret's contribution lives **1 second** (60 ticks) after that turret's last hit on the unit; a turret fires every 40 ticks, so a firing turret keeps its contribution alive, and a contribution keeps the slow computed at its hit `[01, 09]`.
+- **Stacking**: contributions of all slowing laser turrets on a unit **add up**, bounded by the slow cap; measured: two turrets on a behemoth biter give 6% + 6% → 12% `[01, 10]`.
 - **Slow cap 90%** (was 95% when decided, lowered after the freeze finding): a medium biter at the cap crawls smoothly at a tenth of speed (0.2383 → 0.0234 tiles per tick) `[17, 10]`.
 - The engine combines stickers of **different** types by multiplication and does not stack a same-type sticker, so the mod keeps one sticker prototype per slow percent-step and refreshes it by writing `time_to_live` `[03, 09]`.
 - **Quality of the turret does not change its slow** `[01]`.
@@ -106,7 +126,7 @@ The slowing laser is a copy of the regular laser turret — same hull, energy, r
 
 ### 5.4 The damage share setting
 
-A **startup mod setting, 0–100%, default 10%**. At 10% the laser deals 2 damage per shot (beam amount 1 × turret `damage_modifier` 2) against the regular laser's 20. At **0% the damage effect is dropped from the beam but the laser still slows** — applying slow never depends on damage dealt; measured both ways `[01, 10, prototypes/end-to-end/data.lua]`.
+A **startup mod setting, 0–100%, default 10%**. At 10% the turret deals 2 damage per shot (beam amount 1 × turret `damage_modifier` 2) against the regular laser's 20 (without research; with it the turret's damage and the regular laser's grow by the same bonus, so the share holds `[19]`). At **0% the damage effect is dropped from the beam but the turret still slows** — applying slow never depends on damage dealt; measured both ways `[01, 10, prototypes/end-to-end/data.lua]`.
 
 ### 5.5 Technology
 
@@ -114,18 +134,18 @@ Own technology, **after the laser turret** (prerequisite `laser-turret`), costin
 
 ### 5.6 Recipe, energy, range, rate, hull, circuits
 
-Same as the regular laser `[01]`: recipe 20 steel plate + 20 electronic circuits + 12 batteries, 20 s, disabled until research `[06]`; 800 kJ per shot, buffer 801 kJ, input 9600 kW, drain 24 kW; range 24; cooldown 40 ticks; hull 1000; same circuit connection. The full pinned values are in section 8.
+Everything as the regular laser's, except the range `[01]`: recipe 20 steel plate + 20 electronic circuits + 12 batteries, 20 s, disabled until research `[06]`; 800 kJ per shot, buffer 801 kJ, input 9600 kW, drain 24 kW; **range 36 — 1.5 times the regular laser's (24)**, derived from it; the beam's max length is ×1.5 too `[19]`; cooldown 40 ticks; hull 1000; same circuit connection. The full pinned values are in section 8.
 
 ### 5.7 Platforms and quality
 
 - **Not placeable on a space platform** — `surface_conditions = {{property = "gravity", min = 1}}` on the entity, set only behind the `space_travel` feature flag; the item, recipe and technology need nothing `[05]`.
 - The quality mod is optional even with Space Age, so the mod must work with only `normal` quality in existence `[06, 15]`.
 
-### 5.8 What one laser does to each enemy
+### 5.8 What one turret does to each enemy
 
-Max HP from `[06]`, curve from `[02]` with the 90% cap `[17]` (computed; the big-biter, behemoth and stomper rows match ticket 02's table):
+Max HP from `[06]`, curve from `[02]` with the 90% cap `[17]` (computed; the big-biter, behemoth and stomper rows match ticket 02's table). The values are without slow progression (base slow power 187.5); with research each is multiplied by (1 + laser damage bonus) and capped — see the table in 5.2:
 
-| Target | Max HP | Slow from one laser |
+| Target | Max HP | Slow from one turret |
 |---|---|---|
 | small biter | 15 | 90% (cap) |
 | medium biter | 75 | 90% (cap) |
@@ -166,6 +186,7 @@ Every claim below was measured headlessly on 2.1.25 and has a log.
 - **Demolisher skip** (`[16, 10]`): 9 hook hits on its segments, all skipped — no sticker, no error; the demolisher is otherwise treated exactly as by the regular laser `[14]`.
 - **Cost** (`prototypes/end-to-end/`, `run-cost.log` `[10]`): 300 units kept slowed for 3600 ticks through 27 300 hits cost 0.24 s of simulation on top of 0.87 s unslowed — ≈ 0.07 ms per tick, 9 µs per hit. Negligible.
 - **Cap behaviour** (`[10, 17]`): crawl is smooth up to 92% (0.0469 at 80%, 0.0234 at 90%, 0.0156 at 92% vs 0.2383 unslowed); at 94–95% a unit alternates crawling and standing, and a capped medium biter stood still for 3300 ticks under real fire — the reason for the 90% cap.
+- **Range and progression** (`scenarios/mechanics-test`, `tests/run-base-mechanics-test.log`, `tests/run-sa-mechanics-test.log`; identical with and without Space Age `[20, 22]`): a worm 30 tiles from the turret is shot (8 shots in 300 ticks), one at 40 tiles gets no shot in 300 ticks; the laser damage bonus reads as vanilla's, on the same tick as the research: +20% after level 1, +110% after levels 1–4, +230% after levels 1–6, +510% after ten completed levels; damage per hit 2 / 2.4 / 4.2 / 6.6 / 12.2; a big biter 60% at level 1 and the 90% cap from level 4; a behemoth 21% at level 6 and 38% at level 10. The infinite technology reads `level` 7 before any research, and writing `level = N` credits N − 7 completions: `level = 10` gave bonus 4.4, for which the mod, by its rule, gave the behemoth 34%, so the test sets ten completed levels with `level = 11`. The load test reads the range of 36 and the beam's `max_length` of 36.
 
 ## 7. The look
 
@@ -186,24 +207,29 @@ Pinned for 2.1.25 from the local data `[06]`; the mod derives its numbers from t
 
 | Part | Values |
 |---|---|
-| Entity | `electric-turret`; max health 1000; cooldown 40 ticks; range 24; `damage_modifier = 2`; `ammo_category = "laser"`; 800 kJ per shot; buffer 801 kJ; input 9600 kW; drain 24 kW |
+| Entity | `electric-turret`; max health 1000; cooldown 40 ticks; range 24; beam delivery `max_length = 24`; `damage_modifier = 2`; `ammo_category = "laser"`; 800 kJ per shot; buffer 801 kJ; input 9600 kW; drain 24 kW |
 | Beam | `laser-beam`, 10 laser damage per `damage_interval = 20`; duration 40; shared with an equipment and a flying robot → **the mod needs its own beam copy** |
 | Item | subgroup `turret`; stack size 50; weight 40 kg |
 | Recipe | 20 steel plate, 20 electronic circuit, 12 battery; 20 s; disabled until research; no category set |
 | Technology | prerequisites `laser` + `military-science-pack`; 150 of each of automation, logistic, military, chemical packs; 30 s |
 | Space Age | adds `heating_energy = "50kW"` in `space-age/base-data-updates.lua:128` |
 
+**Laser Weapons Damage** (`base/prototypes/technology.lua:972-1190`): `laser-weapons-damage-1…6` are finite, `-7` has `max_level = "infinite"` and `count_formula = "2^(L-7)*1000"`; the effect is `ammo-damage` for the category `laser` with modifier 0.2, 0.2, 0.3, 0.4, 0.5, 0.7, 0.7. Cumulative bonus after levels 1–7: 0.2, 0.4, 0.7, 1.1, 1.6, 2.3, 3.0, then +0.7 per level. Without Space Age levels 5–7 also carry `beam` (0.4/0.6/0.3) and `electric` (0.7/0.7) effects, which Space Age removes (`space-age/base-data-updates.lua:475-501`); they do not touch the `laser` category. Read at runtime with `force.get_ammo_damage_modifier("laser")` `[20]`. Measured: the infinite technology reads `level` 7 before any research, and writing `level = N` credits N − 7 completions `[20]`.
+
 **Enemy max HP** (normal quality) `[06]`: biters small/medium/big/behemoth 15/75/375/3000; spitters 10/50/200/1500; wrigglers 100/200/400; strafers 1400/2400; stompers 8000/15000; demolisher heads 30 000/100 000/300 000 (type `segmented-unit`). No biter or spitter resists laser; demolishers have 100% laser resistance on head and body.
 
 **Quality**: max-HP multiplier `1 + 0.3 × level`; levels 1/2/3/5 (uncommon/rare/epic/legendary) → ×1.3/×1.6/×1.9/×2.5; runtime read: `entity.prototype.get_max_health(entity.quality)` `[06]`.
 
-**Two warnings** `[06]`: (1) the mod needs **its own beam copy** — the vanilla beam is shared; (2) **copy the turret after Space Age's data-updates** (in `data-updates.lua`), or `heating_energy` is missed.
+**Three warnings** `[06]`: (1) the mod needs **its own beam copy** — the vanilla beam is shared; (2) **copy the turret after Space Age's data-updates** (in `data-updates.lua`), or `heating_energy` is missed; (3) scale the beam delivery's `max_length` together with the range — or the beam ends at the old range `[19]`.
 
 ## 9. Packaging, Space Age, platforms
 
-- **`info.json`**: `"name": "slowing-laser"`, `"title": "Slowing Laser"`, `"factorio_version": "2.1"`; `"dependencies": ["base >= 2.1.0", "? space-age"]` — once `dependencies` is given, `base` must be listed; **no `*_required` flag** may be set (each would require owning the expansion); do **not** declare `space_travel_required` `[08]`.
-- **Folder**: `{mod-name}` or `{mod-name}_{version}` in the game's `mods/` folder, or a symlink to the project folder — proven to load; `"enabled": true` in `mod-list.json`. Suggested mod name `slowing-laser` (research/packaging-rules.md, recommendation).
-- **Prototype names**: unique per type; clashes fail silently, so prefix every prototype and setting with the mod name `[08]`.
+- **`info.json`**: `"name": "slowing-laser-turret"`, `"title": "Slowing Laser Turret"`, `"factorio_version": "2.1"`; `"dependencies": ["base >= 2.1.0", "? space-age"]` — once `dependencies` is given, `base` must be listed; **no `*_required` flag** may be set (each would require owning the expansion); do **not** declare `space_travel_required` `[08]`.
+- **Folder**: `{mod-name}` or `{mod-name}_{version}` in the game's `mods/` folder, or a symlink to the project folder — proven to load; `"enabled": true` in `mod-list.json`. Suggested mod name `slowing-laser-turret` (research/packaging-rules.md, recommendation).
+- **Prototype names**: unique per type; clashes fail silently, so prefix every prototype and setting with the mod name `[08]`. Since the second edition the prefix is `slowing-laser-turret-`: the entity, item, recipe and technology `slowing-laser-turret`; the beam `slowing-laser-turret-beam`; the stickers `slowing-laser-turret-slow-01…90`; the beam's script effect `slowing-laser-turret-hit`; the setting `slowing-laser-turret-damage-share` `[19]`.
+
+**Renaming (second edition)**: until 0.1.0 everything was named `slowing-laser`; the second edition renames it everywhere by the user's decision `[19]`. To a save made with 0.1.0 the renamed mod is another mod — the save reports `slowing-laser` missing and its placed turrets stay as markers of a missing mod; no migration is written. The effort folder `.scratch/slowing-laser/` and tickets 01–18 keep the old name as history.
+
 - **Locale**: English only `[01]`; `locale/en/<any name>.cfg`, UTF-8 without BOM, sections `[entity-name]`, `[entity-description]`, `[item-name]`, `[recipe-name]`, `[technology-name]`, `[technology-description]`, `[mod-name]`, `[mod-description]`, `[mod-setting-name]`, `[mod-setting-description]` `[08]`.
 - **Platform ban**: on the entity only — `surface_conditions = {{property = "gravity", min = 1}}`, written only when `feature_flags["space_travel"]` is set; without it the entity stays unrestricted (no platforms exist without Space Age). There is no collision-mask route; item, recipe and technology need nothing; the player sees "`__1__` can't be built on this surface." `gravity min = 1` is the agent's call (vanilla's condition for vehicles and rails) and may be vetoed `[05]`.
 - **Without Space Age, both states** `[15]`: (A) no expansion owned — none of the four mods runs; (B) expansion owned, `space-age` off, `quality`/`elevated-rails`/`recycler` on. Whatever needs `space-age` or `quality` sits behind feature flags; the load-test covers both states.
@@ -242,13 +268,13 @@ factorio --test-scenario <mod>/<scenario> --mod-directory <temp mods folder> --t
 - `prototypes/sticker-stacking-2/` (`run-sa.log`): the ratio table; different types multiply, same type does not stack; `time_to_live` refresh; spider-units accept stickers; demolisher refusal text; legendary units: more HP, same speed `[09]`.
 - `prototypes/end-to-end/` (`run-base.log`, `run-sa.log`, `run-cost.log`, `run-noload.log`): 50% on a big biter at 0% and 10% share; stacking and the 1 s lifetime through a turret's destruction; quality-scaled HP; demolisher skip; no attach errors; cost `[10]`.
 - `prototypes/look/` (`run-base.log`, `run-sa.log`): three turrets and three biters built; indicator stickers 2, 1, 1, 2 at seconds 7, 11, 14 and 19 — the indicator disappears one second after the third turret stops firing `[11, 18]`.
-- A builder's own tests should additionally show: the mod loads in **both** without-Space-Age states; the platform ban refuses placement through the placement paths `[05]` lists as unverified; the indicator appears and disappears with the slow.
+- A builder's own tests should additionally show: the mod loads in **both** without-Space-Age states; the platform ban refuses placement through the placement paths `[05]` lists as unverified; the indicator appears and disappears with the slow; the load test checks the prototype and setting names under the new prefix and the range of 36; the mechanics test additionally shows: a target at 30 tiles is shot, one at 40 is not; the laser damage bonus reads as vanilla's at levels 1, 4, 6 and 10; the slow and the damage per hit grow with the research (the table in 5.2) `[22]`.
 
 ## 11. What is left to the builder
 
 Each item is small enough for a sensible builder to decide without changing what gets built:
 
-1. **Internal prototype names** — prefix with the mod name (clashes fail silently `[08]`); suggestions in research/packaging-rules.md.
+1. **Internal prototype names** — prefix with the mod name (clashes fail silently `[08]`); since the second edition the prefix is `slowing-laser-turret-` (renamed everywhere, `[19]`); suggestions in research/packaging-rules.md.
 2. **The sticker step and rounding** — the prototypes used 1% steps (`e2e-slow-01`…`-95`, `prototypes/end-to-end/data.lua`); the curve produces values like 6.25% and 2.3%, so the step and the rounding rule are the builder's.
 3. **The technology icon** — a recoloured copy of the vanilla technology icon, like the turret icon `[11]`.
 4. **Locale strings** — English only; layout per section 9.
@@ -256,9 +282,10 @@ Each item is small enough for a sensible builder to decide without changing what
 6. **How the recoloured sprites are generated** — the script exists: `prototypes/look/tools/recolor.py` reproduces the PNGs of `prototypes/look/graphics/` pixel for pixel. The builder moves it into the mod's tooling and uses it, with the item-icon rule, for the technology icon.
 7. **What happens to a save when the mod is removed** — unspecified.
 8. **The order of effects in the beam's action** — the prototypes put the `script` effect first, damage second (vanilla puts the chain effect first "in case the beam kills the target" `[16]`); keep or revisit.
-9. **Agent's calls the user may still veto**: the slow cap bounds **slows from slowing lasers only** — other sources (Tesla turrets, other mods) combine by the engine's rules `[01]`; and `gravity min = 1` as the platform-ban condition `[05]`.
+9. **Agent's calls the user may still veto**: the slow cap bounds **slows from slowing laser turrets only** — other sources (Tesla turrets, other mods) combine by the engine's rules `[01]`; and `gravity min = 1` as the platform-ban condition `[05]`.
 10. **The minimum `base` version** — raise `"base >= 2.1.0"` to the real minimum, justified by a `changelog.txt` line `[08]`.
+11. **When the progression bonus is read** — at every hit; a contribution keeps the slow computed then (the builder's decision, `[19, 22]`).
 
 ## 12. Open points
 
-None. Every decision the map holds is settled; the last one was the head's shade and the recolouring of its yellow part `[11]`.
+None. Every decision the map holds is settled; the last one was the head's shade and the recolouring of its yellow part `[11]`. The second edition last settled the progression rule, how far the renaming goes, and how the range is derived `[19]`.
