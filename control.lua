@@ -392,8 +392,11 @@ local function turret_appeared(ev)
     storage.priority = storage.priority or {}
     storage.priority[turret.unit_number] = false
   elseif ev.source and ev.source.valid and ev.source.name == NAME then
-    storage.priority = storage.priority or {}
-    storage.priority[turret.unit_number] = storage.priority[ev.source.unit_number] ~= false
+    local ok, err = pcall(function()
+      storage.priority = storage.priority or {}
+      storage.priority[turret.unit_number] = storage.priority[ev.source.unit_number] ~= false
+    end)
+    if not ok then log("slowing laser turret: clone switch copy failed: " .. tostring(err)) end
   end
 end
 script.on_event(defines.events.on_built_entity, turret_appeared, { { filter = "name", name = NAME } })
@@ -454,51 +457,88 @@ end
 
 -- Refresh the switch's state whenever a mod turret's window is opened.
 script.on_event(defines.events.on_gui_opened, function(ev)
-  if ev.gui_type ~= defines.gui_type.entity then return end
-  local entity = ev.entity
-  if not (entity and entity.valid and entity.name == NAME) then return end
-  local player = game.get_player(ev.player_index)
-  if not player then return end
-  local box = ensure_switch(player)
-  box.state = priority_on(entity)
+  local ok, err = pcall(function()
+    if ev.gui_type ~= defines.gui_type.entity then return end
+    local entity = ev.entity
+    if not (entity and entity.valid and entity.name == NAME) then return end
+    local player = game.get_player(ev.player_index)
+    if not player then return end
+    local box = ensure_switch(player)
+    box.state = priority_on(entity)
+  end)
+  if not ok then log("slowing laser turret: gui open failed: " .. tostring(err)) end
 end)
 
 -- A click on the switch: remember the setting; switching off drops the lock at once. The turret is
 -- read from player.opened (the event carries no entity), and the equality guard makes a script-set
 -- state harmless whether or not writing it raises the event (undocumented).
 script.on_event(defines.events.on_gui_checked_state_changed, function(ev)
-  local element = ev.element
-  if not (element and element.valid and element.name == SWITCH_BOX) then return end
-  local player = game.get_player(ev.player_index)
-  local turret = player and player.opened
-  if not (turret and turret.valid and turret.name == NAME) then return end
-  local want = element.state
-  if want ~= priority_on(turret) then
-    storage.priority = storage.priority or {}
-    storage.priority[turret.unit_number] = want
-    if not want then release_lock(turret.unit_number) end
-  end
+  local ok, err = pcall(function()
+    local element = ev.element
+    if not (element and element.valid and element.name == SWITCH_BOX) then return end
+    local player = game.get_player(ev.player_index)
+    local turret = player and player.opened
+    if not (turret and turret.valid and turret.name == NAME) then return end
+    local want = element.state
+    if want ~= priority_on(turret) then
+      storage.priority = storage.priority or {}
+      storage.priority[turret.unit_number] = want
+      if not want then release_lock(turret.unit_number) end
+    end
+  end)
+  if not ok then log("slowing laser turret: gui switch failed: " .. tostring(err)) end
 end)
 
 -- Write the switch into the blueprint: one tag per mapped turret, through the item stack or the
--- blueprint record from the shelf.
+-- blueprint record from the shelf. The blueprint's own entity list is the primary source (each
+-- entry carries entity_number); the mapping is a lazy userdata dictionary that only supports
+-- indexing by that number, not pairs. The whole body is pcall'd: this optional persistence must
+-- never break the game.
 script.on_event(defines.events.on_player_setup_blueprint, function(ev)
-  local book = ev.stack or ev.record
-  if not book then return end
-  for index, entity in pairs(ev.mapping or {}) do
-    if entity.valid and entity.name == NAME then
-      pcall(function() book.set_blueprint_entity_tag(index, PRIORITY_TAG, priority_on(entity)) end)
+  local ok, err = pcall(function()
+    local book = ev.stack or ev.record
+    if not book then return end
+    -- both LuaItemStack (via LuaItemCommon) and LuaRecord give the entity list through this method
+    local ok_list, entities = pcall(book.get_blueprint_entities, book)
+    if not ok_list or type(entities) ~= "table" or #entities == 0 then
+      -- no entity list at event time: bounded key probe of the lazy mapping, last resort
+      local misses = 0
+      for i = 1, 2000 do
+        local ok_key, entity = pcall(function() return ev.mapping and ev.mapping[i] end)
+        if not ok_key or entity == nil then
+          misses = misses + 1
+          if misses >= 2 then break end -- two empty keys in a row: past the end
+        else
+          misses = 0
+          if entity.valid and entity.name == NAME then
+            book.set_blueprint_entity_tag(i, PRIORITY_TAG, priority_on(entity))
+          end
+        end
+      end
+      return
     end
-  end
+    for _, bp in ipairs(entities) do
+      if bp.name == NAME then
+        local source = ev.mapping and ev.mapping[bp.entity_number]
+        if source and source.valid and source.name == NAME then
+          book.set_blueprint_entity_tag(bp.entity_number, PRIORITY_TAG, priority_on(source))
+        end
+      end
+    end
+  end)
+  if not ok then log("slowing laser turret: blueprint tag failed: " .. tostring(err)) end
 end)
 
 -- Copy-paste of settings copies the switch; a switch turned off drops the lock at once.
 script.on_event(defines.events.on_entity_settings_pasted, function(ev)
-  local source, destination = ev.source, ev.destination
-  if not (source and source.valid and destination and destination.valid) then return end
-  if source.name ~= NAME or destination.name ~= NAME then return end
-  storage.priority = storage.priority or {}
-  local want = priority_on(source)
-  storage.priority[destination.unit_number] = want
-  if not want then release_lock(destination.unit_number) end
+  local ok, err = pcall(function()
+    local source, destination = ev.source, ev.destination
+    if not (source and source.valid and destination and destination.valid) then return end
+    if source.name ~= NAME or destination.name ~= NAME then return end
+    storage.priority = storage.priority or {}
+    local want = priority_on(source)
+    storage.priority[destination.unit_number] = want
+    if not want then release_lock(destination.unit_number) end
+  end)
+  if not ok then log("slowing laser turret: settings paste failed: " .. tostring(err)) end
 end)
