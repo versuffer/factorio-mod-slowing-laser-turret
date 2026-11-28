@@ -62,6 +62,7 @@ Status: round 2 is complete — the specification was revised for the three chan
 - **Tooltip line and item description (28.11.2026, late)**: the user keeps the tooltip line where the game puts it; the item description carries the base slow power (fixed at load) while the placed turret's tooltip shows the live value.
 - **Addition 0.4.0 (28.11.2026, late evening)**: the user's rule for targets — prefer enemies without an active slow and lock onto one — was prototyped (ticket 26) and built (ticket 27); a per-turret switch lives in the turret's window; the mod's cost stays far below 1% of a frame for a realistic turret count. Testing facts: no player exists in a test scenario; some events cannot be raised by script; `game.players` and its kin are userdata.
 - **0.4.1 (29.11.2026)**: the turret window cannot host a mod widget (all four anchor positions outside the frame) — the user cancelled the GUI switch; a blueprint-selection crash of 0.4.0 (`pairs` on a lazy userdata dictionary) was found by the user and fixed by the removal. Lazy dictionaries are indexed, never iterated; handlers that cannot run headlessly are pcall-wrapped.
+- **GitHub** (29.11.2026): the repository is published at `git@github.com:versuffer/factorio-mod-slowing-laser-turret.git` — remote `origin`, branch `main`; every step is committed and pushed. The whole history including everything under `.scratch/` is in the repository; the "No git" note above describes round 1 only.
 
 ## Decisions so far
 
