@@ -1,7 +1,7 @@
 # Slowing Laser
 
 Labels: wayfinder:map
-Status: round 2 is complete — the specification was revised for the three changes the user sent the day the mod was built, and mod 0.2.0 was built, tested and installed (28.11.2026). Round 1 is complete: its specification was approved and mod 0.1.0 was built to it. A follow-up question from the user — showing the current slow in the turret's tooltip — is researched and awaits the user's decision. A second follow-up question — preferring enemies that are not slowed — is researched: not possible as asked. The same evening, mod 0.3.0 added the tooltip line and the slow coefficient setting (built, tested, confirmed in game). The re-aiming prototype is measured; whether to build the option is the user's open decision. Mod 0.4.0 added the target priority with locking and the per-turret switch (built, tested; the switch's look, blueprints and copy-paste await the user's look in game).
+Status: round 2 is complete — the specification was revised for the three changes the user sent the day the mod was built, and mod 0.2.0 was built, tested and installed (28.11.2026). Round 1 is complete: its specification was approved and mod 0.1.0 was built to it. A follow-up question from the user — showing the current slow in the turret's tooltip — is researched and awaits the user's decision. A second follow-up question — preferring enemies that are not slowed — is researched: not possible as asked. The same evening, mod 0.3.0 added the tooltip line and the slow coefficient setting (built, tested, confirmed in game). The re-aiming prototype is measured; whether to build the option is the user's open decision. Mod 0.4.0 added the target priority with locking and the per-turret switch (built, tested; the switch was cancelled after the user's in-game measurement; 0.4.1 has the priority always on; no decision is open).
 
 ## Destination
 
@@ -61,6 +61,7 @@ Status: round 2 is complete — the specification was revised for the three chan
 - **Correction**: `LuaEntity::shooting_target` is read/write for turrets in 2.1.25 — the earlier note understated it ("usable for polling, not needed"); see [the targeting ticket](issues/24-prioritise-not-slowed-enemies.md). The re-aiming prototype is done and measured — [Does a turret keep a target assigned by script, and can re-aiming emulate "prefer not slowed enemies"?](issues/26-priority-re-aiming-prototype.md).
 - **Tooltip line and item description (28.11.2026, late)**: the user keeps the tooltip line where the game puts it; the item description carries the base slow power (fixed at load) while the placed turret's tooltip shows the live value.
 - **Addition 0.4.0 (28.11.2026, late evening)**: the user's rule for targets — prefer enemies without an active slow and lock onto one — was prototyped (ticket 26) and built (ticket 27); a per-turret switch lives in the turret's window; the mod's cost stays far below 1% of a frame for a realistic turret count. Testing facts: no player exists in a test scenario; some events cannot be raised by script; `game.players` and its kin are userdata.
+- **0.4.1 (29.11.2026)**: the turret window cannot host a mod widget (all four anchor positions outside the frame) — the user cancelled the GUI switch; a blueprint-selection crash of 0.4.0 (`pairs` on a lazy userdata dictionary) was found by the user and fixed by the removal. Lazy dictionaries are indexed, never iterated; handlers that cannot run headlessly are pcall-wrapped.
 
 ## Decisions so far
 
@@ -99,13 +100,13 @@ Status: round 2 is complete — the specification was revised for the three chan
 - [Can the turret be made to prefer enemies that are not slowed yet?](issues/24-prioritise-not-slowed-enemies.md): no as a real targeting rule — the 2.1 per-turret priority list holds enemy types, not unit states, and no script hook picks the unit a turret shoots; the vanilla type-priority GUI is what the turret copy can offer (unverified in game)
 - [Build 0.3.0: the tooltip line, the slow coefficient setting and the damage setting's new name](issues/25-build-0-3-0.md): each turret's tooltip carries its slow power per max HP, refreshed with the research; the slow coefficient is a startup setting, 1 by default, 0.1–10; base >= 2.1.7; eleven headless runs green plus the whole mod set
 - [Does a turret keep a target assigned by script, and can re-aiming emulate "prefer not slowed enemies"?](issues/26-priority-re-aiming-prototype.md): measured — an assigned in-range target is honoured at once and kept; an out-of-range one is dropped in 4–9 ticks without blocking; the turret re-targets by itself after the target dies; the candidate rule switches on the next tick and costs about 0.25 ms per tick for 50 turrets; it spreads the slow over the enemies in range (one turret holds one enemy continuously); the user then chose lock-and-prefer ([the build ticket](issues/27-build-priority-switch.md))
-- [Build 0.4.0: the turret prefers enemies without an active slow and locks onto one](issues/27-build-priority-switch.md): per-turret rule (the nearest un-slowed enemy within 35 tiles, not locked by another turret, kept until it dies or leaves), a switch in the turret's window on by default, saved in blueprints and by copy-paste; 16 checks green in both Space Age states; +0.03 ms per tick for 50 turrets, worst case about 1.2 ms per poll tick
+- [Build 0.4.0: the turret prefers enemies without an active slow and locks onto one](issues/27-build-priority-switch.md): per-turret rule (the nearest un-slowed enemy within 35 tiles, not locked by another turret, kept until it dies or leaves), no switch: a relative-GUI widget lands only outside the vanilla turret window (measured in game), so the priority is always on (0.4.1); 16 checks green in both Space Age states; +0.03 ms per tick for 50 turrets, worst case about 1.2 ms per poll tick
 
 ## Not yet specified
 
 <!-- in-scope fog: can't be ticketed yet; graduates as the frontier advances -->
 
-- Nothing. Every decision is taken; only the interface of the priority switch is left for the user's eyes in game.
+- Nothing. Every decision is taken; no in-game interface checks remain.
 
 ## Out of scope
 
@@ -120,3 +121,4 @@ Status: round 2 is complete — the specification was revised for the three chan
 - Tiers and separate upgrades of the turret (stronger variants, its own upgrade technologies), slowing ammunition for the player, a GUI. The slow progression through the vanilla Laser Weapons Damage research is in scope since [round 2](issues/19-charting-round-2-decisions.md).
 - Special compatibility with overhaul mods; the generic rules only.
 - Non-English locales; publishing to the mod portal.
+- A per-turret switch in the turret's window — cancelled by the user after measuring that relative-GUI widgets land only outside the vanilla turret window ([the build ticket](issues/27-build-priority-switch.md)).
