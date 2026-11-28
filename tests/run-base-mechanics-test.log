@@ -1,126 +1,126 @@
-   0.000 2026-11-28 21:40:55; Factorio 2.1.25 (build 88022, mac-arm64, steam, space-age)
+   0.000 2026-11-28 23:22:35; Factorio 2.1.25 (build 88022, mac-arm64, steam, space-age)
    0.001 Operating system: macOS 27.2.1
    0.001 Not rotating logs.
-   0.001 Program arguments: "/Users/versuffer/Library/Application Support/Steam/steamapps/common/Factorio/factorio.app/Contents/MacOS/factorio" "--test-scenario" "slowing-laser-turret/mechanics-test" "--mod-directory" "/var/folders/vx/yj9n6dy966l8h4vwlhd__l_h0000gn/T/tmp.tiLl2aXJ3A/mods" "--test-ticks" "30000" "--disable-audio" "--no-log-rotation" 
+   0.001 Program arguments: "/Users/versuffer/Library/Application Support/Steam/steamapps/common/Factorio/factorio.app/Contents/MacOS/factorio" "--test-scenario" "slowing-laser-turret/mechanics-test" "--mod-directory" "/var/folders/vx/yj9n6dy966l8h4vwlhd__l_h0000gn/T/tmp.onkE9Jlqnb/mods" "--test-ticks" "30000" "--disable-audio" "--no-log-rotation" 
    0.001 Config path: /Users/versuffer/Library/Application Support/factorio/config/config.ini
    0.001 Read data path: /Users/versuffer/Library/Application Support/Steam/steamapps/common/Factorio/factorio.app/Contents/data
-   0.001 Write data path: /Users/versuffer/Library/Application Support/factorio [256066/471482MB]
+   0.001 Write data path: /Users/versuffer/Library/Application Support/factorio [256084/471482MB]
    0.001 Binaries path: /Users/versuffer/Library/Application Support/Steam/steamapps/common/Factorio/factorio.app/Contents
-   0.045 System info: [CPU: arm64, 12 cores, RAM: 24576 MB]
-   0.048 Running in headless mode
-   0.048 Audio is disabled
-   0.048 Info ModManager.cpp:455: FeatureFlag: 
-   0.049 Loading mod settings slowing-laser-turret 0.3.0 (settings.lua)
-   0.050 Loading mod core 0.0.0 (data.lua)
-   0.057 Loading mod base 2.1.25 (data.lua)
-   0.142 Loading mod slowing-laser-turret 0.3.0 (data.lua)
-   0.146 Loading mod base 2.1.25 (data-updates.lua)
-   0.151 Loading mod slowing-laser-turret 0.3.0 (data-final-fixes.lua)
-   0.172 Checksum for core: 3872468720
-   0.172 Checksum of base: 139038227
-   0.172 Checksum of slowing-laser-turret: 2122675238
-   0.259 Prototype list checksum: 3378531156
-   0.277 Info PlayerData.cpp:566: Cloud player-data.json unavailable
-   0.277 Info PlayerData.cpp:580: Local player-data.json available
-   0.278 Factorio initialised
-   0.281 Blueprint storage "blueprint-storage-2.dat" was not found, trying to load previous version storage "blueprint-storage.dat"
-   1.012 Loading level.dat: 698801 bytes.
-   1.012 Info Scenario.cpp:153: Map version 2.1.25-10
-   1.019 Blueprint storage "blueprint-storage-2.dat" was not found, trying to load previous version storage "blueprint-storage.dat"
-   1.020 Checksum for script __level__/control.lua: 430584575
-   1.020 Checksum for script __slowing-laser-turret__/control.lua: 3753919284
-   1.021 Script @__level__/control.lua:327: SLTEST|env|space-age=false|quality=false
-  36.617 Script @__level__/control.lua:269: SLTEST|job|01-big-biter-50pct
-  37.658 Script @__level__/control.lua:126: SLTEST|job-end|01-big-biter-50pct|ticks=1017|hook hits=14|final y=100.1
-  37.659 Script @__level__/control.lua:39: SLTEST|RES|PASS|01-big-biter-50pct: worn before-range|expected 0, saw 0
-  37.659 Script @__level__/control.lua:39: SLTEST|RES|PASS|01-big-biter-50pct: speed before-range|expected 0.200..0.260, saw 0.2266
-  37.659 Script @__level__/control.lua:39: SLTEST|RES|PASS|01-big-biter-50pct: sticker count before-range|expected 0, saw 0
-  37.659 Script @__level__/control.lua:39: SLTEST|RES|PASS|01-big-biter-50pct: worn slowed|expected 50, saw 50
-  37.659 Script @__level__/control.lua:39: SLTEST|RES|PASS|01-big-biter-50pct: speed slowed|expected 0.090..0.140, saw 0.1133
-  37.659 Script @__level__/control.lua:39: SLTEST|RES|PASS|01-big-biter-50pct: sticker count slowed|expected 1, saw 1
-  37.659 Script @__level__/control.lua:39: SLTEST|RES|PASS|01-big-biter-50pct: was shot often enough|14 hits
-  37.659 Script @__level__/control.lua:39: SLTEST|RES|PASS|01-big-biter-50pct: damage per hit|expected 2.00, saw 2.000 over 14 hits
-  37.659 Script @__level__/control.lua:39: SLTEST|RES|PASS|01-big-biter-50pct: kept crawling|final y 100.1, need >= 90
-  37.659 Script @__level__/control.lua:269: SLTEST|job|02-medium-biter-cap
-  38.350 Script @__level__/control.lua:126: SLTEST|job-end|02-medium-biter-cap|ticks=2200|hook hits=47|final y=60.4
-  38.350 Script @__level__/control.lua:39: SLTEST|RES|PASS|02-medium-biter-cap: worn slowed|expected 90, saw 90
-  38.350 Script @__level__/control.lua:39: SLTEST|RES|PASS|02-medium-biter-cap: speed slowed|expected 0.012..0.060, saw 0.0234
-  38.350 Script @__level__/control.lua:39: SLTEST|RES|PASS|02-medium-biter-cap: sticker count slowed|expected 1, saw 1
-  38.350 Script @__level__/control.lua:39: SLTEST|RES|PASS|02-medium-biter-cap: kept crawling|final y 60.4, need >= 50
-  38.351 Script @__level__/control.lua:269: SLTEST|job|03a-behemoth-one-laser
-  38.437 Script @__level__/control.lua:126: SLTEST|job-end|03a-behemoth-one-laser|ticks=465|hook hits=5|final y=70.2
-  38.437 Script @__level__/control.lua:39: SLTEST|RES|PASS|03a-behemoth-one-laser: worn one-laser|expected 6, saw 6
-  38.437 Script @__level__/control.lua:39: SLTEST|RES|PASS|03a-behemoth-one-laser: speed one-laser|expected 0.250..0.300, saw 0.2813
-  38.437 Script @__level__/control.lua:39: SLTEST|RES|PASS|03a-behemoth-one-laser: sticker count one-laser|expected 1, saw 1
-  38.437 Script @__level__/control.lua:39: SLTEST|RES|PASS|03a-behemoth-one-laser: kept crawling|final y 70.2, need >= 58
-  38.437 Script @__level__/control.lua:269: SLTEST|job|03b-behemoth-stacking
-  38.534 Script @__level__/control.lua:126: SLTEST|job-end|03b-behemoth-stacking|ticks=494|hook hits=11|final y=75.2
-  38.534 Script @__level__/control.lua:39: SLTEST|RES|PASS|03b-behemoth-stacking: worn both|expected 12, saw 12
-  38.534 Script @__level__/control.lua:39: SLTEST|RES|PASS|03b-behemoth-stacking: speed both|expected 0.220..0.280, saw 0.2617
-  38.534 Script @__level__/control.lua:39: SLTEST|RES|PASS|03b-behemoth-stacking: sticker count both|expected 1, saw 1
-  38.534 Script @__level__/control.lua:39: SLTEST|RES|PASS|03b-behemoth-stacking: kept crawling|final y 75.2, need >= 65
-  38.534 Script @__level__/control.lua:269: SLTEST|job|04-second-turret-destroyed
-  38.674 Script @__level__/control.lua:126: SLTEST|job-end|04-second-turret-destroyed|ticks=728|hook hits=10|final y=135.1
-  38.674 Script @__level__/control.lua:39: SLTEST|RES|PASS|04-second-turret-destroyed: worn both|expected 12, saw 12
-  38.674 Script @__level__/control.lua:39: SLTEST|RES|PASS|04-second-turret-destroyed: speed both|expected 0.220..0.280, saw 0.2617
-  38.674 Script @__level__/control.lua:39: SLTEST|RES|PASS|04-second-turret-destroyed: sticker count both|expected 1, saw 1
-  38.674 Script @__level__/control.lua:39: SLTEST|RES|PASS|04-second-turret-destroyed: after destroy destroyed-turret-contribution|expected only 6,12, saw 6,12
-  38.674 Script @__level__/control.lua:39: SLTEST|RES|PASS|04-second-turret-destroyed: after destroy survivor-contribution|expected 6, saw 6
-  38.674 Script @__level__/control.lua:39: SLTEST|RES|PASS|04-second-turret-destroyed: after destroy expired|expected 0, saw 0
-  38.674 Script @__level__/control.lua:39: SLTEST|RES|PASS|04-second-turret-destroyed: kept crawling|final y 135.1, need >= 125
-  38.674 Script @__level__/control.lua:269: SLTEST|job|08-worm-shot-not-slowed
-  38.777 Script @__level__/control.lua:126: SLTEST|job-end|08-worm-shot-not-slowed|ticks=400|hook hits=9|final y=45.0
-  38.777 Script @__level__/control.lua:39: SLTEST|RES|PASS|08-worm-shot-not-slowed: target was created|small-worm-turret
-  38.777 Script @__level__/control.lua:39: SLTEST|RES|PASS|08-worm-shot-not-slowed: was shot|9 hits
-  38.777 Script @__level__/control.lua:39: SLTEST|RES|PASS|08-worm-shot-not-slowed: sticker count|0
-  38.777 Script @__level__/control.lua:269: SLTEST|job|09-range-worm-at-30-is-shot
-  38.830 Script @__level__/control.lua:126: SLTEST|job-end|09-range-worm-at-30-is-shot|ticks=300|hook hits=8|final y=15.0
-  38.830 Script @__level__/control.lua:39: SLTEST|RES|PASS|09-range-worm-at-30-is-shot: target was created|small-worm-turret
-  38.830 Script @__level__/control.lua:39: SLTEST|RES|PASS|09-range-worm-at-30-is-shot: was shot|8 hits
-  38.830 Script @__level__/control.lua:39: SLTEST|RES|PASS|09-range-worm-at-30-is-shot: sticker count|0
-  38.830 Script @__level__/control.lua:269: SLTEST|job|10-range-worm-at-40-is-not-shot
-  38.907 Script @__level__/control.lua:126: SLTEST|job-end|10-range-worm-at-40-is-not-shot|ticks=300|hook hits=0|final y=5.0
-  38.907 Script @__level__/control.lua:39: SLTEST|RES|PASS|10-range-worm-at-40-is-not-shot: target was created|small-worm-turret
-  38.907 Script @__level__/control.lua:39: SLTEST|RES|PASS|10-range-worm-at-40-is-not-shot: was shot|0 hits
-  38.907 Script @__level__/control.lua:39: SLTEST|RES|PASS|10-range-worm-at-40-is-not-shot: was not shot|0 hits
-  38.907 Script @__level__/control.lua:39: SLTEST|RES|PASS|10-range-worm-at-40-is-not-shot: sticker count|0
-  38.927 Script @__level__/control.lua:235: SLTEST|note|11-lwd1-big-biter-60pct|laser damage bonus=0.2000|laser-weapons-damage-7 level=7 researched=false
-  38.927 Script @__level__/control.lua:39: SLTEST|RES|PASS|11-lwd1-big-biter-60pct: laser damage bonus is vanilla's|expected 0.20, saw 0.2000
-  38.927 Script @__level__/control.lua:269: SLTEST|job|11-lwd1-big-biter-60pct
-  39.148 Script @__level__/control.lua:126: SLTEST|job-end|11-lwd1-big-biter-60pct|ticks=1172|hook hits=18|final y=100.2
-  39.148 Script @__level__/control.lua:39: SLTEST|RES|PASS|11-lwd1-big-biter-60pct: worn slowed|expected 60, saw 60
-  39.148 Script @__level__/control.lua:39: SLTEST|RES|PASS|11-lwd1-big-biter-60pct: sticker count slowed|expected 1, saw 1
-  39.148 Script @__level__/control.lua:39: SLTEST|RES|PASS|11-lwd1-big-biter-60pct: was shot often enough|18 hits
-  39.148 Script @__level__/control.lua:39: SLTEST|RES|PASS|11-lwd1-big-biter-60pct: damage per hit|expected 2.40, saw 2.400 over 18 hits
-  39.148 Script @__level__/control.lua:39: SLTEST|RES|PASS|11-lwd1-big-biter-60pct: kept crawling|final y 100.2, need >= 90
-  39.205 Script @__level__/control.lua:235: SLTEST|note|12-lwd4-big-biter-cap|laser damage bonus=1.1000|laser-weapons-damage-7 level=7 researched=false
-  39.205 Script @__level__/control.lua:39: SLTEST|RES|PASS|12-lwd4-big-biter-cap: laser damage bonus is vanilla's|expected 1.10, saw 1.1000
-  39.205 Script @__level__/control.lua:269: SLTEST|job|12-lwd4-big-biter-cap
-  39.678 Script @__level__/control.lua:126: SLTEST|job-end|12-lwd4-big-biter-cap|ticks=2600|hook hits=57|final y=60.2
-  39.678 Script @__level__/control.lua:39: SLTEST|RES|PASS|12-lwd4-big-biter-cap: worn slowed|expected 90, saw 90
-  39.678 Script @__level__/control.lua:39: SLTEST|RES|PASS|12-lwd4-big-biter-cap: sticker count slowed|expected 1, saw 1
-  39.678 Script @__level__/control.lua:39: SLTEST|RES|PASS|12-lwd4-big-biter-cap: was shot often enough|57 hits
-  39.678 Script @__level__/control.lua:39: SLTEST|RES|PASS|12-lwd4-big-biter-cap: damage per hit|expected 4.20, saw 4.200 over 57 hits
-  39.678 Script @__level__/control.lua:39: SLTEST|RES|PASS|12-lwd4-big-biter-cap: kept crawling|final y 60.2, need >= 50
-  39.715 Script @__level__/control.lua:235: SLTEST|note|13-lwd6-behemoth-21pct|laser damage bonus=2.3000|laser-weapons-damage-7 level=7 researched=false
-  39.715 Script @__level__/control.lua:39: SLTEST|RES|PASS|13-lwd6-behemoth-21pct: laser damage bonus is vanilla's|expected 2.30, saw 2.3000
-  39.715 Script @__level__/control.lua:269: SLTEST|job|13-lwd6-behemoth-21pct
-  39.810 Script @__level__/control.lua:126: SLTEST|job-end|13-lwd6-behemoth-21pct|ticks=500|hook hits=6|final y=70.0
-  39.810 Script @__level__/control.lua:39: SLTEST|RES|PASS|13-lwd6-behemoth-21pct: worn one-turret|expected 21, saw 21
-  39.810 Script @__level__/control.lua:39: SLTEST|RES|PASS|13-lwd6-behemoth-21pct: sticker count one-turret|expected 1, saw 1
-  39.810 Script @__level__/control.lua:39: SLTEST|RES|PASS|13-lwd6-behemoth-21pct: was shot often enough|6 hits
-  39.810 Script @__level__/control.lua:39: SLTEST|RES|PASS|13-lwd6-behemoth-21pct: damage per hit|expected 6.60, saw 6.600 over 6 hits
-  39.810 Script @__level__/control.lua:39: SLTEST|RES|PASS|13-lwd6-behemoth-21pct: kept crawling|final y 70.0, need >= 58
-  39.885 Script @__level__/control.lua:235: SLTEST|note|14-lwd10-behemoth-38pct|laser damage bonus=5.1000|laser-weapons-damage-7 level=11 researched=false
-  39.885 Script @__level__/control.lua:39: SLTEST|RES|PASS|14-lwd10-behemoth-38pct: laser damage bonus is vanilla's|expected 5.10, saw 5.1000
-  39.886 Script @__level__/control.lua:269: SLTEST|job|14-lwd10-behemoth-38pct
-  39.990 Script @__level__/control.lua:126: SLTEST|job-end|14-lwd10-behemoth-38pct|ticks=559|hook hits=7|final y=70.1
-  39.990 Script @__level__/control.lua:39: SLTEST|RES|PASS|14-lwd10-behemoth-38pct: worn one-turret|expected 38, saw 38
-  39.990 Script @__level__/control.lua:39: SLTEST|RES|PASS|14-lwd10-behemoth-38pct: sticker count one-turret|expected 1, saw 1
-  39.990 Script @__level__/control.lua:39: SLTEST|RES|PASS|14-lwd10-behemoth-38pct: was shot often enough|7 hits
-  39.990 Script @__level__/control.lua:39: SLTEST|RES|PASS|14-lwd10-behemoth-38pct: damage per hit|expected 12.20, saw 12.200 over 7 hits
-  39.990 Script @__level__/control.lua:39: SLTEST|RES|PASS|14-lwd10-behemoth-38pct: kept crawling|final y 70.1, need >= 58
-  39.990 Script @__level__/control.lua:218: SLTEST|done|failures=0
-  39.990 Info RunTest.cpp:105: Test passed at tick 10736
-  39.990 Info GlobalContext.cpp:763: Deleting active scenario.
-  40.109 Goodbye
+   0.041 System info: [CPU: arm64, 12 cores, RAM: 24576 MB]
+   0.044 Running in headless mode
+   0.044 Audio is disabled
+   0.044 Info ModManager.cpp:455: FeatureFlag: 
+   0.045 Loading mod settings slowing-laser-turret 0.4.0 (settings.lua)
+   0.046 Loading mod core 0.0.0 (data.lua)
+   0.052 Loading mod base 2.1.25 (data.lua)
+   0.130 Loading mod slowing-laser-turret 0.4.0 (data.lua)
+   0.135 Loading mod base 2.1.25 (data-updates.lua)
+   0.139 Loading mod slowing-laser-turret 0.4.0 (data-final-fixes.lua)
+   0.160 Checksum for core: 3872468720
+   0.160 Checksum of base: 139038227
+   0.160 Checksum of slowing-laser-turret: 2326790818
+   0.238 Prototype list checksum: 3378531156
+   0.255 Info PlayerData.cpp:566: Cloud player-data.json unavailable
+   0.255 Info PlayerData.cpp:580: Local player-data.json available
+   0.256 Factorio initialised
+   0.260 Blueprint storage "blueprint-storage-2.dat" was not found, trying to load previous version storage "blueprint-storage.dat"
+   1.017 Loading level.dat: 788138 bytes.
+   1.017 Info Scenario.cpp:153: Map version 2.1.25-10
+   1.029 Blueprint storage "blueprint-storage-2.dat" was not found, trying to load previous version storage "blueprint-storage.dat"
+   1.031 Checksum for script __level__/control.lua: 430584575
+   1.032 Checksum for script __slowing-laser-turret__/control.lua: 3136302621
+   1.032 Script @__level__/control.lua:327: SLTEST|env|space-age=false|quality=false
+  36.486 Script @__level__/control.lua:269: SLTEST|job|01-big-biter-50pct
+  37.424 Script @__level__/control.lua:126: SLTEST|job-end|01-big-biter-50pct|ticks=1017|hook hits=14|final y=100.1
+  37.424 Script @__level__/control.lua:39: SLTEST|RES|PASS|01-big-biter-50pct: worn before-range|expected 0, saw 0
+  37.424 Script @__level__/control.lua:39: SLTEST|RES|PASS|01-big-biter-50pct: speed before-range|expected 0.200..0.260, saw 0.2266
+  37.424 Script @__level__/control.lua:39: SLTEST|RES|PASS|01-big-biter-50pct: sticker count before-range|expected 0, saw 0
+  37.424 Script @__level__/control.lua:39: SLTEST|RES|PASS|01-big-biter-50pct: worn slowed|expected 50, saw 50
+  37.424 Script @__level__/control.lua:39: SLTEST|RES|PASS|01-big-biter-50pct: speed slowed|expected 0.090..0.140, saw 0.1133
+  37.424 Script @__level__/control.lua:39: SLTEST|RES|PASS|01-big-biter-50pct: sticker count slowed|expected 1, saw 1
+  37.424 Script @__level__/control.lua:39: SLTEST|RES|PASS|01-big-biter-50pct: was shot often enough|14 hits
+  37.424 Script @__level__/control.lua:39: SLTEST|RES|PASS|01-big-biter-50pct: damage per hit|expected 2.00, saw 2.000 over 14 hits
+  37.424 Script @__level__/control.lua:39: SLTEST|RES|PASS|01-big-biter-50pct: kept crawling|final y 100.1, need >= 90
+  37.425 Script @__level__/control.lua:269: SLTEST|job|02-medium-biter-cap
+  38.080 Script @__level__/control.lua:126: SLTEST|job-end|02-medium-biter-cap|ticks=2200|hook hits=47|final y=60.4
+  38.080 Script @__level__/control.lua:39: SLTEST|RES|PASS|02-medium-biter-cap: worn slowed|expected 90, saw 90
+  38.080 Script @__level__/control.lua:39: SLTEST|RES|PASS|02-medium-biter-cap: speed slowed|expected 0.012..0.060, saw 0.0234
+  38.080 Script @__level__/control.lua:39: SLTEST|RES|PASS|02-medium-biter-cap: sticker count slowed|expected 1, saw 1
+  38.080 Script @__level__/control.lua:39: SLTEST|RES|PASS|02-medium-biter-cap: kept crawling|final y 60.4, need >= 50
+  38.080 Script @__level__/control.lua:269: SLTEST|job|03a-behemoth-one-laser
+  38.169 Script @__level__/control.lua:126: SLTEST|job-end|03a-behemoth-one-laser|ticks=465|hook hits=5|final y=70.2
+  38.169 Script @__level__/control.lua:39: SLTEST|RES|PASS|03a-behemoth-one-laser: worn one-laser|expected 6, saw 6
+  38.169 Script @__level__/control.lua:39: SLTEST|RES|PASS|03a-behemoth-one-laser: speed one-laser|expected 0.250..0.300, saw 0.2813
+  38.169 Script @__level__/control.lua:39: SLTEST|RES|PASS|03a-behemoth-one-laser: sticker count one-laser|expected 1, saw 1
+  38.169 Script @__level__/control.lua:39: SLTEST|RES|PASS|03a-behemoth-one-laser: kept crawling|final y 70.2, need >= 58
+  38.170 Script @__level__/control.lua:269: SLTEST|job|03b-behemoth-stacking
+  38.269 Script @__level__/control.lua:126: SLTEST|job-end|03b-behemoth-stacking|ticks=494|hook hits=11|final y=75.2
+  38.269 Script @__level__/control.lua:39: SLTEST|RES|PASS|03b-behemoth-stacking: worn both|expected 12, saw 12
+  38.269 Script @__level__/control.lua:39: SLTEST|RES|PASS|03b-behemoth-stacking: speed both|expected 0.220..0.280, saw 0.2617
+  38.269 Script @__level__/control.lua:39: SLTEST|RES|PASS|03b-behemoth-stacking: sticker count both|expected 1, saw 1
+  38.269 Script @__level__/control.lua:39: SLTEST|RES|PASS|03b-behemoth-stacking: kept crawling|final y 75.2, need >= 65
+  38.269 Script @__level__/control.lua:269: SLTEST|job|04-second-turret-destroyed
+  38.412 Script @__level__/control.lua:126: SLTEST|job-end|04-second-turret-destroyed|ticks=728|hook hits=10|final y=135.1
+  38.412 Script @__level__/control.lua:39: SLTEST|RES|PASS|04-second-turret-destroyed: worn both|expected 12, saw 12
+  38.412 Script @__level__/control.lua:39: SLTEST|RES|PASS|04-second-turret-destroyed: speed both|expected 0.220..0.280, saw 0.2617
+  38.412 Script @__level__/control.lua:39: SLTEST|RES|PASS|04-second-turret-destroyed: sticker count both|expected 1, saw 1
+  38.412 Script @__level__/control.lua:39: SLTEST|RES|PASS|04-second-turret-destroyed: after destroy destroyed-turret-contribution|expected only 6,12, saw 6,12
+  38.412 Script @__level__/control.lua:39: SLTEST|RES|PASS|04-second-turret-destroyed: after destroy survivor-contribution|expected 6, saw 6
+  38.412 Script @__level__/control.lua:39: SLTEST|RES|PASS|04-second-turret-destroyed: after destroy expired|expected 0, saw 0
+  38.412 Script @__level__/control.lua:39: SLTEST|RES|PASS|04-second-turret-destroyed: kept crawling|final y 135.1, need >= 125
+  38.412 Script @__level__/control.lua:269: SLTEST|job|08-worm-shot-not-slowed
+  38.517 Script @__level__/control.lua:126: SLTEST|job-end|08-worm-shot-not-slowed|ticks=400|hook hits=9|final y=45.0
+  38.517 Script @__level__/control.lua:39: SLTEST|RES|PASS|08-worm-shot-not-slowed: target was created|small-worm-turret
+  38.517 Script @__level__/control.lua:39: SLTEST|RES|PASS|08-worm-shot-not-slowed: was shot|9 hits
+  38.517 Script @__level__/control.lua:39: SLTEST|RES|PASS|08-worm-shot-not-slowed: sticker count|0
+  38.517 Script @__level__/control.lua:269: SLTEST|job|09-range-worm-at-30-is-shot
+  38.571 Script @__level__/control.lua:126: SLTEST|job-end|09-range-worm-at-30-is-shot|ticks=300|hook hits=8|final y=15.0
+  38.571 Script @__level__/control.lua:39: SLTEST|RES|PASS|09-range-worm-at-30-is-shot: target was created|small-worm-turret
+  38.571 Script @__level__/control.lua:39: SLTEST|RES|PASS|09-range-worm-at-30-is-shot: was shot|8 hits
+  38.571 Script @__level__/control.lua:39: SLTEST|RES|PASS|09-range-worm-at-30-is-shot: sticker count|0
+  38.571 Script @__level__/control.lua:269: SLTEST|job|10-range-worm-at-40-is-not-shot
+  38.650 Script @__level__/control.lua:126: SLTEST|job-end|10-range-worm-at-40-is-not-shot|ticks=300|hook hits=0|final y=5.0
+  38.650 Script @__level__/control.lua:39: SLTEST|RES|PASS|10-range-worm-at-40-is-not-shot: target was created|small-worm-turret
+  38.650 Script @__level__/control.lua:39: SLTEST|RES|PASS|10-range-worm-at-40-is-not-shot: was shot|0 hits
+  38.650 Script @__level__/control.lua:39: SLTEST|RES|PASS|10-range-worm-at-40-is-not-shot: was not shot|0 hits
+  38.650 Script @__level__/control.lua:39: SLTEST|RES|PASS|10-range-worm-at-40-is-not-shot: sticker count|0
+  38.667 Script @__level__/control.lua:235: SLTEST|note|11-lwd1-big-biter-60pct|laser damage bonus=0.2000|laser-weapons-damage-7 level=7 researched=false
+  38.667 Script @__level__/control.lua:39: SLTEST|RES|PASS|11-lwd1-big-biter-60pct: laser damage bonus is vanilla's|expected 0.20, saw 0.2000
+  38.667 Script @__level__/control.lua:269: SLTEST|job|11-lwd1-big-biter-60pct
+  38.895 Script @__level__/control.lua:126: SLTEST|job-end|11-lwd1-big-biter-60pct|ticks=1172|hook hits=18|final y=100.2
+  38.895 Script @__level__/control.lua:39: SLTEST|RES|PASS|11-lwd1-big-biter-60pct: worn slowed|expected 60, saw 60
+  38.895 Script @__level__/control.lua:39: SLTEST|RES|PASS|11-lwd1-big-biter-60pct: sticker count slowed|expected 1, saw 1
+  38.895 Script @__level__/control.lua:39: SLTEST|RES|PASS|11-lwd1-big-biter-60pct: was shot often enough|18 hits
+  38.895 Script @__level__/control.lua:39: SLTEST|RES|PASS|11-lwd1-big-biter-60pct: damage per hit|expected 2.40, saw 2.400 over 18 hits
+  38.895 Script @__level__/control.lua:39: SLTEST|RES|PASS|11-lwd1-big-biter-60pct: kept crawling|final y 100.2, need >= 90
+  38.947 Script @__level__/control.lua:235: SLTEST|note|12-lwd4-big-biter-cap|laser damage bonus=1.1000|laser-weapons-damage-7 level=7 researched=false
+  38.947 Script @__level__/control.lua:39: SLTEST|RES|PASS|12-lwd4-big-biter-cap: laser damage bonus is vanilla's|expected 1.10, saw 1.1000
+  38.947 Script @__level__/control.lua:269: SLTEST|job|12-lwd4-big-biter-cap
+  39.439 Script @__level__/control.lua:126: SLTEST|job-end|12-lwd4-big-biter-cap|ticks=2600|hook hits=57|final y=60.2
+  39.439 Script @__level__/control.lua:39: SLTEST|RES|PASS|12-lwd4-big-biter-cap: worn slowed|expected 90, saw 90
+  39.439 Script @__level__/control.lua:39: SLTEST|RES|PASS|12-lwd4-big-biter-cap: sticker count slowed|expected 1, saw 1
+  39.439 Script @__level__/control.lua:39: SLTEST|RES|PASS|12-lwd4-big-biter-cap: was shot often enough|57 hits
+  39.439 Script @__level__/control.lua:39: SLTEST|RES|PASS|12-lwd4-big-biter-cap: damage per hit|expected 4.20, saw 4.200 over 57 hits
+  39.439 Script @__level__/control.lua:39: SLTEST|RES|PASS|12-lwd4-big-biter-cap: kept crawling|final y 60.2, need >= 50
+  39.473 Script @__level__/control.lua:235: SLTEST|note|13-lwd6-behemoth-21pct|laser damage bonus=2.3000|laser-weapons-damage-7 level=7 researched=false
+  39.473 Script @__level__/control.lua:39: SLTEST|RES|PASS|13-lwd6-behemoth-21pct: laser damage bonus is vanilla's|expected 2.30, saw 2.3000
+  39.473 Script @__level__/control.lua:269: SLTEST|job|13-lwd6-behemoth-21pct
+  39.569 Script @__level__/control.lua:126: SLTEST|job-end|13-lwd6-behemoth-21pct|ticks=500|hook hits=6|final y=70.0
+  39.569 Script @__level__/control.lua:39: SLTEST|RES|PASS|13-lwd6-behemoth-21pct: worn one-turret|expected 21, saw 21
+  39.569 Script @__level__/control.lua:39: SLTEST|RES|PASS|13-lwd6-behemoth-21pct: sticker count one-turret|expected 1, saw 1
+  39.569 Script @__level__/control.lua:39: SLTEST|RES|PASS|13-lwd6-behemoth-21pct: was shot often enough|6 hits
+  39.569 Script @__level__/control.lua:39: SLTEST|RES|PASS|13-lwd6-behemoth-21pct: damage per hit|expected 6.60, saw 6.600 over 6 hits
+  39.569 Script @__level__/control.lua:39: SLTEST|RES|PASS|13-lwd6-behemoth-21pct: kept crawling|final y 70.0, need >= 58
+  39.639 Script @__level__/control.lua:235: SLTEST|note|14-lwd10-behemoth-38pct|laser damage bonus=5.1000|laser-weapons-damage-7 level=11 researched=false
+  39.639 Script @__level__/control.lua:39: SLTEST|RES|PASS|14-lwd10-behemoth-38pct: laser damage bonus is vanilla's|expected 5.10, saw 5.1000
+  39.639 Script @__level__/control.lua:269: SLTEST|job|14-lwd10-behemoth-38pct
+  39.747 Script @__level__/control.lua:126: SLTEST|job-end|14-lwd10-behemoth-38pct|ticks=559|hook hits=7|final y=70.1
+  39.747 Script @__level__/control.lua:39: SLTEST|RES|PASS|14-lwd10-behemoth-38pct: worn one-turret|expected 38, saw 38
+  39.747 Script @__level__/control.lua:39: SLTEST|RES|PASS|14-lwd10-behemoth-38pct: sticker count one-turret|expected 1, saw 1
+  39.747 Script @__level__/control.lua:39: SLTEST|RES|PASS|14-lwd10-behemoth-38pct: was shot often enough|7 hits
+  39.747 Script @__level__/control.lua:39: SLTEST|RES|PASS|14-lwd10-behemoth-38pct: damage per hit|expected 12.20, saw 12.200 over 7 hits
+  39.747 Script @__level__/control.lua:39: SLTEST|RES|PASS|14-lwd10-behemoth-38pct: kept crawling|final y 70.1, need >= 58
+  39.747 Script @__level__/control.lua:218: SLTEST|done|failures=0
+  39.747 Info RunTest.cpp:105: Test passed at tick 10736
+  39.747 Info GlobalContext.cpp:763: Deleting active scenario.
+  39.853 Goodbye
