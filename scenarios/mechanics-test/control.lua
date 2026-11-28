@@ -13,6 +13,16 @@
 --   06 medium strifer         a spider-unit takes the sticker, 187.5 / 1400 -> 13%
 --   07 demolisher             is shot (hook fires) but gets no sticker and no damage
 --   08 small worm             is shot but gets no sticker
+--   09 worm at 30 tiles       shot: range 36 = the regular laser's 24 x 1.5 (spec 5.6)
+--   10 worm at 40 tiles       not shot in 300 ticks: outside the range
+--   11 Laser Weapons Damage 1 bonus +20%: big biter 60%, damage 2 x 1.2 = 2.4 per hit
+--   12 levels 1-4             bonus +110%: big biter capped at 90%, damage 4.2 per hit
+--   13 levels 1-6             bonus +230%: behemoth 20.6% -> 21%, damage 6.6 per hit
+--   14 level 10               bonus +510%: behemoth 38.1% -> 38%, damage 12.2 per hit
+--
+-- Jobs 09-14 run after 01-08 on purpose: their research changes the force for every later job.
+-- The slow-progression jobs also check that the number the mod reads
+-- (LuaForce::get_ammo_damage_modifier("laser")) is vanilla's cumulative bonus.
 --
 -- Speed bounds are wide (the measured ratios include each unit's acceleration); the exact
 -- assertions are the worn percents, which are read from the sticker's name on the unit.
@@ -148,8 +158,18 @@ local function finish_job()
 
   for _, w in ipairs(j.post or {}) do
     local worns = distinct_in(j.w, j.destroyed_rel + w.t1, j.destroyed_rel + w.t2)
-    res(#worns == 1 and worns[1] == w.worn, j.id .. ": after destroy " .. w.name,
-      "expected " .. w.worn .. ", saw " .. list_to_string(worns))
+    if w.worn_any then
+      local allowed, ok = {}, #worns > 0
+      for _, v in ipairs(w.worn_any) do allowed[v] = true end
+      for _, v in ipairs(worns) do
+        if not allowed[v] then ok = false end
+      end
+      res(ok, j.id .. ": after destroy " .. w.name,
+        "expected only " .. list_to_string(w.worn_any) .. ", saw " .. list_to_string(worns))
+    else
+      res(#worns == 1 and worns[1] == w.worn, j.id .. ": after destroy " .. w.name,
+        "expected " .. w.worn .. ", saw " .. list_to_string(worns))
+    end
   end
 
   if j.damage then
@@ -160,9 +180,16 @@ local function finish_job()
       string.format("expected %.2f, saw %.3f over %d hits", j.damage.per_hit, per, h))
   end
 
+  if j.hold_ticks ~= nil then
+    res(j.unit ~= nil and j.unit.valid, j.id .. ": target was created", j.unit and j.unit.name or "nil")
+  end
+
   if j.expect then
     res(hits - j.hits0 >= (j.expect.min_hits or 0), j.id .. ": was shot",
       tostring(hits - j.hits0) .. " hits")
+    if j.expect.max_hits ~= nil then
+      res(hits - j.hits0 <= j.expect.max_hits, j.id .. ": was not shot", tostring(hits - j.hits0) .. " hits")
+    end
     if j.unit and j.unit.valid then
       res(sticker_count(j.unit) == (j.expect.stickers or 0), j.id .. ": sticker count",
         tostring(sticker_count(j.unit)))
@@ -193,6 +220,26 @@ local function start_job()
     return
   end
   cur.t0 = game.tick
+  -- Slow progression jobs set the force's research before the turret is built, and check that the
+  -- number the mod reads (LuaForce::get_ammo_damage_modifier) is vanilla's cumulative bonus.
+  if cur.setup then
+    local force = game.forces.player
+    for _, name in ipairs(cur.setup.research or {}) do
+      force.technologies[name].researched = true
+    end
+    if cur.setup.level7 then
+      local ok, err = pcall(function() force.technologies["laser-weapons-damage-7"].level = cur.setup.level7 end)
+      if not ok then log("SLTEST|note|laser-weapons-damage-7 level write failed: " .. tostring(err)) end
+    end
+    local tech = force.technologies["laser-weapons-damage-7"]
+    log(string.format("SLTEST|note|%s|laser damage bonus=%.4f|laser-weapons-damage-7 level=%d researched=%s",
+      cur.id, force.get_ammo_damage_modifier("laser"), tech.level, tostring(tech.researched)))
+  end
+  if cur.bonus then
+    local seen = game.forces.player.get_ammo_damage_modifier("laser")
+    res(math.abs(seen - cur.bonus) < 0.001, cur.id .. ": laser damage bonus is vanilla's",
+      string.format("expected %.2f, saw %.4f", cur.bonus, seen))
+  end
   cur.y, cur.d, cur.w, cur.sn = {}, {}, {}, {}
   cur.len = 0
   cur.hits0, cur.dmg0, cur.ev0 = hits, dmg_total, dmg_events
@@ -229,6 +276,7 @@ script.on_event(defines.events.on_tick, function(ev)
   local u = cur.unit
   local p = (u and u.valid) and u.position or nil
   if p then
+    if cur.heal and u.valid then u.health = math.max(u.health, 40) end
     cur.y[t] = p.y
     cur.d[t] = cur.last_pos and math.sqrt((p.x - cur.last_pos.x) ^ 2 + (p.y - cur.last_pos.y) ^ 2) or 0
     cur.w[t] = worn_pct(u)
@@ -298,8 +346,9 @@ script.on_init(function()
   end)
 
   -- Walking units are measured in bands of the y coordinate (the end-to-end prototype's
-  -- method); hold-in-place jobs use tick windows. Turret at (14, 45) covers y 25.5..64.5;
-  -- the pair at (14, 60) + (-14, 45) covers y 25.5..79.5 with an overlap from y 40.5.
+  -- method); hold-in-place jobs use tick windows. With the 36 range (the regular laser's
+  -- 24 x 1.5, spec 5.6): the turret at (14, 45) covers y 11.8..78.2; the pair at
+  -- (14, 60) + (-14, 45) covers y 11.8..93.2 with an overlap from y 26.8.
   jobs[#jobs + 1] =
   { -- slow curve: 187.5 / 375 max HP = 50%; damage share 10% = 2 damage per hit (spec 5.4, 5.8)
     id = "01-big-biter-50pct",
@@ -315,9 +364,12 @@ script.on_init(function()
   }
   jobs[#jobs + 1] =
   { -- cap: 187.5 / 75 = 250 -> capped at 90%; the unit still crawls (spec 5.2)
+    -- With the 36 range the turret lands about 65 shots on the crawling unit (130 damage, more
+    -- than a medium biter's 75 HP), so this job keeps the unit alive.
     id = "02-medium-biter-cap",
     kind = "medium-biter",
     turrets = { { x = 14, y = 45 } },
+    heal = true,
     windows = { { name = "slowed", y1 = 36, y2 = 56, worn = 90, lo = 0.012, hi = 0.06, stickers = 1 } },
     stop_y = 100, max_ticks = 2200, min_final_y = 50
   }
@@ -347,8 +399,14 @@ script.on_init(function()
     destroy_index = 2,
     post =
     {
-      { name = "destroyed-turret-contribution", t1 = 10, t2 = 40, worn = 12 },
-      { name = "survivor-contribution", t1 = 105, t2 = 130, worn = 6 },
+      -- The destroyed turret's contribution lives out the second after its last hit (its expiry
+      -- falls anywhere in 0..60 ticks after the destruction), then only the survivor remains.
+      { name = "destroyed-turret-contribution", t1 = 0, t2 = 60, worn_any = { 6, 12 } },
+      -- By tick 61 the destroyed turret's contribution has certainly expired; the survivor at
+      -- (14, 60) still reaches the unit until y 93.2 (36 range), so it is exactly the survivor's 6%.
+      { name = "survivor-contribution", t1 = 61, t2 = 100, worn = 6 },
+      -- The unit leaves the survivor's range about 126 ticks after the destruction; its
+      -- contribution has expired by tick 186.
       { name = "expired", t1 = 200, t2 = 230, worn = 0 }
     },
     stop_y = 135, max_ticks = 900, min_final_y = 125
@@ -393,6 +451,72 @@ script.on_init(function()
     start = { 0, 45 },
     hold_ticks = 400,
     expect = { min_hits = 1, stickers = 0 }
+  }
+  jobs[#jobs + 1] =
+  { -- range: 36 = the regular laser's 24 x 1.5 (spec 5.6). A worm stands still: at 30 tiles it is
+    -- inside the new range and outside the old one, so it must be shot; worms are never slowed.
+    id = "09-range-worm-at-30-is-shot",
+    kind = "small-worm-turret",
+    turrets = { { x = 14, y = 45 } },
+    start = { 14, 15 },
+    hold_ticks = 300,
+    expect = { min_hits = 1, stickers = 0 }
+  }
+  jobs[#jobs + 1] =
+  { -- at 40 tiles the worm is outside the 36 range: no shot in 300 ticks
+    id = "10-range-worm-at-40-is-not-shot",
+    kind = "small-worm-turret",
+    turrets = { { x = 14, y = 45 } },
+    start = { 14, 5 },
+    hold_ticks = 300,
+    expect = { max_hits = 0, stickers = 0 }
+  }
+  jobs[#jobs + 1] =
+  { -- slow progression: Laser Weapons Damage 1 -> bonus +20% -> slow power 225 -> big biter 60%;
+    -- damage per hit 2 x 1.2 = 2.4 (spec 5.2)
+    id = "11-lwd1-big-biter-60pct",
+    setup = { research = { "laser-weapons-damage-1" } },
+    bonus = 0.2,
+    kind = "big-biter",
+    turrets = { { x = 14, y = 45 } },
+    windows = { { name = "slowed", y1 = 36, y2 = 56, worn = 60, stickers = 1 } },
+    damage = { per_hit = 2.4, min_hits = 6 },
+    stop_y = 100, max_ticks = 1400, min_final_y = 90
+  }
+  jobs[#jobs + 1] =
+  { -- levels 1-4 -> bonus +110% -> slow power 393.75 -> big biter capped at 90%; damage 4.2 per hit
+    id = "12-lwd4-big-biter-cap",
+    setup = { research = { "laser-weapons-damage-2", "laser-weapons-damage-3", "laser-weapons-damage-4" } },
+    bonus = 1.1,
+    kind = "big-biter",
+    turrets = { { x = 14, y = 45 } },
+    windows = { { name = "slowed", y1 = 36, y2 = 56, worn = 90, stickers = 1 } },
+    damage = { per_hit = 4.2, min_hits = 6 },
+    stop_y = 100, max_ticks = 2600, min_final_y = 50
+  }
+  jobs[#jobs + 1] =
+  { -- levels 1-6 -> bonus +230% -> slow power 618.75 -> behemoth 20.6% -> 21%; damage 6.6 per hit
+    id = "13-lwd6-behemoth-21pct",
+    setup = { research = { "laser-weapons-damage-5", "laser-weapons-damage-6" } },
+    bonus = 2.3,
+    kind = "behemoth-biter",
+    turrets = { { x = -14, y = 45 } },
+    windows = { { name = "one-turret", y1 = 44, y2 = 52, worn = 21, stickers = 1 } },
+    damage = { per_hit = 6.6, min_hits = 6 },
+    stop_y = 70, max_ticks = 1200, min_final_y = 58
+  }
+  jobs[#jobs + 1] =
+  { -- infinite level 10 -> bonus +510% -> slow power 1143.75 -> behemoth 38.1% -> 38%; damage 12.2
+    -- Measured on 2.1.25: writing `.level = N` on the infinite technology applies N - 7 completions
+    -- (10 gave bonus 4.4), so 11 stands for ten completed levels.
+    id = "14-lwd10-behemoth-38pct",
+    setup = { research = {}, level7 = 11 },
+    bonus = 5.1,
+    kind = "behemoth-biter",
+    turrets = { { x = -14, y = 45 } },
+    windows = { { name = "one-turret", y1 = 44, y2 = 52, worn = 38, stickers = 1 } },
+    damage = { per_hit = 12.2, min_hits = 6 },
+    stop_y = 70, max_ticks = 1200, min_final_y = 58
   }
 
   start_job()

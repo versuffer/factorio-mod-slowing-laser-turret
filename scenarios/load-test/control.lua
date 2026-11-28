@@ -39,6 +39,30 @@ script.on_init(function()
 
   if entity ~= nil then
     check(entity.type == "electric-turret", "entity type is electric-turret", entity.type)
+    -- Range: 36 = the regular laser's 24 x 1.5 (spec 5.6). turret_range is a plain number in the
+    -- runtime API (uint32 on turret prototypes); attack_parameters serves a table with range and
+    -- the beam's ammo_type (its action is an array of trigger items).
+    local ok, r = pcall(function() return entity.turret_range end)
+    check(ok and math.abs(r - 36) < 0.01, "turret range is 36 (the regular laser's 24 x 1.5)",
+      ok and tostring(r) or "read failed")
+    local ap_ok, ap = pcall(function() return entity.attack_parameters end)
+    if ap_ok and type(ap) == "table" then
+      local max_length = "?"
+      pcall(function()
+        local actions = ap.ammo_type.action
+        local first = type(actions) == "table" and (actions[1] or actions) or nil
+        local del = type(first) == "table" and first.action_delivery or nil
+        if type(del) == "table" then
+          max_length = tostring(type(del[1]) == "table" and del[1].max_length or del.max_length)
+        end
+      end)
+      log("SLTEST|note|attack range=" .. tostring(ap.range) .. "|max_length=" .. max_length)
+      if type(ap.range) == "number" then
+        check(math.abs(ap.range - 36) < 0.01, "attack_parameters range is 36", tostring(ap.range))
+      end
+    else
+      log("SLTEST|note|attack_parameters not readable at runtime")
+    end
     -- The copy is made after Space Age's data-updates, so it carries heating_energy (spec 5.1).
     if sa then
       local ok, heating = pcall(function() return entity.heating_energy end)
