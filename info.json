@@ -1,0 +1,9 @@
+{
+  "name": "slowing-laser",
+  "version": "0.1.0",
+  "title": "Slowing Laser",
+  "author": "versuffer",
+  "description": "A laser turret that trades damage for slowing enemy units.",
+  "factorio_version": "2.1",
+  "dependencies": ["base >= 2.1.0", "? space-age"]
+}

@@ -1,0 +1,3 @@
+-- Slowing Laser — control stage.
+-- Build step 4 (handoff section 9): skeleton only. The slow mechanics are ported from
+-- prototypes/end-to-end (scenarios/e2e-test/control.lua, block "The logic") in step 5.

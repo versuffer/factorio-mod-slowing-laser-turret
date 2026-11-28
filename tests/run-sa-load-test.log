@@ -1,0 +1,66 @@
+   0.000 2026-11-28 16:56:53; Factorio 2.1.25 (build 88022, mac-arm64, steam, space-age)
+   0.001 Operating system: macOS 27.2.1
+   0.001 Not rotating logs.
+   0.001 Program arguments: "/Users/versuffer/Library/Application Support/Steam/steamapps/common/Factorio/factorio.app/Contents/MacOS/factorio" "--test-scenario" "slowing-laser/load-test" "--mod-directory" "/var/folders/vx/yj9n6dy966l8h4vwlhd__l_h0000gn/T/tmp.Tt4mEHHDIF/mods" "--test-ticks" "30000" "--disable-audio" "--no-log-rotation" 
+   0.001 Config path: /Users/versuffer/Library/Application Support/factorio/config/config.ini
+   0.001 Read data path: /Users/versuffer/Library/Application Support/Steam/steamapps/common/Factorio/factorio.app/Contents/data
+   0.001 Write data path: /Users/versuffer/Library/Application Support/factorio [256181/471482MB]
+   0.001 Binaries path: /Users/versuffer/Library/Application Support/Steam/steamapps/common/Factorio/factorio.app/Contents
+   0.042 System info: [CPU: arm64, 12 cores, RAM: 24576 MB]
+   0.048 Running in headless mode
+   0.048 Audio is disabled
+   0.048 Info ModManager.cpp:455: FeatureFlag: expansion, expansion-shaders, freezing, quality, rail-bridges, segmented-units, space-travel, spoiling
+   0.049 Loading mod settings slowing-laser 0.1.0 (settings.lua)
+   0.050 Loading mod core 0.0.0 (data.lua)
+   0.056 Loading mod base 2.1.25 (data.lua)
+   0.134 Loading mod elevated-rails 2.1.25 (data.lua)
+   0.161 Loading mod recycler 2.1.25 (data.lua)
+   0.172 Loading mod quality 2.1.25 (data.lua)
+   0.179 Loading mod space-age 2.1.25 (data.lua)
+   0.467 Loading mod slowing-laser 0.1.0 (data.lua)
+   0.474 Loading mod base 2.1.25 (data-updates.lua)
+   0.481 Loading mod recycler 2.1.25 (data-updates.lua)
+   0.492 Loading mod quality 2.1.25 (data-updates.lua)
+   0.499 Loading mod space-age 2.1.25 (data-updates.lua)
+   0.506 Loading mod slowing-laser 0.1.0 (data-final-fixes.lua)
+   0.550 Checksum for core: 3872468720
+   0.550 Checksum of base: 139038227
+   0.550 Checksum of elevated-rails: 1429039930
+   0.550 Checksum of recycler: 3293728126
+   0.550 Checksum of quality: 4220722184
+   0.550 Checksum of space-age: 3286692524
+   0.550 Checksum of slowing-laser: 415424549
+   0.759 Prototype list checksum: 2850786837
+   0.796 Info PlayerData.cpp:566: Cloud player-data.json unavailable
+   0.796 Info PlayerData.cpp:580: Local player-data.json available
+   0.797 Factorio initialised
+   0.804 Blueprint storage "blueprint-storage-2.dat" was not found, trying to load previous version storage "blueprint-storage.dat"
+   1.640 Loading level.dat: 1059971 bytes.
+   1.640 Info Scenario.cpp:153: Map version 2.1.25-10
+   1.655 Blueprint storage "blueprint-storage-2.dat" was not found, trying to load previous version storage "blueprint-storage.dat"
+   1.655 Checksum for script __level__/control.lua: 305646570
+   1.656 Checksum for script __slowing-laser__/control.lua: 4123861455
+   1.656 Script @__level__/control.lua:16: SLTEST|env|space-age=true|quality=true
+   1.656 Script @__level__/control.lua:9: SLTEST|ok|entity exists|nil
+   1.656 Script @__level__/control.lua:9: SLTEST|ok|beam exists|nil
+   1.656 Script @__level__/control.lua:9: SLTEST|ok|all 90 slow stickers exist|nil
+   1.656 Script @__level__/control.lua:9: SLTEST|ok|entity type is electric-turret|electric-turret
+   1.656 Script @__level__/control.lua:9: SLTEST|ok|heating_energy present with Space Age|833.33333333333
+   1.656 Script @__level__/control.lua:9: SLTEST|ok|surface_conditions = gravity min 1 with Space Age|1
+   1.656 Script @__level__/control.lua:9: SLTEST|ok|item exists|nil
+   1.656 Script @__level__/control.lua:9: SLTEST|ok|item places the entity|nil
+   1.656 Script @__level__/control.lua:9: SLTEST|ok|recipe exists|nil
+   1.656 Script @__level__/control.lua:9: SLTEST|ok|technology exists|nil
+   1.656 Script @__level__/control.lua:9: SLTEST|ok|prerequisite is the laser turret research|1 prerequisite(s)
+   1.656 Script @__level__/control.lua:9: SLTEST|ok|research costs 500 of each pack|500
+   1.656 Script @__level__/control.lua:9: SLTEST|ok|research takes 4 science pack kinds|4
+   1.656 Script @__level__/control.lua:9: SLTEST|ok|research takes time|1800
+   1.656 Script @__level__/control.lua:9: SLTEST|ok|damage share defaults to 10|10
+   1.656 Script @__level__/control.lua:9: SLTEST|ok|found a build position near spawn|nil
+   1.656 Script @__level__/control.lua:9: SLTEST|ok|turret built on the ground|nil
+   1.656 Script @__level__/control.lua:9: SLTEST|ok|recipe locked before the research|false
+   1.657 Script @__level__/control.lua:9: SLTEST|ok|recipe unlocked by the research|true
+   1.657 Script @__level__/control.lua:101: SLTEST|done|failures=0
+   1.658 Info RunTest.cpp:105: Test passed at tick 1
+   1.658 Info GlobalContext.cpp:763: Deleting active scenario.
+   1.697 Goodbye
