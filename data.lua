@@ -9,6 +9,15 @@ local CAP = 90 -- slow cap in percent; the applied slow never exceeds it (spec 5
 
 local item_sounds = require("__base__.prototypes.item_sounds")
 
+-- The item's description carries the base slow power: 187.5 x the slow coefficient setting, as
+-- text. Description text is fixed at load, so it cannot carry the research bonus — the placed
+-- turret's tooltip shows the live slow power (control.lua, tooltip_text). Same number format.
+local slow_setting = settings.startup["slowing-laser-turret-slow-coefficient"]
+local slow_power = 187.5 * (slow_setting and slow_setting.value or 1)
+local slow_text = string.format("%.2f", slow_power)
+slow_text = slow_text:gsub("0+$", "")
+slow_text = slow_text:gsub("%.$", "")
+
 ----------------------------------------------------------------------------------------------------
 -- Slow stickers: one hidden sticker per percent of slow, 1% steps (spec 11.2; behaviour carried
 -- over from prototypes/end-to-end). The engine does not add two stickers of one type, so the mod
@@ -52,6 +61,7 @@ data:extend
     type = "item",
     name = NAME,
     icons = { { icon = "__" .. NAME .. "__/graphics/icons/icon.png", icon_size = 64 } },
+    localised_description = { "item-description." .. NAME, slow_text },
     subgroup = "turret",
     order = "b[turret]-bb[slowing-laser-turret]", -- right after the regular laser (b), before the flamethrower (c)
     inventory_move_sound = item_sounds.turret_inventory_move,

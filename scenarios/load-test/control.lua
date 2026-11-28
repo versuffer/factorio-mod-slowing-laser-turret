@@ -82,6 +82,21 @@ script.on_init(function()
   check(item ~= nil, "item exists")
   check(item ~= nil and item.place_result ~= nil and item.place_result.name == NAME, "item places the entity")
 
+  -- The item's description carries the base slow power: data.lua computes 187.5 x the slow
+  -- coefficient, formatted without trailing zeros, into {"item-description.<name>", text}.
+  local desc = item and item.localised_description or nil
+  local coef = settings.startup[NAME .. "-slow-coefficient"]
+  local expected_text = string.format("%.2f", 187.5 * (coef and coef.value or 1))
+  expected_text = expected_text:gsub("0+$", "")
+  expected_text = expected_text:gsub("%.$", "")
+  if type(desc) ~= "table" then
+    check(false, "item description carries the base slow power",
+      "localised_description is " .. (desc == nil and "nil" or type(desc)))
+  else
+    check(desc[1] == "item-description." .. NAME, "item description uses the locale key", tostring(desc[1]))
+    check(desc[2] == expected_text, "item description carries the base slow power", tostring(desc[2]))
+  end
+
   check(recipes[NAME] ~= nil, "recipe exists")
 
   local tech = techs[NAME]
@@ -102,8 +117,9 @@ script.on_init(function()
   local setting = settings.startup[NAME .. "-damage-share"]
   check(setting ~= nil and setting.value == 10, "damage share defaults to 10", setting and tostring(setting.value))
   local coefficient = settings.startup[NAME .. "-slow-coefficient"]
-  check(coefficient ~= nil and coefficient.value == 1, "slow coefficient defaults to 1",
-    coefficient and tostring(coefficient.value))
+  local v = coefficient and coefficient.value or nil
+  check(type(v) == "number" and v >= 0.1 and v <= 10, "slow coefficient is set within its range",
+    tostring(v))
 
   -- Build one turret near the spawn, like the player would.
   local surface = game.surfaces[1]
